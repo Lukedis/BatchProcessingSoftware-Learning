@@ -1,9 +1,7 @@
-# 学习项目｜Avalonia 批量处理软件
+# Avalonia 批量处理软件
 
-跟教程练手的一个桌面端项目：基于 **Avalonia 12 + .NET 10**，把 SolidWorks 的「打印 / 导出模型 /
-导出图纸 / 写自定义属性 / 跑宏」编成动作，对一批文件批量执行。
-
-> 学习用途，不追求功能完整。参考项目：<https://gitee.com/lekuKYJGH/batch-processing-software>
+基于 **Avalonia 12 + .NET 10** 的桌面端工具：把 SolidWorks 的「打印 / 导出模型 / 导出图纸 /
+写自定义属性 / 跑宏」编成动作，对一批文件批量执行。
 
 ## 截图
 
@@ -33,7 +31,3 @@ dotnet run --project .\BatchProcessingSoftware
 ```
 
 无 SolidWorks 环境时，客户端可用内置的虚拟文件列表（`SolidWorks/VirtualSolidWorkFiles`）走通界面流程。
-
-## 说明
-
-代码为学习期间跟随教程的实现，版权归原作者；本仓库仅用于个人练习与记录，请勿商用。
