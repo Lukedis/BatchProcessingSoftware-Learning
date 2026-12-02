@@ -1,0 +1,474 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS 27 Dark RadioButton
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Width="360"
+                Padding="28"
+                Background="#111113">
+
+            <StackPanel Spacing="4">
+
+                <!-- Normal -->
+
+                <RadioButton Content="Option 1"
+                             IsChecked="True" />
+
+                <RadioButton Content="Option 2" />
+
+                <RadioButton Content="Option 3" />
+
+                <!-- Disabled -->
+
+                <RadioButton Content="Disabled"
+                             IsEnabled="False" />
+
+                <!-- Disabled + Checked -->
+
+                <RadioButton Content="Disabled Selected"
+                             IsEnabled="False"
+                             IsChecked="True" />
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Size
+        ============================================================
+    -->
+
+    <x:Double x:Key="MacRadioButtonIndicatorSize">
+        20
+    </x:Double>
+
+    <x:Double x:Key="MacRadioButtonOuterSize">
+        20
+    </x:Double>
+
+    <x:Double x:Key="MacRadioButtonInnerSize">
+        8
+    </x:Double>
+
+    <x:Double x:Key="MacRadioButtonMinHeight">
+        28
+    </x:Double>
+
+    <!--
+        ============================================================
+        macOS 27 RadioButton
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type RadioButton}"
+                  TargetType="RadioButton">
+
+        <!--
+            ========================================================
+            Base
+            ========================================================
+        -->
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="4,2" />
+
+        <Setter Property="MinHeight"
+                Value="{DynamicResource MacRadioButtonMinHeight}" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate TargetType="RadioButton">
+
+                <Border x:Name="PART_Root"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="7"
+                        Padding="{TemplateBinding Padding}">
+
+                    <Grid ColumnDefinitions="20,*"
+                          VerticalAlignment="Center">
+
+                        <!--
+                            ==================================================
+                            Indicator
+                            ==================================================
+                        -->
+
+                        <Grid x:Name="PART_Indicator"
+                              Grid.Column="0"
+                              Width="{DynamicResource MacRadioButtonIndicatorSize}"
+                              Height="{DynamicResource MacRadioButtonIndicatorSize}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+
+                            <!--
+                                ==================================================
+                                Outer Ring
+                                ==================================================
+                            -->
+
+                            <Ellipse x:Name="PART_OuterCircle"
+                                     Width="{DynamicResource MacRadioButtonOuterSize}"
+                                     Height="{DynamicResource MacRadioButtonOuterSize}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Fill="#2C2C2E"
+                                     Stroke="#636366"
+                                     StrokeThickness="1.2"
+                                     UseLayoutRounding="False">
+
+                                <Ellipse.Transitions>
+
+                                    <Transitions>
+
+                                        <BrushTransition Property="Fill"
+                                                         Duration="0:0:0.12"
+                                                         Easing="CubicEaseOut" />
+
+                                        <BrushTransition Property="Stroke"
+                                                         Duration="0:0:0.12"
+                                                         Easing="CubicEaseOut" />
+
+                                        <DoubleTransition Property="Opacity"
+                                                          Duration="0:0:0.12"
+                                                          Easing="CubicEaseOut" />
+
+                                    </Transitions>
+
+                                </Ellipse.Transitions>
+
+                            </Ellipse>
+
+                            <!--
+                                ==================================================
+                                Checked Outer Circle
+                                ==================================================
+                            -->
+
+                            <Ellipse x:Name="PART_CheckedCircle"
+                                     Width="{DynamicResource MacRadioButtonOuterSize}"
+                                     Height="{DynamicResource MacRadioButtonOuterSize}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Fill="#0A84FF"
+                                     Stroke="#0A84FF"
+                                     StrokeThickness="1"
+                                     Opacity="0"
+                                     UseLayoutRounding="False">
+
+                                <Ellipse.Transitions>
+
+                                    <Transitions>
+
+                                        <DoubleTransition Property="Opacity"
+                                                          Duration="0:0:0.14"
+                                                          Easing="CubicEaseOut" />
+
+                                        <BrushTransition Property="Fill"
+                                                         Duration="0:0:0.12"
+                                                         Easing="CubicEaseOut" />
+
+                                    </Transitions>
+
+                                </Ellipse.Transitions>
+
+                            </Ellipse>
+
+                            <!--
+                                ==================================================
+                                Inner White Dot
+                                ==================================================
+                            -->
+
+                            <Ellipse x:Name="PART_CheckGlyph"
+                                     Width="{DynamicResource MacRadioButtonInnerSize}"
+                                     Height="{DynamicResource MacRadioButtonInnerSize}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Fill="#FFFFFF"
+                                     Opacity="0"
+                                     UseLayoutRounding="False">
+
+                                <Ellipse.Transitions>
+
+                                    <Transitions>
+
+                                        <DoubleTransition Property="Opacity"
+                                                          Duration="0:0:0.12"
+                                                          Easing="CubicEaseOut" />
+
+                                        <DoubleTransition Property="Width"
+                                                          Duration="0:0:0.12"
+                                                          Easing="CubicEaseOut" />
+
+                                        <DoubleTransition Property="Height"
+                                                          Duration="0:0:0.12"
+                                                          Easing="CubicEaseOut" />
+
+                                    </Transitions>
+
+                                </Ellipse.Transitions>
+
+                            </Ellipse>
+
+                        </Grid>
+
+                        <!--
+                            ==================================================
+                            Content
+                            ==================================================
+                        -->
+
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Grid.Column="1"
+                                          Margin="8,0,0,0"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          RecognizesAccessKey="True" />
+
+                    </Grid>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!--
+            ============================================================
+            Normal
+            ============================================================
+        -->
+
+        <Style Selector="^ /template/ Ellipse#PART_OuterCircle">
+
+            <Setter Property="Opacity"
+                    Value="1" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Hover
+            ============================================================
+        -->
+
+        <Style Selector="^:pointerover /template/ Ellipse#PART_OuterCircle">
+
+            <Setter Property="Fill"
+                    Value="#353538" />
+
+            <Setter Property="Stroke"
+                    Value="#727277" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Checked
+            ============================================================
+        -->
+
+        <Style Selector="^:checked /template/ Ellipse#PART_OuterCircle">
+
+            <Setter Property="Opacity"
+                    Value="0" />
+
+        </Style>
+
+        <Style Selector="^:checked /template/ Ellipse#PART_CheckedCircle">
+
+            <Setter Property="Opacity"
+                    Value="1" />
+
+        </Style>
+
+        <Style Selector="^:checked /template/ Ellipse#PART_CheckGlyph">
+
+            <Setter Property="Opacity"
+                    Value="1" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Checked Hover
+            ============================================================
+        -->
+
+        <Style Selector="^:checked:pointerover /template/ Ellipse#PART_CheckedCircle">
+
+            <Setter Property="Fill"
+                    Value="#409CFF" />
+
+            <Setter Property="Stroke"
+                    Value="#409CFF" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Pressed
+            ============================================================
+        -->
+
+        <Style Selector="^:pressed /template/ Grid#PART_Indicator">
+
+            <Setter Property="RenderTransform">
+
+                <Setter.Value>
+
+                    <ScaleTransform ScaleX="0.92"
+                                    ScaleY="0.92" />
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <!--
+            ============================================================
+            Pressed Checked
+            ============================================================
+        -->
+
+        <Style Selector="^:checked:pressed /template/ Ellipse#PART_CheckedCircle">
+
+            <Setter Property="Fill"
+                    Value="#0878E5" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Focus
+            ============================================================
+        -->
+
+        <Style Selector="^:focus-visible /template/ Border#PART_Root">
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+            <Setter Property="BorderThickness"
+                    Value="1" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled Unchecked
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled /template/ Ellipse#PART_OuterCircle">
+
+            <Setter Property="Fill"
+                    Value="#242426" />
+
+            <Setter Property="Stroke"
+                    Value="#48484A" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled Checked
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled:checked /template/ Ellipse#PART_CheckedCircle">
+
+            <Setter Property="Fill"
+                    Value="#636366" />
+
+            <Setter Property="Stroke"
+                    Value="#636366" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled Checked Dot
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled:checked /template/ Ellipse#PART_CheckGlyph">
+
+            <Setter Property="Fill"
+                    Value="#E5E5EA" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

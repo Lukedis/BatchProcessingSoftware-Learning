@@ -1,0 +1,729 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+
+    <!--
+        ============================================================
+        macOS Dark Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="32"
+                Background="#111113">
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="20">
+
+                <!--
+                    ====================================================
+                    Horizontal
+                    ====================================================
+                -->
+
+                <StackPanel Spacing="20">
+
+                    <ScrollBar Width="160"
+                               VerticalAlignment="Center"
+                               AllowAutoHide="False"
+                               Orientation="Horizontal" />
+
+                    <ScrollBar Width="160"
+                               VerticalAlignment="Center"
+                               IsEnabled="False"
+                               AllowAutoHide="False"
+                               Orientation="Horizontal" />
+
+                    <ScrollBar Width="160"
+                               VerticalAlignment="Center"
+                               AllowAutoHide="True"
+                               Orientation="Horizontal" />
+
+                    <ScrollBar Width="160"
+                               VerticalAlignment="Center"
+                               IsEnabled="False"
+                               AllowAutoHide="True"
+                               Orientation="Horizontal" />
+
+                </StackPanel>
+
+
+                <!--
+                    ====================================================
+                    Vertical
+                    ====================================================
+                -->
+
+                <ScrollBar Height="160"
+                           HorizontalAlignment="Center"
+                           AllowAutoHide="False"
+                           Orientation="Vertical" />
+
+                <ScrollBar Height="160"
+                           HorizontalAlignment="Center"
+                           IsEnabled="False"
+                           AllowAutoHide="False"
+                           Orientation="Vertical" />
+
+                <ScrollBar Height="160"
+                           HorizontalAlignment="Center"
+                           AllowAutoHide="True"
+                           Orientation="Vertical" />
+
+                <ScrollBar Height="160"
+                           HorizontalAlignment="Center"
+                           IsEnabled="False"
+                           AllowAutoHide="True"
+                           Orientation="Vertical" />
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+
+    <!--
+        ============================================================
+        Context Flyout
+        ============================================================
+    -->
+
+    <MenuFlyout x:Key="VerticalScrollBarContextFlyout">
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollHere}"
+                  AutomationProperties.AutomationId="ScrollHere"
+                  Header="{DynamicResource StringScrollBarScrollHere}" />
+
+        <Separator />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollToHome}"
+                  AutomationProperties.AutomationId="Top"
+                  Header="{DynamicResource StringScrollBarTop}" />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollToEnd}"
+                  AutomationProperties.AutomationId="Bottom"
+                  Header="{DynamicResource StringScrollBarBottom}" />
+
+        <Separator />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].PageUp}"
+                  AutomationProperties.AutomationId="PageUp"
+                  Header="{DynamicResource StringScrollBarPageUp}" />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].PageDown}"
+                  AutomationProperties.AutomationId="PageDown"
+                  Header="{DynamicResource StringScrollBarPageDown}" />
+
+    </MenuFlyout>
+
+
+    <MenuFlyout x:Key="HorizontalScrollBarContextFlyout">
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollHere}"
+                  AutomationProperties.AutomationId="ScrollHere"
+                  Header="{DynamicResource StringScrollBarScrollHere}" />
+
+        <Separator />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollToHome}"
+                  AutomationProperties.AutomationId="LeftEdge"
+                  Header="{DynamicResource StringScrollBarLeftEdge}" />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].ScrollToEnd}"
+                  AutomationProperties.AutomationId="RightEdge"
+                  Header="{DynamicResource StringScrollBarRightEdge}" />
+
+        <Separator />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].PageLeft}"
+                  AutomationProperties.AutomationId="PageLeft"
+                  Header="{DynamicResource StringScrollBarPageLeft}" />
+
+        <MenuItem Command="{Binding $parent[ScrollBar].PageRight}"
+                  AutomationProperties.AutomationId="PageRight"
+                  Header="{DynamicResource StringScrollBarPageRight}" />
+
+    </MenuFlyout>
+
+
+    <!--
+        ============================================================
+        macOS Dark ScrollBar Thumb
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="MacDarkScrollBarThumb"
+                  TargetType="Thumb">
+
+
+        <!--
+            ========================================================
+            Basic
+            ========================================================
+        -->
+
+        <Setter Property="Background" Value="#6663666B" />
+        <Setter Property="BorderBrush" Value="#22909094" />
+        <Setter Property="BorderThickness" Value="0.5" />
+        <Setter Property="CornerRadius" Value="99" />
+        <Setter Property="Opacity" Value="1" />
+        <Setter Property="RenderTransform" Value="scale(1)" />
+
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Thumb"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="0 1 3 0 #50000000" />
+
+            </ControlTemplate>
+
+        </Setter>
+
+
+        <!--
+            ========================================================
+            Transitions
+            ========================================================
+            
+            只对几何效果做动画。
+            
+            不对 Background 做动画，
+            防止 PointerOver / Pressed 状态切换时闪烁。
+        -->
+
+        <Setter Property="Transitions">
+
+            <Transitions>
+
+                <TransformOperationsTransition Easing="CubicEaseOut"
+                                               Property="RenderTransform"
+                                               Duration="0:0:0.12" />
+
+            </Transitions>
+
+        </Setter>
+
+
+        <!--
+            ========================================================
+            Hover
+            ========================================================
+            
+            不改变颜色。
+        -->
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Background" Value="#6663666B" />
+            <Setter Property="BorderBrush" Value="#22909094" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Pressed
+            ========================================================
+            
+            保持深色。
+            
+            不设置 Opacity，
+            不设置透明效果，
+            避免按下时突然变透明。
+        -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="Background" Value="#806B6B70" />
+            <Setter Property="BorderBrush" Value="#33909094" />
+            <Setter Property="RenderTransform" Value="scale(1.02)" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Disabled
+            ========================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Background" Value="#303033" />
+            <Setter Property="BorderBrush" Value="#183A3A3C" />
+            <Setter Property="Opacity" Value="0.65" />
+
+        </Style>
+
+    </ControlTheme>
+
+
+    <!--
+        ============================================================
+        ScrollBar Page Button
+        ============================================================
+        
+        这是滚动条轨道上的点击区域。
+        
+        完全透明，
+        不参与视觉反馈。
+    -->
+
+    <ControlTheme x:Key="MacDarkScrollBarPageButton"
+                  TargetType="RepeatButton">
+
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Background="Transparent" />
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </ControlTheme>
+
+
+    <!--
+        ============================================================
+        ScrollBar Line Button
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="MacDarkScrollBarLineButton"
+                  TargetType="RepeatButton">
+
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Background="Transparent" />
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </ControlTheme>
+
+
+    <!--
+        ============================================================
+        ScrollBar
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type ScrollBar}"
+                  TargetType="ScrollBar">
+
+
+        <!--
+            ========================================================
+            Basic
+            ========================================================
+        -->
+
+        <Setter Property="MinWidth" Value="10" />
+        <Setter Property="MinHeight" Value="10" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#6663666B" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="99" />
+
+
+        <!--
+            ============================================================
+            Vertical
+            ============================================================
+        -->
+
+        <Style Selector="^:vertical">
+
+            <Setter Property="ContextFlyout" Value="{StaticResource VerticalScrollBarContextFlyout}" />
+            <Setter Property="Template">
+
+                <ControlTemplate>
+
+                    <Grid x:Name="Root">
+
+                        <Border x:Name="VerticalRoot"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="99">
+
+                            <Grid RowDefinitions="0,*,0">
+
+
+                                <!--
+                                    ==================================================
+                                    Track
+                                    ==================================================
+                                -->
+
+                                <Border x:Name="TrackRect"
+                                        Grid.RowSpan="3"
+                                        Width="6"
+                                        HorizontalAlignment="Center"
+                                        Background="#242426"
+                                        BorderBrush="#303033"
+                                        BorderThickness="0.5"
+                                        CornerRadius="99"
+                                        Opacity="0">
+
+                                    <Border.Transitions>
+
+                                        <Transitions>
+
+                                            <DoubleTransition Property="Opacity"
+                                                              Easing="CubicEaseOut"
+                                                              Duration="0:0:0.15" />
+
+                                        </Transitions>
+
+                                    </Border.Transitions>
+
+                                </Border>
+
+
+                                <!--
+                                    ==================================================
+                                    Line Up
+                                    ==================================================
+                                -->
+
+                                <RepeatButton Name="PART_LineUpButton"
+                                              Grid.Row="0"
+                                              Height="0"
+                                              Focusable="False"
+                                              Theme="{StaticResource MacDarkScrollBarLineButton}" />
+
+
+                                <!--
+                                    ==================================================
+                                    Track
+                                    ==================================================
+                                -->
+
+                                <Track Grid.Row="1"
+                                       DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                                       IsDirectionReversed="True"
+                                       Maximum="{TemplateBinding Maximum}"
+                                       Minimum="{TemplateBinding Minimum}"
+                                       Orientation="{TemplateBinding Orientation}"
+                                       Value="{TemplateBinding Value,
+                                                               Mode=TwoWay}"
+                                       ViewportSize="{TemplateBinding ViewportSize}">
+
+
+                                    <!--
+                                        Page Up
+                                    -->
+
+                                    <Track.DecreaseButton>
+
+                                        <RepeatButton Name="PART_PageUpButton"
+                                                      Classes="largeIncrease"
+                                                      AutomationProperties.Name="Page up"
+                                                      Focusable="False"
+                                                      Theme="{StaticResource MacDarkScrollBarPageButton}" />
+
+                                    </Track.DecreaseButton>
+
+
+                                    <!--
+                                        Page Down
+                                    -->
+
+                                    <Track.IncreaseButton>
+
+                                        <RepeatButton Name="PART_PageDownButton"
+                                                      Classes="largeIncrease"
+                                                      AutomationProperties.Name="Page down"
+                                                      Focusable="False"
+                                                      Theme="{StaticResource MacDarkScrollBarPageButton}" />
+
+                                    </Track.IncreaseButton>
+
+
+                                    <!--
+                                        Thumb
+                                    -->
+
+                                    <Thumb Width="6"
+                                           MinHeight="24"
+                                           RenderTransformOrigin="50%,50%"
+                                           AutomationProperties.Name="Position"
+                                           Theme="{StaticResource MacDarkScrollBarThumb}" />
+
+                                </Track>
+
+
+                                <!--
+                                    ==================================================
+                                    Line Down
+                                    ==================================================
+                                -->
+
+                                <RepeatButton Name="PART_LineDownButton"
+                                              Grid.Row="2"
+                                              Height="0"
+                                              Focusable="False"
+                                              Theme="{StaticResource MacDarkScrollBarLineButton}" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </Grid>
+
+                </ControlTemplate>
+
+            </Setter>
+
+        </Style>
+
+
+        <!--
+            ============================================================
+            Horizontal
+            ============================================================
+        -->
+
+        <Style Selector="^:horizontal">
+
+            <Setter Property="ContextFlyout" Value="{StaticResource HorizontalScrollBarContextFlyout}" />
+            <Setter Property="Template">
+
+                <ControlTemplate>
+
+                    <Grid x:Name="Root">
+
+                        <Border x:Name="HorizontalRoot"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="99">
+
+                            <Grid ColumnDefinitions="0,*,0">
+
+
+                                <!--
+                                    ==================================================
+                                    Track
+                                    ==================================================
+                                -->
+
+                                <Border x:Name="TrackRect"
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="3"
+                                        Height="6"
+                                        VerticalAlignment="Center"
+                                        Background="#242426"
+                                        BorderBrush="#303033"
+                                        BorderThickness="0.5"
+                                        CornerRadius="99"
+                                        Opacity="0">
+
+                                    <Border.Transitions>
+
+                                        <Transitions>
+
+                                            <DoubleTransition Property="Opacity"
+                                                              Easing="CubicEaseOut"
+                                                              Duration="0:0:0.15" />
+
+                                        </Transitions>
+
+                                    </Border.Transitions>
+
+                                </Border>
+
+
+                                <!--
+                                    ==================================================
+                                    Line Left
+                                    ==================================================
+                                -->
+
+                                <RepeatButton Name="PART_LineUpButton"
+                                              Grid.Column="0"
+                                              Width="0"
+                                              Focusable="False"
+                                              Theme="{StaticResource MacDarkScrollBarLineButton}" />
+
+
+                                <!--
+                                    ==================================================
+                                    Track
+                                    ==================================================
+                                -->
+
+                                <Track Grid.Column="1"
+                                       DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                                       Maximum="{TemplateBinding Maximum}"
+                                       Minimum="{TemplateBinding Minimum}"
+                                       Orientation="{TemplateBinding Orientation}"
+                                       Value="{TemplateBinding Value,
+                                                               Mode=TwoWay}"
+                                       ViewportSize="{TemplateBinding ViewportSize}">
+
+
+                                    <!--
+                                        Page Left
+                                    -->
+
+                                    <Track.DecreaseButton>
+
+                                        <RepeatButton Name="PART_PageUpButton"
+                                                      Classes="largeIncrease"
+                                                      AutomationProperties.Name="Page left"
+                                                      Focusable="False"
+                                                      Theme="{StaticResource MacDarkScrollBarPageButton}" />
+
+                                    </Track.DecreaseButton>
+
+
+                                    <!--
+                                        Page Right
+                                    -->
+
+                                    <Track.IncreaseButton>
+
+                                        <RepeatButton Name="PART_PageDownButton"
+                                                      Classes="largeIncrease"
+                                                      AutomationProperties.Name="Page right"
+                                                      Focusable="False"
+                                                      Theme="{StaticResource MacDarkScrollBarPageButton}" />
+
+                                    </Track.IncreaseButton>
+
+
+                                    <!--
+                                        Thumb
+                                    -->
+
+                                    <Thumb Height="6"
+                                           MinWidth="24"
+                                           RenderTransformOrigin="50%,50%"
+                                           AutomationProperties.Name="Position"
+                                           Theme="{StaticResource MacDarkScrollBarThumb}" />
+
+                                </Track>
+
+
+                                <!--
+                                    ==================================================
+                                    Line Right
+                                    ==================================================
+                                -->
+
+                                <RepeatButton Name="PART_LineDownButton"
+                                              Grid.Column="2"
+                                              Width="0"
+                                              Focusable="False"
+                                              Theme="{StaticResource MacDarkScrollBarLineButton}" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </Grid>
+
+                </ControlTemplate>
+
+            </Setter>
+
+        </Style>
+
+
+        <!--
+            ============================================================
+            Expanded
+            ============================================================
+            
+            ScrollBar 展开时显示轨道。
+        -->
+
+        <Style Selector="^[IsExpanded=true]">
+
+            <!--
+                ========================================================
+                Root
+                ========================================================
+            -->
+
+            <Style Selector="^ /template/ Grid#Root">
+
+                <Setter Property="Background" Value="#121214" />
+
+            </Style>
+
+
+            <!--
+                ========================================================
+                Vertical Track
+                ========================================================
+            -->
+
+            <Style Selector="^ /template/ Border#TrackRect">
+
+                <Setter Property="Opacity" Value="1" />
+
+            </Style>
+
+
+            <!--
+                ========================================================
+                Thumb
+                ========================================================
+            -->
+
+            <Style Selector="^ /template/ Thumb">
+
+                <Setter Property="Background" Value="#6663666B" />
+                <Setter Property="BorderBrush" Value="#22909094" />
+
+            </Style>
+
+        </Style>
+
+
+        <!--
+            ============================================================
+            Disabled
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled /template/ Border#TrackRect">
+
+            <Setter Property="Background" Value="#1C1C1E" />
+            <Setter Property="BorderBrush" Value="#252527" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

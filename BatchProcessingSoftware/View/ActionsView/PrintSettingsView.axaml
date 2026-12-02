@@ -1,0 +1,717 @@
+<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.PrintSettingsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             Padding="20"
+             Background="Transparent"
+             d:DataContext="{x:Static design:DesignData.PrintSettingsViewModel}"
+             d:DesignHeight="700"
+             d:DesignWidth="1200"
+             x:DataType="vm:PrintSettingsViewModel"
+             Foreground="#F5F5F7"
+             mc:Ignorable="d">
+
+    <UserControl.Styles>
+
+        <!-- ========================================================
+             页面进入动画
+             ======================================================== -->
+
+        <Style Selector="Border#MinBorder">
+
+            <Setter Property="RenderTransformOrigin"
+                    Value="50%,50%" />
+
+            <Setter Property="RenderTransform">
+
+                <Setter.Value>
+
+                    <ScaleTransform ScaleX="0.985"
+                                    ScaleY="0.985" />
+
+                </Setter.Value>
+
+            </Setter>
+
+            <Setter Property="Opacity"
+                    Value="0" />
+
+            <Style.Animations>
+
+                <Animation Duration="0:0:0.28"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+
+                    <KeyFrame Cue="0%">
+
+                        <Setter Property="Opacity"
+                                Value="0" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="0.985" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="0.985" />
+
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+
+                        <Setter Property="Opacity"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="1" />
+
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+
+        </Style>
+
+        <!-- ========================================================
+             表格中的输入控件
+             ======================================================== -->
+
+        <Style Selector="TableView ComboBox, TableView NumericUpDown">
+
+            <Setter Property="RenderTransformOrigin"
+                    Value="50%,50%" />
+
+            <Setter Property="RenderTransform">
+
+                <Setter.Value>
+
+                    <ScaleTransform ScaleX="1"
+                                    ScaleY="1" />
+
+                </Setter.Value>
+
+            </Setter>
+
+            <Setter Property="Transitions">
+
+                <Setter.Value>
+
+                    <Transitions>
+
+                        <TransformOperationsTransition Property="RenderTransform"
+                                                       Duration="0:0:0.12"
+                                                       Easing="CubicEaseOut" />
+
+                        <BrushTransition Property="BorderBrush"
+                                         Duration="0:0:0.12" />
+
+                        <BrushTransition Property="Background"
+                                         Duration="0:0:0.12" />
+
+                    </Transitions>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <!-- ========================================================
+             表格输入控件 Hover
+             ======================================================== -->
+
+        <Style Selector="TableView ComboBox:pointerover,
+                         TableView NumericUpDown:pointerover">
+
+            <Setter Property="BorderBrush"
+                    Value="#6E6E73" />
+
+        </Style>
+
+        <!-- ========================================================
+             表格输入控件 Focus / Dropdown
+             ======================================================== -->
+
+        <Style
+            Selector="TableView ComboBox:focus,
+                         TableView ComboBox:dropdownopen,
+                         TableView NumericUpDown:focus">
+
+            <Setter Property="BorderBrush"
+                    Value="#0088FF" />
+
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- ============================================================
+         主容器
+         ============================================================ -->
+
+    <Border Name="MinBorder"
+            Padding="20"
+            Background="#E61C1C1F"
+            BorderBrush="#24FFFFFF"
+            BorderThickness="1"
+            CornerRadius="14"
+            BoxShadow="0 10 30 0 #55000000">
+
+        <Grid RowDefinitions="Auto,Auto,*,Auto"
+              RowSpacing="16">
+
+            <!-- ====================================================
+                 标题区域
+                 ==================================================== -->
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="12">
+
+                <!-- 标题图标 -->
+
+                <Border Grid.Column="0"
+                        Width="32"
+                        Height="32"
+                        Background="#122A2A2E"
+                        BorderBrush="#20FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="9">
+
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource IconFont}"
+                               FontSize="15"
+                               Foreground="#0088FF"
+                               Text="&#xF8B9;" />
+
+                </Border>
+
+                <!-- 标题 -->
+
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+
+                    <TextBlock FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#F5F5F7"
+                               Text="打印机设置" />
+
+                    <TextBlock FontSize="11"
+                               Foreground="#8E8E93"
+                               Text="指定每种纸张尺寸对应的打印机设置，或保持默认设置不变。" />
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- ====================================================
+                 基本信息
+                 ==================================================== -->
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="Auto,*,20,Auto,*"
+                  ColumnSpacing="8">
+
+                <!-- 配置名称 -->
+
+                <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="#A1A1A6"
+                           Text="配置名称" />
+
+                <TextBox Grid.Column="1"
+                         Height="24"
+                         VerticalContentAlignment="Center"
+                         VerticalAlignment="Center"
+                         Padding="8,0"
+                         PlaceholderText="请输入配置名称"
+                         Text="{Binding Name}" />
+
+                <!-- 配置描述 -->
+
+                <TextBlock Grid.Column="3"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="#A1A1A6"
+                           Text="配置描述" />
+
+                <TextBox Grid.Column="4"
+                         Height="24"
+                         VerticalAlignment="Center"
+                         Padding="8,0"
+                         VerticalContentAlignment="Center"
+                         PlaceholderText="请输入备注或描述信息"
+                         Text="{Binding Description}" />
+
+            </Grid>
+
+            <!-- ====================================================
+                 打印机设置表格
+                 ==================================================== -->
+
+            <Border Grid.Row="2"
+                    Background="#161618"
+                    BorderBrush="#1CFFFFFF"
+                    BorderThickness="1"
+                    ClipToBounds="True"
+                    CornerRadius="10">
+
+                <TableView HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch"
+                           ItemsSource="{Binding PrinterSettingsProfiles}">
+
+                    <TableView.Columns>
+
+                        <!-- ==================================================
+                             类型
+                             ================================================== -->
+
+                        <TableViewColumn Width="70"
+                                         Binding="{Binding Type}"
+                                         Header="类型" />
+
+                        <!-- ==================================================
+                             打印机名称
+                             ================================================== -->
+
+                        <TableViewColumn Width="160">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="12"
+                                                   Foreground="#0088FF"
+                                                   Text="&#xF028;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="打印机名称" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <ComboBox Width="140"
+                                              Height="24"
+                                              Margin="4,0"
+                                              HorizontalAlignment="Center"
+                                              ItemsSource="{Binding PrinterNameOptions}"
+                                              SelectedItem="{Binding PrinterName}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             纸张尺寸
+                             ================================================== -->
+
+                        <TableViewColumn Width="130">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="12"
+                                                   Foreground="#0088FF"
+                                                   Text="&#xECFB;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="纸张尺寸" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <ComboBox Width="110"
+                                              Height="24"
+                                              Margin="4,0"
+                                              HorizontalAlignment="Center"
+                                              ItemsSource="{Binding PaperSizeOptions}"
+                                              SelectedItem="{Binding PaperSize}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             宽度
+                             ================================================== -->
+
+                        <TableViewColumn Width="110">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xF49D;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="宽度 (mm)" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <NumericUpDown Width="90"
+                                                   Height="24"
+                                                   Margin="4,0"
+                                                   HorizontalAlignment="Center"
+                                                   ShowButtonSpinner="False"
+                                                   Value="{Binding Width}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             高度
+                             ================================================== -->
+
+                        <TableViewColumn Width="110">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xF49B;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="高度 (mm)" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <NumericUpDown Width="90"
+                                                   Height="24"
+                                                   Margin="4,0"
+                                                   HorizontalAlignment="Center"
+                                                   ShowButtonSpinner="False"
+                                                   Value="{Binding Height}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             方向
+                             ================================================== -->
+
+                        <TableViewColumn Width="120">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xEBBE;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="方向" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <ComboBox Width="100"
+                                              Height="24"
+                                              Margin="4,0"
+                                              HorizontalAlignment="Center"
+                                              ItemsSource="{Binding OrientationOptions}"
+                                              SelectedItem="{Binding Orientation}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             源托盘
+                             ================================================== -->
+
+                        <TableViewColumn Width="130">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xF45E;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="源托盘" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <ComboBox Width="110"
+                                              Height="24"
+                                              Margin="4,0"
+                                              HorizontalAlignment="Center"
+                                              ItemsSource="{Binding SourceTrayOptions}"
+                                              SelectedItem="{Binding SourceTray}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             色彩模式
+                             ================================================== -->
+
+                        <TableViewColumn Width="130">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xEFC5;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="色彩模式" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <ComboBox Width="110"
+                                              Height="24"
+                                              Margin="4,0"
+                                              HorizontalAlignment="Center"
+                                              ItemsSource="{Binding DrawingColorOptions}"
+                                              SelectedItem="{Binding DrawingColor}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                        <!-- ==================================================
+                             缩放适配
+                             ================================================== -->
+
+                        <TableViewColumn Width="100">
+
+                            <TableViewColumn.HeaderTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="11"
+                                                   Foreground="#8E8E93"
+                                                   Text="&#xF5B9;" />
+
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="缩放适配" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </TableViewColumn.HeaderTemplate>
+
+                            <TableViewColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <CheckBox HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              IsChecked="{Binding ScaleToFit}" />
+
+                                </DataTemplate>
+
+                            </TableViewColumn.CellTemplate>
+
+                        </TableViewColumn>
+
+                    </TableView.Columns>
+
+                </TableView>
+
+            </Border>
+
+            <!-- ====================================================
+                 底部操作栏
+                 ==================================================== -->
+
+            <Grid Grid.Row="3"
+                  ColumnDefinitions="Auto,*"
+                  Margin="0,4,0,0">
+
+                <!-- ==================================================
+                     打印份数
+                     ================================================== -->
+
+                <StackPanel Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <TextBlock VerticalAlignment="Center"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#A1A1A6"
+                               Text="打印份数" />
+
+                    <NumericUpDown Width="92"
+                                   Height="24"
+                                   VerticalAlignment="Center"
+                                   ButtonSpinnerLocation="Right"
+                                   FormatString="0"
+                                   Maximum="999"
+                                   Minimum="1"
+                                   Value="{Binding Copies}" />
+
+                </StackPanel>
+
+                <!-- ==================================================
+                     操作按钮
+                     ================================================== -->
+
+                <StackPanel Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Button Classes="MacSecondary"
+                            Height="24"
+                            MinWidth="70"
+                            Command="{Binding CancelCommand}"
+                            Content="取消" />
+
+                    <Button Classes="MacPrimary"
+                            Height="24"
+                            MinWidth="82"
+                            Command="{Binding ConfirmCommand}"
+                            Content="保存设置" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+
+</UserControl>

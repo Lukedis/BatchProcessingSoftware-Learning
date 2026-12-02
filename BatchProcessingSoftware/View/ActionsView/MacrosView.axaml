@@ -1,0 +1,572 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.MacrosView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:local="clr-namespace:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <!--
+        ============================================================
+        Macros
+        macOS 27 Dark Style
+        ============================================================
+    -->
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260,*"
+          ColumnSpacing="14">
+
+        <!--
+            ========================================================
+            1. LEFT - Macro List
+            ========================================================
+        -->
+
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+
+            <!--
+                ====================================================
+                Header
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="宏操作" />
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="宏操作可用于在零件、工程图和装配体上运行宏。" />
+
+            <!--
+                ====================================================
+                Macro List Card
+                ====================================================
+            -->
+
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#1B1B1D"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!--
+                        Add Button
+                    -->
+
+                    <IconButton Grid.Row="0"
+                                Height="30"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                ButtonContent="新建宏操作"
+                                Command="{Binding AddNewMacrosCommand}"
+                                IconText="&#xEA0F;" />
+
+                    <!--
+                        Macro List
+                    -->
+
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+
+                        <ListBox Background="Transparent"
+                                 Foreground="#F5F5F7"
+                                 ItemsSource="{Binding Macros}"
+                                 SelectedValue="{Binding SelectedMacrosId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="local:MacrosViewModel">
+
+                                    <Grid
+                                        Background="Transparent"
+                                        ColumnDefinitions="*,Auto">
+
+                                        <!--
+                                            Macro Name
+                                        -->
+
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="8,0,4,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   Foreground="#E5E5EA"
+                                                   Text="{Binding JobName}"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!--
+                                            Delete Button
+                                        -->
+
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Margin="2,0,4,0"
+                                                        Classes="destructive"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteMacrosCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        FontSize="18"
+                                                        IconText="&#xEC24;"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+
+                                            <IconOnlyButton.Transitions>
+
+                                                <Transitions>
+
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+
+                                                </Transitions>
+
+                                            </IconOnlyButton.Transitions>
+
+                                        </IconOnlyButton>
+
+                                    </Grid>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--
+            ========================================================
+            2. EMPTY STATE
+            ========================================================
+        -->
+
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !HasMacros}"
+                    Orientation="Vertical"
+                    Spacing="10">
+
+            <!--
+                Icon
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Opacity="0.7"
+                       Text="&#xEC94;" />
+
+            <!--
+                Title
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="宏操作可用于在零件、工程图和装配体上运行宏。" />
+
+            <!--
+                Description
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="首先，创建一个新的宏操作。" />
+
+            <!--
+                Add Button
+            -->
+
+            <IconButton Width="155"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Center"
+                        Command="{Binding AddNewMacrosCommand}"
+                        ButtonContent="新建宏操作"
+                        CornerRadius="99"
+                        IconText="&#xEA0F;" />
+
+        </StackPanel>
+
+        <!--
+            ========================================================
+            3. RIGHT - Macro Editor
+            ========================================================
+        -->
+
+        <Grid Grid.Column="1"
+              IsVisible="{Binding HasMacros}"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <!--
+                ====================================================
+                3.1 General Settings
+                ====================================================
+            -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+
+                <!--
+                    Header
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="运行宏操作" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="配置宏操作的基本属性" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      RowSpacing="10">
+
+                    <!--
+                        =================================================
+                        Basic Information
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="0"
+                            Padding="12"
+                            Background="#1B1B1D"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12">
+
+                        <StackPanel Spacing="10">
+
+                            <!--
+                                Job Name
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务名称" />
+
+                                <TextBox Name="JobNameTextBox"
+                                         Height="34"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         BorderThickness="1"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedMacros.JobName}" />
+
+                            </StackPanel>
+
+                            <!--
+                                Description
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务描述" />
+
+                                <TextBox Height="52"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         BorderThickness="1"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Text="{Binding SelectedMacros.Description}"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top" />
+
+                            </StackPanel>
+
+                            <!--
+                                Macro Path
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="宏路径" />
+
+                                <TextBox Height="34"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         BorderThickness="1"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedMacros.MacroPath}"
+                                         PlaceholderText="CharacterEllipsis" />
+
+                            </StackPanel>
+
+                            <!--
+                                Module Name
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="模块名称" />
+
+                                <TextBox Height="34"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         BorderThickness="1"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedMacros.ModuleName}" />
+
+                            </StackPanel>
+
+                            <!--
+                                Exclude Options
+                            -->
+
+                            <Border Margin="0,2,0,0"
+                                    Padding="10"
+                                    Background="#202023"
+                                    BorderBrush="#303034"
+                                    BorderThickness="1"
+                                    CornerRadius="9">
+
+                                <StackPanel Spacing="8">
+
+                                    <!--
+                                        Section Title
+                                    -->
+
+                                    <TextBlock FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="#F5F5F7"
+                                               Text="执行范围" />
+
+                                    <!--
+                                        Exclude Assemblies
+                                    -->
+
+                                    <CheckBox Content="排除程序集"
+                                              Foreground="#F5F5F7"
+                                              IsChecked="{Binding SelectedMacros.ExcludeAssemblies}" />
+
+                                    <!--
+                                        Exclude Drawings
+                                    -->
+
+                                    <CheckBox Content="排除图纸"
+                                              Foreground="#F5F5F7"
+                                              IsChecked="{Binding SelectedMacros.ExcludeDrawings}" />
+
+                                    <!--
+                                        Exclude Parts
+                                    -->
+
+                                    <CheckBox Content="排除零件"
+                                              Foreground="#F5F5F7"
+                                              IsChecked="{Binding SelectedMacros.ExcludeParts}" />
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                3.2 Configuration
+                ====================================================
+            -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*,Auto">
+
+                <!--
+                    Header
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="配置" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="设置宏操作的应用方式" />
+
+                <!--
+                    Configuration Card
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel VerticalAlignment="Top"
+                                Spacing="12">
+
+                        <!--
+                            Section Title
+                        -->
+
+                        <TextBlock FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F5F5F7"
+                                   Text="宏设置" />
+
+                        <!--
+                            Description
+                        -->
+
+                        <TextBlock MaxWidth="260"
+                                   FontSize="11"
+                                   Foreground="#8E8E93"
+                                   Text="指定宏文件和模块后，系统将在对应的模型、工程图或装配体上执行宏。"
+                                   TextWrapping="Wrap" />
+
+                        <!--
+                            Current Status
+                        -->
+
+                        <Border Margin="0,4,0,0"
+                                Padding="10"
+                                Background="#202023"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="9">
+
+                            <StackPanel Spacing="6">
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="当前状态" />
+
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="等待执行" />
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!--
+                            Macro Information
+                        -->
+
+                        <Border Padding="10"
+                                Background="#202023"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="9">
+
+                            <StackPanel Spacing="7">
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="宏文件" />
+
+                                <TextBlock FontSize="12"
+                                           Foreground="#E5E5EA"
+                                           Text="{Binding SelectedMacros.MacroPath}"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    Save / Cancel
+                    =================================================
+                -->
+
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding SelectedMacros.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Button Classes="Cancel"
+                            Command="{Binding CancelMacrosCommand}"
+                            Content="取消修改" />
+
+                    <Button Classes="Save"
+                            Command="{Binding SaveMacrosCommand}"
+                            Content="保存修改" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

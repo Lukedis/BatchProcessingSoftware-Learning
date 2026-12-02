@@ -1,0 +1,103 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.PageViews.ActionsPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:control="using:BatchProcessingSoftware.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:view="using:BatchProcessingSoftware.View.ActionsView"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             Background="#FF191919"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.PageRoute">
+            <Setter Property="RenderTransformOrigin" Value="50% 50%" />
+            <Style.Animations>
+                <Animation Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.3">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.95" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.95" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.0" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="16,12,16,16"
+          Classes="PageRoute"
+          RowDefinitions="Auto, *">
+
+        <!--  Header  -->
+        <control:HeaderBanner Grid.Row="0"
+                              IconText="&#xF009;"
+                              Heading1="操作项管理"
+                              Heading2="创建并配置批量处理流程中所使用的各类操作规则。" />
+
+        <!--  Tab 内容  -->
+        <Grid Grid.Row="1">
+
+            <control:SlideTabControl Name="ActionsTabControl"
+                                     SelectedItem="{Binding SelectedPrintJob}"
+                                     SelectionChanged="ActionTab_OnSelectionChanged">
+
+                <TabItem Tag="&#xF028;"
+                         Header="打印"
+                         IsSelected="True">
+                    <view:PrintJobView />
+                </TabItem>
+
+                <TabItem Tag="&#xF10B;"
+                         Header="自定义属性">
+                    <view:CustomPropertiesView />
+                </TabItem>
+
+                <TabItem Tag="&#xECF8;"
+                         Header="文件信息">
+                    <view:FileInfoView />
+                </TabItem>
+
+                <TabItem Tag="&#xF5F6;"
+                         Header="另存模型">
+                    <view:SaveModelView />
+                </TabItem>
+
+                <TabItem Tag="&#xF35F;"
+                         Header="另存绘图">
+                    <view:SaveDrawingView />
+                </TabItem>
+
+                <TabItem Tag="&#xECD8;"
+                         Header="导入文件">
+                    <view:ImportFileView />
+                </TabItem>
+
+                <TabItem Tag="&#xEEE9;"
+                         Header="绘图模板">
+                    <view:DrawingTemplateView />
+                </TabItem>
+
+                <TabItem Tag="&#xEDC1;"
+                         Header="宏指令">
+                    <view:MacrosView />
+                </TabItem>
+
+            </control:SlideTabControl>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

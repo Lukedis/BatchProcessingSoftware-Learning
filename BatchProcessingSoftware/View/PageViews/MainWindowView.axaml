@@ -1,0 +1,360 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.PageViews.MainWindowView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:attachedPropertys="clr-namespace:BatchProcessingSoftware.AttachedProperties"
+             xmlns:controls="using:BatchProcessingSoftware.TemplateControls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:BatchProcessingSoftware.ViewModel.PageViewModels"
+             d:DataContext="{x:Static design:DesignData.MainWindowViewModel}"
+             d:DesignHeight="756"
+             d:DesignWidth="1280"
+             x:DataType="vm:MainWindowViewModel"
+             mc:Ignorable="d">
+
+    <Grid ColumnDefinitions="210,*">
+
+        <!--  侧边栏  -->
+        <Grid Grid.Column="0"
+              Background="#FF191919"
+              RowDefinitions="Auto,*,Auto">
+
+            <Border Grid.Row="0"
+                    Grid.RowSpan="3"
+                    Width="1"
+                    HorizontalAlignment="Right"
+                    Background="#29292D" />
+
+            <Grid Grid.Row="0"
+                  Margin="14,16,14,14"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+
+                <!--  图标  -->
+                <Border Grid.Column="0"
+                        Width="36"
+                        Height="36"
+                        CornerRadius="10"
+                        BoxShadow="0 4 14 0 #400A84FF">
+
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Offset="0" Color="#5AA9FF" />
+                            <GradientStop Offset="0.5" Color="#3988F7" />
+                            <GradientStop Offset="1" Color="#2563EB" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource IconFont}"
+                               FontSize="17"
+                               Foreground="#FFFFFF"
+                               Text="&#xF3D7;" />
+
+                </Border>
+
+                <!--  标题内容  -->
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+
+                        <TextBlock FontSize="13"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="Batch Tool" />
+
+                        <Border Padding="5,2"
+                                VerticalAlignment="Center"
+                                Background="#180A84FF"
+                                BorderBrush="#300A84FF"
+                                BorderThickness="1"
+                                CornerRadius="5">
+
+                            <TextBlock FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="#5AA9FF"
+                                       Text="PRO" />
+
+                        </Border>
+
+                    </StackPanel>
+
+                    <TextBlock FontSize="10"
+                               Foreground="#8E8E93"
+                               Text="SolidWorks 批处理" />
+
+                </StackPanel>
+
+            </Grid>
+
+            <!--  导航按钮  -->
+            <ScrollViewer Grid.Row="1"
+                          Padding="10,0,10,8"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+
+                <Grid Name="NavigationContainer"
+                      attachedPropertys:SideBarIndicatorBehavior.Indicator="{Binding #SharedIndicator}">
+
+                    <!--
+            ========================================================
+            Selected Indicator
+            ========================================================
+        -->
+
+                    <Border Name="SharedIndicator"
+                            Width="182"
+                            Height="30"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Background="#0CFFFFFF"
+                            BorderBrush="#28FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Opacity="0"
+                            IsHitTestVisible="False"
+                            ZIndex="0">
+
+                        <Border.Transitions>
+
+                            <Transitions>
+
+                                <!--
+                        选中项目切换时平滑移动
+                    -->
+
+                                <TransformOperationsTransition Property="RenderTransform"
+                                                               Duration="0:0:0.22"
+                                                               Easing="CubicEaseOut" />
+
+                                <!--
+                        首次出现 / 消失
+                    -->
+
+                                <DoubleTransition Property="Opacity"
+                                                  Duration="0:0:0.16"
+                                                  Easing="CubicEaseOut" />
+
+                                <!--
+                        轻微背景过渡
+                    -->
+
+                                <BrushTransition Property="Background"
+                                                 Duration="0:0:0.16"
+                                                 Easing="CubicEaseOut" />
+
+                                <BrushTransition Property="BorderBrush"
+                                                 Duration="0:0:0.16"
+                                                 Easing="CubicEaseOut" />
+
+                            </Transitions>
+
+                        </Border.Transitions>
+
+                    </Border>
+
+                    <!--
+            ========================================================
+            Navigation Menu
+            ========================================================
+        -->
+
+                    <StackPanel Name="NavigationPanel"
+                                Spacing="16"
+                                ZIndex="1">
+
+                        <!--
+                ====================================================
+                Group 1 - 工作流程
+                ====================================================
+            -->
+
+                        <StackPanel Spacing="3">
+
+                            <TextBlock Margin="10,6,0,4"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#636366"
+                                       Text="工作流程" />
+
+                            <controls:NavigationButton ButtonContent="控制台"
+                                                       Command="{Binding NavigateToHomePageCommand}"
+                                                       IconText="&#xF578;"
+                                                       IsSelected="{Binding IsHomePageIsActive}" />
+
+                            <controls:NavigationButton ButtonContent="任务"
+                                                       Command="{Binding NavigateToJobPageCommand}"
+                                                       IconText="&#xED3D;"
+                                                       IsSelected="{Binding IsJobPageIsActive}" />
+
+                            <controls:NavigationButton ButtonContent="任务流程"
+                                                       Command="{Binding NavigateToProcessPageCommand}"
+                                                       IconText="&#xED70;"
+                                                       IsSelected="{Binding IsProcessPageIsActive}" />
+
+                            <controls:NavigationButton ButtonContent="动作执行"
+                                                       Command="{Binding NavigateToActionsPageCommand}"
+                                                       IconText="&#xF009;"
+                                                       IsSelected="{Binding IsActionsPageIsActive}" />
+
+                            <controls:NavigationButton ButtonContent="宏库管理"
+                                                       Command="{Binding NavigateToMacrosPageCommand}"
+                                                       IconText="&#xED46;"
+                                                       IsSelected="{Binding IsMacrosPageIsActive}" />
+
+                        </StackPanel>
+
+                        <!--
+                ====================================================
+                Group 2 - 数据中心
+                ====================================================
+            -->
+
+                        <StackPanel Spacing="3">
+
+                            <TextBlock Margin="10,0,0,4"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#636366"
+                                       Text="数据中心" />
+
+                            <controls:NavigationButton ButtonContent="报告分析"
+                                                       Command="{Binding NavigateToReporterPageCommand}"
+                                                       IconText="&#xEFA9;"
+                                                       IsSelected="{Binding IsReporterPageIsActive}" />
+
+                            <controls:NavigationButton ButtonContent="历史日志"
+                                                       Command="{Binding NavigateToHistoryPageCommand}"
+                                                       IconText="&#xEE17;"
+                                                       IsSelected="{Binding IsHistoryPageIsActive}" />
+
+                        </StackPanel>
+
+                        <!--
+                ====================================================
+                Group 3 - 偏好设置
+                ====================================================
+            -->
+
+                        <StackPanel Spacing="3">
+
+                            <TextBlock Margin="10,0,0,4"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#636366"
+                                       Text="偏好设置" />
+
+                            <controls:NavigationButton ButtonContent="系统设置"
+                                                       Command="{Binding NavigateToSettingsPageCommand}"
+                                                       IconText="&#xF0E4;"
+                                                       IsSelected="{Binding IsSettingsPageIsActive}" />
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </ScrollViewer>
+
+            <!--
+                ====================================================
+                1.3 SolidWorks Connection Status
+                ====================================================
+            -->
+
+            <Border Grid.Row="2"
+                    Margin="10,6,10,12"
+                    Padding="10"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="11">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      RowDefinitions="Auto,Auto">
+
+                    <!--
+                        Connection Indicator
+                    -->
+
+                    <Ellipse Grid.Row="0"
+                             Grid.Column="0"
+                             Width="7"
+                             Height="7"
+                             Margin="2,0,8,0"
+                             VerticalAlignment="Center"
+                             Fill="#30D158" />
+
+                    <!--
+                        Connection Text
+                    -->
+
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="1"
+                               VerticalAlignment="Center"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#E5E5EA"
+                               Text="SolidWorks 已连接" />
+
+                    <!--
+                        Close Application
+                    -->
+
+                    <CloseAppButton Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding CloseApplicationCommand}"
+                                    IconText="&#xEB99;"
+                                    ToolTip.ShowDelay="200"
+                                    ToolTip.Tip="退出系统" />
+
+                    <!--
+                        Process Information
+                    -->
+
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"
+                               Margin="17,4,0,0"
+                               FontSize="10"
+                               Foreground="#636366"
+                               Text="SW2024 · IDLE" />
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--  右侧内容  -->
+        <Border Grid.Column="1"
+                Background="#FF191919">
+
+            <ContentControl Content="{Binding CurrentPage}" />
+
+        </Border>
+
+        <!--  全局提示框  -->
+        <Grid Grid.Column="0"
+              Grid.ColumnSpan="2"
+              IsVisible="{Binding DialogService.CurrentDialog.IsOpenDialog, FallbackValue=false}">
+
+            <Border Background="#99000000" />
+
+            <ContentControl HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{Binding DialogService.CurrentDialog}" />
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

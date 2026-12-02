@@ -1,0 +1,378 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.PrintJobView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:actionsViewModel="clr-namespace:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260,*"
+          ColumnSpacing="14">
+        <!--  LEFT 打印任务列表  -->
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+            <!--  标题  -->
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="打印操作" />
+            <!--  描述  -->
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="管理与选择需要批量执行的打印任务。" />
+
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    BoxShadow="0 4 16 0 #50000000">
+                <Grid RowDefinitions="Auto,*">
+                    <!--  新建任务  -->
+                    <IconButton Grid.Row="0"
+                                Height="32"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding AddNewPrintJobCommand}"
+                                ButtonContent="添加新任务"
+                                IconText="&#xEA0F;" />
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#19191B"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <ListBox Background="Transparent"
+                                 ItemsSource="{Binding PrintJobs}"
+                                 SelectedValue="{Binding SelectedPrintJobId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="actionsViewModel:PrintJobViewModel">
+                                    <Grid Background="Transparent"
+                                          ColumnDefinitions="*,Auto">
+                                        <!--  任务名称  -->
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="8,0,4,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   Foreground="#E5E5EA"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Text="{Binding JobName}" />
+                                        <!--  删除  -->
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Margin="2,0,4,0"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        FontSize="20"
+                                                        Classes="destructive"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteSelectedPrintJobCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        IconText="&#xEC24;">
+                                            <IconOnlyButton.Transitions>
+                                                <Transitions>
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+                                                </Transitions>
+                                            </IconOnlyButton.Transitions>
+                                        </IconOnlyButton>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!--  EMPTY STATE  -->
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !HasPrintJobs}"
+                    Orientation="Vertical"
+                    Spacing="10">
+            <!--  Icon  -->
+            <TextBlock HorizontalAlignment="Center"
+                       Opacity="0.8"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Text="&#xEC94;" />
+            <!--  Title  -->
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="暂时还没有要打印的操作" />
+            <!--  Description  -->
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="请在左侧点击“添加新任务”开始配置" />
+            <!--  Add  -->
+            <IconButton Width="150"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Center"
+                        CornerRadius="99"
+                        Command="{Binding AddNewPrintJobCommand}"
+                        ButtonContent="添加新的打印操作" />
+        </StackPanel>
+
+        <!--  RIGHT 配置详情  -->
+        <Grid Grid.Column="1"
+              IsVisible="{Binding HasPrintJobs}"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+            <!--  第一列：通用设置  -->
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+                <!--  标题  -->
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="通用设置" />
+                <!--  描述  -->
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="配置任务基本属性及设备参数。" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      RowSpacing="10">
+                    <!--  基本表单  -->
+                    <Border Grid.Row="0"
+                            Padding="12"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            BoxShadow="0 4 16 0 #50000000">
+                        <StackPanel Spacing="10">
+                            <!--  任务名称  -->
+                            <StackPanel Spacing="4">
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务名称" />
+                                <TextBox Name="JobNameTextBox"
+                                         Height="34"
+                                         Text="{Binding SelectedPrintJob.JobName}" />
+                            </StackPanel>
+                            <!--  任务描述  -->
+                            <StackPanel Spacing="4">
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务描述" />
+                                <TextBox Height="52"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Text="{Binding SelectedPrintJob.Description}" />
+                            </StackPanel>
+                            <!--  打印选项  -->
+                            <StackPanel Margin="0,2,0,0"
+                                        Orientation="Horizontal"
+                                        Spacing="16">
+                                <CheckBox Content="打印模型"
+                                          IsChecked="{Binding SelectedPrintJob.PrintModel}" />
+                                <CheckBox Content="打印绘制"
+                                          IsChecked="{Binding SelectedPrintJob.PrintDrawings}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!--  打印机配置  -->
+                    <Border Grid.Row="1"
+                            Padding="12"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            BoxShadow="0 4 16 0 #50000000">
+                        <Grid RowDefinitions="Auto,Auto,*,Auto"
+                              RowSpacing="6">
+                            <!--  标题  -->
+                            <TextBlock Grid.Row="0"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#F5F5F7"
+                                       Text="打印机设置" />
+                            <!--  描述  -->
+                            <TextBlock Grid.Row="1"
+                                       FontSize="11"
+                                       Foreground="#8E8E93"
+                                       Text="选择物理设备与纸张尺寸配置文件" />
+                            <!--  打印机设置列表  -->
+                            <Border Grid.Row="2"
+                                    Padding="3"
+                                    Background="#19191B"
+                                    BorderBrush="#303034"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <ListBox Background="Transparent"
+                                         ItemsSource="{Binding PrinterSettings}"
+                                         SelectedValue="{Binding SelectedPrintJob.PrinterSettingsId}"
+                                         SelectedValueBinding="{Binding Id}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="actionsViewModel:PrintSettingsViewModel">
+                                            <Grid Background="Transparent"
+                                                  ColumnDefinitions="*,Auto">
+                                                <!--  名称 + 描述  -->
+                                                <StackPanel Grid.Column="0"
+                                                            VerticalAlignment="Center"
+                                                            Orientation="Vertical"
+                                                            Spacing="1">
+                                                    <TextBlock FontSize="12"
+                                                               FontWeight="Medium"
+                                                               Foreground="#E5E5EA"
+                                                               Text="{Binding Name}" />
+                                                    <TextBlock Name="Description"
+                                                               FontSize="10"
+                                                               Foreground="#8E8E93"
+                                                               Text="{Binding Description}" />
+                                                </StackPanel>
+                                                <!--  操作按钮  -->
+                                                <StackPanel Grid.Column="1"
+                                                            VerticalAlignment="Center"
+                                                            Opacity="{Binding $parent[ListBoxItem].IsSelected}"
+                                                            IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                            Orientation="Horizontal"
+                                                            Spacing="5">
+                                                    <StackPanel.Transitions>
+                                                        <Transitions>
+                                                            <DoubleTransition Easing="CubicEaseOut"
+                                                                              Property="Opacity"
+                                                                              Duration="0:0:0.2" />
+                                                        </Transitions>
+                                                    </StackPanel.Transitions>
+                                                    <!--  编辑  -->
+                                                    <Panel IsVisible="{Binding CanEdit}">
+                                                        <IconOnlyButton FontSize="20"
+                                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).EditSelectedPrintSettingsCommand}"
+                                                                        CommandParameter="{Binding Id}"
+                                                                        IconText="&#xF629;" />
+                                                    </Panel>
+                                                    <!--  删除  -->
+                                                    <Panel IsVisible="{Binding CanDelete}">
+                                                        <IconOnlyButton FontSize="20"
+                                                                        Classes="destructive"
+                                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteSelectedPrintSettingsCommand}"
+                                                                        CommandParameter="{Binding Id}"
+                                                                        IconText="&#xEC23;" />
+                                                    </Panel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+                            <!--  添加打印设置  -->
+                            <IconButton Grid.Row="3"
+                                        Height="30"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Bottom"
+                                        Command="{Binding AddNewPrintSettingsCommand}"
+                                        ButtonContent="添加新的打印设置"
+                                        IconText="&#xF4B1;" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!--  第二列：绘制设置  -->
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*,Auto">
+                <!--  标题  -->
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="绘制设置" />
+                <!--  描述  -->
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="配置仅适用于图纸的相关高级过滤属性。" />
+                <!--  高级绘制设置  -->
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#202023"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        BoxShadow="0 4 16 0 #50000000">
+                    <StackPanel Spacing="10">
+                        <!--  打印范围  -->
+                        <StackPanel Spacing="4">
+                            <TextBlock FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#8E8E93"
+                                       Text="打印范围" />
+                            <TextBox Text="{Binding SelectedPrintJob.PrintDrawingRange}" />
+                        </StackPanel>
+                        <!--  排除列表  -->
+                        <StackPanel Spacing="4">
+                            <Grid Margin="0,2,0,2"
+                                  ColumnDefinitions="Auto,*">
+                                <ToggleButton Grid.Column="0"
+                                              VerticalAlignment="Center"
+                                              Classes="Switch"
+                                              IsChecked="{Binding SelectedPrintJob.DrawingExclusionIsWhite}" />
+                                <TextBlock Grid.Column="1"
+                                           Margin="6,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="12"
+                                           FontWeight="Medium"
+                                           Foreground="#E5E5EA"
+                                           Text="{Binding SelectedPrintJob.DrawingExclusionListTitle}" />
+                            </Grid>
+                            <TextBox Height="90"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     Text="{Binding SelectedPrintJob.DrawingExclusionList}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <!--  保存 / 取消  -->
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding SelectedPrintJob.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                    <Button Content="取消修改"
+                            Classes="Cancel"
+                            Command="{Binding CancelPrintJobCommand}" />
+                    <Button Content="保存修改"
+                            Classes="Save"
+                            Command="{Binding SavePrintJobCommand}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

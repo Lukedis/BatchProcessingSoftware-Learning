@@ -1,0 +1,445 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <Design.PreviewWith>
+        <Border Padding="32"
+                Background="#1C1C1E">
+            <StackPanel Spacing="22">
+
+                <!--  通用  -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12">
+
+                    <TextBlock Width="64"
+                               VerticalAlignment="Center"
+                               Foreground="#8E8E93"
+                               Text="通用" />
+
+                    <controls:IconOnlyButton IconText="&#xE713;" />
+
+                    <controls:IconOnlyButton Classes="ghost"
+                                             IconText="&#xE713;" />
+
+                </StackPanel>
+
+                <!--  编辑  -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12">
+
+                    <TextBlock Width="64"
+                               VerticalAlignment="Center"
+                               Foreground="#8E8E93"
+                               Text="编辑" />
+
+                    <controls:IconOnlyButton Classes="edit"
+                                             IconText="&#xE70F;" />
+
+                    <controls:IconOnlyButton Classes="edit-ghost"
+                                             IconText="&#xE70F;" />
+
+                </StackPanel>
+
+                <!--  删除  -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12">
+
+                    <TextBlock Width="64"
+                               VerticalAlignment="Center"
+                               Foreground="#8E8E93"
+                               Text="删除" />
+
+                    <controls:IconOnlyButton Classes="destructive"
+                                             IconText="&#xE872;" />
+
+                    <controls:IconOnlyButton Classes="destructive-ghost"
+                                             IconText="&#xE872;" />
+
+                </StackPanel>
+
+                <!--  Disabled  -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12">
+
+                    <TextBlock Width="64"
+                               VerticalAlignment="Center"
+                               Foreground="#8E8E93"
+                               Text="禁用" />
+
+                    <controls:IconOnlyButton IsEnabled="False"
+                                             IconText="&#xE713;" />
+
+                    <controls:IconOnlyButton Classes="edit"
+                                             IsEnabled="False"
+                                             IconText="&#xE70F;" />
+
+                    <controls:IconOnlyButton Classes="destructive"
+                                             IsEnabled="False"
+                                             IconText="&#xE872;" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+    ============================================================
+    Base
+    iOS / macOS Style
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton">
+
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="99" />
+
+        <Setter Property="Background" Value="#2C2C2E" />
+        <Setter Property="Foreground" Value="#F5F5F7" />
+
+        <Setter Property="BorderBrush" Value="#3A3A3C" />
+        <Setter Property="BorderThickness" Value="0.5" />
+
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+
+        <Setter Property="RenderTransform" Value="none" />
+
+        <Setter Property="Transitions">
+            <Transitions>
+
+                <!-- 只保留按下缩放，不做背景动画 -->
+                <TransformOperationsTransition
+                    Easing="0.16,1,0.3,1"
+                    Property="RenderTransform"
+                    Duration="0:0:0.14" />
+
+            </Transitions>
+        </Setter>
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Border"
+                        Width="{TemplateBinding Width}"
+                        Height="{TemplateBinding Height}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="0 1 2 0 #50000000">
+
+                    <!--
+                    不添加 BackgroundTransition
+                    不添加 BorderBrushTransition
+                -->
+
+                    <TextBlock Name="PART_Icon"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource IconFont}"
+                               FontSize="{TemplateBinding FontSize}"
+                               Foreground="{TemplateBinding Foreground}"
+                               Text="{TemplateBinding IconText}" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!--
+    ============================================================
+    Default Hover
+    悬停：
+    背景完全不变
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton:pointerover">
+
+        <!-- 不设置 Background -->
+
+        <Setter Property="Foreground" Value="#FFFFFF" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Default Pressed
+    按下：
+    背景完全不变
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton:pressed">
+
+        <!-- 不设置 Background -->
+
+        <Setter Property="Foreground" Value="#FFFFFF" />
+
+        <!-- 保留 iOS 风格轻微按压 -->
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Ghost
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton.ghost">
+
+        <Setter Property="Background" Value="#0FFFFFFF" />
+        <Setter Property="Foreground" Value="#D1D1D6" />
+        <Setter Property="BorderBrush" Value="#14FFFFFF" />
+
+    </Style>
+
+    <!-- Ghost Hover
+     背景不变化
+-->
+
+    <Style Selector="controls|IconOnlyButton.ghost:pointerover">
+
+        <!-- 不设置 Background -->
+
+        <Setter Property="Foreground" Value="#FFFFFF" />
+
+    </Style>
+
+    <!-- Ghost Pressed
+     背景不变化
+-->
+
+    <Style Selector="controls|IconOnlyButton.ghost:pressed">
+
+        <!-- 不设置 Background -->
+
+        <Setter Property="Foreground" Value="#FFFFFF" />
+
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Edit / Accent
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton.edit">
+
+        <Setter Property="Background" Value="#FF0069F9" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+
+        <Setter Property="BorderThickness"
+                Value="1 0 1 0" />
+
+        <Setter Property="BorderBrush"
+                Value="#FF39B5FE" />
+
+    </Style>
+
+    <!--
+    Edit Hover
+    背景保持 #FF0069F9
+-->
+
+    <Style Selector="controls|IconOnlyButton.edit:pointerover">
+
+        <Setter Property="Background"
+                Value="#FF0069F9" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#FF39B5FE" />
+
+    </Style>
+
+    <!--
+    Edit Pressed
+    背景保持 #FF0069F9
+-->
+
+    <Style Selector="controls|IconOnlyButton.edit:pressed">
+
+        <Setter Property="Background"
+                Value="#FF0069F9" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#FF39B5FE" />
+
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Edit Ghost
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton.edit-ghost">
+
+        <Setter Property="Background"
+                Value="#0D0069F9" />
+
+        <Setter Property="Foreground"
+                Value="#FF0069F9" />
+
+        <Setter Property="BorderBrush"
+                Value="#1A0069F9" />
+
+    </Style>
+
+    <!-- Hover：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.edit-ghost:pointerover">
+
+        <Setter Property="Foreground"
+                Value="#FF0069F9" />
+
+    </Style>
+
+    <!-- Pressed：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.edit-ghost:pressed">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Destructive
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton.destructive">
+
+        <Setter Property="Background"
+                Value="#351F1F" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#45FF453A" />
+
+    </Style>
+
+    <!-- Hover：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.destructive:pointerover">
+
+        <Setter Property="Background"
+                Value="#351F1F" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#45FF453A" />
+
+    </Style>
+
+    <!-- Pressed：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.destructive:pressed">
+
+        <Setter Property="Background"
+                Value="#351F1F" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#45FF453A" />
+
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Destructive Ghost
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton.destructive-ghost">
+
+        <Setter Property="Background"
+                Value="#0FFF453A" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#20FF453A" />
+
+    </Style>
+
+    <!-- Hover：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.destructive-ghost:pointerover">
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+    </Style>
+
+    <!-- Pressed：背景不变 -->
+
+    <Style Selector="controls|IconOnlyButton.destructive-ghost:pressed">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="RenderTransform"
+                Value="scale(0.97)" />
+
+    </Style>
+
+    <!--
+    ============================================================
+    Disabled
+    ============================================================
+-->
+
+    <Style Selector="controls|IconOnlyButton:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.38" />
+
+        <Setter Property="Cursor"
+                Value="Arrow" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+    </Style>
+
+</Styles>

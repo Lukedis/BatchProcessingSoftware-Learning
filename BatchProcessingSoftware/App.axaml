@@ -1,0 +1,57 @@
+<Application x:Class="BatchProcessingSoftware.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conoverter="using:BatchProcessingSoftware.ValueConverters"
+             xmlns:viewModelLocator="clr-namespace:BatchProcessingSoftware"
+             RequestedThemeVariant="Dark">
+    <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
+
+    <Application.DataTemplates>
+        <viewModelLocator:ViewModelLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="Styles/General.axaml" />
+        <StyleInclude Source="TemplateControls/NavigationButton.axaml" />
+        <StyleInclude Source="TemplateControls/CloseAppButton.axaml" />
+        <StyleInclude Source="TemplateControls/IconButton.axaml" />
+        <StyleInclude Source="Styles/ToggleButton.axaml" />
+        <StyleInclude Source="TemplateControls/IconOnlyButton.axaml" />
+        <StyleInclude Source="Styles/Buttons.axaml" />
+        <StyleInclude Source="Styles/DialogButtons.axaml" />
+        <StyleInclude Source="Styles/DraggableListBox.axaml" />
+        <StyleInclude Source="Styles/Flyout.axaml" />
+        <StyleInclude Source="TemplateControls/SummaryCard.axaml" />
+        <StyleInclude Source="TemplateControls/SortColumnHeader.axaml" />
+        <StyleInclude Source="TemplateControls/FilterButton.axaml" />
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="Assets/FontFamily/AppFontFamily.axaml" />
+                <ResourceInclude Source="Assets/Colors/AppColor.axaml" />
+                <ResourceInclude Source="Controls/CheckBox.axaml" />
+                <ResourceInclude Source="Controls/TextBox.axaml" />
+                <ResourceInclude Source="Controls/ComboBox.axaml" />
+                <ResourceInclude Source="Controls/ListBoxItem.axaml" />
+                <ResourceInclude Source="Controls/ComboBoxItem.axaml" />
+                <ResourceInclude Source="Controls/TabControlItem.axaml" />
+                <ResourceInclude Source="Controls/TabControl.axaml" />
+                <ResourceInclude Source="Controls/NumericUpDown.axaml" />
+                <ResourceInclude Source="Controls/ButtonSpinner.axaml" />
+                <ResourceInclude Source="Controls/ScrollBar.axaml" />
+                <ResourceInclude Source="Controls/ToolTip.axaml" />
+                <ResourceInclude Source="Controls/Buttons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+        <conoverter:BooleanToBoldFontConverter x:Key="BooleanToBoldFontConverter" />
+        <conoverter:FileNameConverter x:Key="FileNameConverter" />
+        <conoverter:SolidWorksFileIconConverter x:Key="SolidWorksFileIconConverter" />
+        <conoverter:JobStatusToProgressBrushConverter x:Key="JobStatusToProgressBrushConverter" />
+
+    </Application.Resources>
+
+</Application>

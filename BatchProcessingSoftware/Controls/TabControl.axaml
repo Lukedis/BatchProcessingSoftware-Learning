@@ -1,0 +1,521 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:BatchProcessingSoftware.Controls"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS 27 Dark Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Width="680"
+                Padding="32"
+                Background="#101012">
+
+            <local:SlideTabControl>
+
+                <TabItem Tag="&#xF028;"
+                         Header="打印">
+
+                    <Border Height="130"
+                            Margin="0,18,0,0"
+                            Padding="20"
+                            Background="#1C1C1E"
+                            BorderBrush="#38383A"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            BoxShadow="0 8 24 -6 #70000000">
+
+                        <TextBlock FontSize="14"
+                                   Foreground="#F5F5F7"
+                                   Text="打印选项与参数设置页面" />
+
+                    </Border>
+
+                </TabItem>
+
+                <TabItem Tag="&#xF10B;"
+                         Header="自定义属性">
+
+                    <Border Height="130"
+                            Margin="0,18,0,0"
+                            Padding="20"
+                            Background="#1C1C1E"
+                            BorderBrush="#38383A"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            BoxShadow="0 8 24 -6 #70000000">
+
+                        <TextBlock FontSize="14"
+                                   Foreground="#F5F5F7"
+                                   Text="自定义属性管理页面" />
+
+                    </Border>
+
+                </TabItem>
+
+                <TabItem Tag="&#xECF8;"
+                         Header="文件信息" />
+
+                <TabItem IsEnabled="False"
+                         Header="不可用" />
+
+            </local:SlideTabControl>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        macOS 27 Dark Colors
+        ============================================================
+    -->
+
+    <!-- 普通文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgNormal"
+                     Color="#98989D" />
+
+    <!-- Selected 文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgSelected"
+                     Color="#F5F5F7" />
+
+    <!-- Disabled 文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgDisabled"
+                     Color="#636366" />
+
+    <!--
+        ============================================================
+        TabItem
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type TabItem}"
+                  TargetType="TabItem">
+
+        <!--
+            ========================================================
+            Basic
+            ========================================================
+        -->
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Medium" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Foreground"
+                Value="{StaticResource MacDarkTabFgNormal}" />
+
+        <Setter Property="Padding"
+                Value="16,6" />
+
+        <Setter Property="Margin"
+                Value="0" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="CornerRadius"
+                Value="99" />
+
+        <Setter Property="MinHeight"
+                Value="32" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_LayoutRoot"
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalAlignment="Stretch"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <StackPanel Name="StackPanel"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+
+                        <!--
+                            ==================================================
+                            Icon
+                            ==================================================
+                        -->
+
+                        <TextBlock Name="PART_Icon"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource IconFont}"
+                                   FontSize="13"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   IsVisible="{Binding Tag,
+                                                       RelativeSource={RelativeSource TemplatedParent},
+                                                       Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Text="{TemplateBinding Tag}" />
+
+                        <!--
+                            ==================================================
+                            Header
+                            ==================================================
+                        -->
+
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!--
+            ============================================================
+            Access Key
+            ============================================================
+        -->
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+
+            <Setter Property="RecognizesAccessKey"
+                    Value="True" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Hover
+            ============================================================
+
+            完全不处理 Hover。
+
+            Background     不变
+            Foreground     不变
+            BorderBrush    不变
+            BoxShadow      不变
+
+            不添加任何 Transition。
+        -->
+
+        <Style Selector="^:pointerover" />
+
+        <!--
+            ============================================================
+            Pressed
+            ============================================================
+
+            完全不处理 Pressed。
+
+            不缩放
+            不改变颜色
+            不改变阴影
+            不改变透明度
+        -->
+
+        <Style Selector="^:pressed" />
+
+        <!--
+            ============================================================
+            Selected
+            ============================================================
+        -->
+
+        <Style Selector="^:selected">
+
+            <Setter Property="Foreground"
+                    Value="{StaticResource MacDarkTabFgSelected}" />
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Selected + Hover
+            ============================================================
+
+            Selected 状态下 Hover 仍然完全不改变视觉。
+        -->
+
+        <Style Selector="^:selected:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="{StaticResource MacDarkTabFgSelected}" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Setter Property="Foreground"
+                    Value="{StaticResource MacDarkTabFgDisabled}" />
+
+            <Setter Property="RenderTransform"
+                    Value="none" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled + Selected
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled:selected">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Foreground"
+                    Value="#F5F5F7" />
+
+        </Style>
+
+    </ControlTheme>
+
+    <!--
+        ============================================================
+        SlideTabControl
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type local:SlideTabControl}"
+                  TargetType="local:SlideTabControl">
+
+        <Setter Property="Margin"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="0" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <!--
+            ========================================================
+            Tab Layout
+            ========================================================
+        -->
+
+        <Setter Property="ItemsPanel">
+
+            <ItemsPanelTemplate>
+
+                <UniformGrid HorizontalAlignment="Stretch"
+                             Rows="1" />
+
+            </ItemsPanelTemplate>
+
+        </Setter>
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <DockPanel LastChildFill="True">
+
+                        <!--
+                            ==================================================
+                            Tab Strip
+                            ==================================================
+                        -->
+
+                        <Border DockPanel.Dock="{TemplateBinding TabStripPlacement}"
+                                Margin="0,0,0,18"
+                                Padding="3"
+                                Background="#1C1C1E"
+                                BorderBrush="#303033"
+                                BorderThickness="1"
+                                CornerRadius="99">
+
+                            <Panel HorizontalAlignment="Stretch">
+
+                                <!--
+                                    ==================================================
+                                    Selected Indicator
+                                    ==================================================
+
+                                    Indicator 是唯一负责 Selected 背景的元素。
+
+                                    TabItem：
+                                    - Hover 不变
+                                    - Pressed 不变
+                                    - 不绘制背景
+                                    - 不绘制 Border
+
+                                    Indicator：
+                                    - 负责 Selected 背景
+                                    - 保留滑动动画
+                                -->
+
+                                <Border Name="PART_Indicator"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Stretch"
+                                        BorderBrush="#48484A"
+                                        BorderThickness="1"
+                                        CornerRadius="99"
+                                        IsHitTestVisible="False"
+                                        BoxShadow="0 4 12 -3 #60000000, 0 1 3 -1 #50000000">
+
+                                    <Border.Background>
+
+                                        <LinearGradientBrush StartPoint="0%,0%"
+                                                             EndPoint="0%,100%">
+
+                                            <GradientStop Color="#414143"
+                                                          Offset="0" />
+
+                                            <GradientStop Color="#343436"
+                                                          Offset="0.5" />
+
+                                            <GradientStop Color="#2C2C2E"
+                                                          Offset="1" />
+
+                                        </LinearGradientBrush>
+
+                                    </Border.Background>
+
+                                    <!--
+                                        ==================================================
+                                        Indicator Animation
+                                        ==================================================
+
+                                        只保留：
+                                        Width
+                                        RenderTransform
+
+                                        不对：
+                                        Opacity
+                                        BoxShadow
+
+                                        做动画。
+                                    -->
+
+                                    <Border.Transitions>
+
+                                        <Transitions>
+
+                                            <DoubleTransition Easing="CubicEaseOut"
+                                                              Property="Width"
+                                                              Duration="0:0:0.20" />
+
+                                            <TransformOperationsTransition Easing="CubicEaseOut"
+                                                                           Property="RenderTransform"
+                                                                           Duration="0:0:0.20" />
+
+                                        </Transitions>
+
+                                    </Border.Transitions>
+
+                                </Border>
+
+                                <!--
+                                    ==================================================
+                                    Tab Items
+                                    ==================================================
+                                -->
+
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                HorizontalAlignment="Stretch"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+
+                            </Panel>
+
+                        </Border>
+
+                        <!--
+                            ==================================================
+                            Content
+                            ==================================================
+                        -->
+
+                        <Panel ClipToBounds="True">
+
+                            <ContentPresenter Name="PART_SelectedContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+
+                        </Panel>
+
+                    </DockPanel>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </ControlTheme>
+
+</ResourceDictionary>

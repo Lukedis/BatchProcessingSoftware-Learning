@@ -1,0 +1,101 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.1.1"/>
+        <PackageReference Include="Avalonia.Desktop" Version="12.1.1"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.1"/>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.10"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.10"/>
+        <PackageReference Include="System.Drawing.Common" Version="10.0.10"/>
+        <PackageReference Include="System.Windows.Extensions" Version="6.0.0"/>
+        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.0.7"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Remove="Assets\Font\极影毁片圆.ttf"/>
+        <AvaloniaResource Include="Assets\Font\极影毁片圆.ttf"/>
+        <None Remove="Assets\Font\remixicon.ttf"/>
+        <AvaloniaResource Include="Assets\Font\remixicon.ttf"/>
+        <None Remove="Assets\Images\airplane.jpg"/>
+        <None Remove="Assets\Font\LXGWWenKai-Regular.ttf"/>
+        <AvaloniaResource Include="Assets\Font\LXGWWenKai-Regular.ttf"/>
+        <None Update="Assets\Sounds\ConfirmDialogSound2.wav"
+              CopyToOutputDirectory="PreserveNewest"/>
+        <None Remove="Assets\Font\DreamHanSansCN-W11.ttf"/>
+        <AvaloniaResource Include="Assets\Font\DreamHanSansCN-W11.ttf"/>
+        <None Remove="Assets\Png\Print.png"/>
+        <AvaloniaResource Include="Assets\Png\Print.png"/>
+        <None Remove="Assets\Png\open-file.png"/>
+        <AvaloniaResource Include="Assets\Png\open-file.png"/>
+        <None Remove="Assets\Png\drawing.png"/>
+        <None Remove="Assets\Png\file.png"/>
+        <AvaloniaResource Include="Assets\Png\file.png"/>
+        <None Remove="Assets\Png\delete.png"/>
+        <AvaloniaResource Include="Assets\Png\delete.png"/>
+        <None Remove="Assets\Png\preview.png"/>
+        <None Remove="Assets\Png\fileref.png"/>
+        <AvaloniaResource Include="Assets\Png\fileref.png"/>
+        <None Remove="Assets\Png\drawings.png"/>
+        <AvaloniaResource Include="Assets\Png\drawings.png"/>
+        <None Remove="Assets\Png\links.png"/>
+        <AvaloniaResource Include="Assets\Png\links.png"/>
+        <None Remove="Assets\Png\prview.png"/>
+        <AvaloniaResource Include="Assets\Png\prview.png"/>
+        <None Remove="Assets\Png\reference.png"/>
+        <AvaloniaResource Include="Assets\Png\reference.png"/>
+        <AvaloniaResource Remove="BatchProcessingSoftware.Core\**"/>
+        <None Remove="BatchProcessingSoftware.Core\**"/>
+        <None Remove="Assets\SolidWorks\Assembly.png"/>
+        <AvaloniaResource Include="Assets\SolidWorks\Assembly.png"/>
+        <None Remove="Assets\SolidWorks\part.png"/>
+        <AvaloniaResource Include="Assets\SolidWorks\part.png"/>
+        <None Remove="Assets\SolidWorks\drawing.png"/>
+        <AvaloniaResource Include="Assets\SolidWorks\drawing.png"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="View\MainWindow.axaml.cs">
+            <DependentUpon>MainWindow.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+        <Compile Update="View\ActionsView\PrintSettingsView.axaml.cs">
+            <DependentUpon>PrintProfileView.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+        <Compile Remove="BatchProcessingSoftware.Core\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaXaml Remove="BatchProcessingSoftware.Core\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Remove="BatchProcessingSoftware.Core\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Remove="BatchProcessingSoftware.Core\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="BatchProcessingSoftware.Core\BatchProcessingSoftware.Core.csproj"/>
+    </ItemGroup>
+</Project>

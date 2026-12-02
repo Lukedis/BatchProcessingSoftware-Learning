@@ -1,0 +1,7 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Add Resources Here  -->
+    <FontFamily x:Key="MainTextFont">avares://BatchProcessingSoftware/Assets/Font/极影毁片圆.ttf#极影毁片圆 Medium</FontFamily>
+    <FontFamily x:Key="IconFont">avares://BatchProcessingSoftware/Assets/Font/remixicon.ttf#remixicon</FontFamily>
+    <FontFamily x:Key="LxgWenKai">avares://BatchProcessingSoftware/Assets/Font/LXGWWenKai-Regular.ttf#LXGW WenKai</FontFamily>
+    <FontFamily x:Key="YuanSans">avares://BatchProcessingSoftware/Assets/Font/DreamHanSansCN-W11.ttf</FontFamily>
+</ResourceDictionary>

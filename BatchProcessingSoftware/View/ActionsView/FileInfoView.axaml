@@ -1,0 +1,530 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.FileInfoView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:local="clr-namespace:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <!--
+        ============================================================
+        Root
+        ============================================================
+    -->
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260,*"
+          ColumnSpacing="14">
+
+        <!--
+            ========================================================
+            LEFT
+            文件信息操作列表
+            ========================================================
+        -->
+
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+
+            <!--
+                ====================================================
+                标题
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="文件信息操作" />
+
+            <!--
+                ====================================================
+                描述
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="管理文件信息操作" />
+
+            <!--
+                ====================================================
+                文件信息列表卡片
+                ====================================================
+            -->
+
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    BoxShadow="0 4 16 0 #50000000">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!--
+                        =================================================
+                        新建按钮
+                        =================================================
+                    -->
+
+                    <IconButton Grid.Row="0"
+                                Height="32"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding FileInfos.AddNewItemCommand}"
+                                ButtonContent="新建文件信息操作"
+                                IconText="&#xEA0F;" />
+
+                    <!--
+                        =================================================
+                        文件信息列表
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#19191B"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+
+                        <ListBox Background="Transparent"
+                                 ItemsSource="{Binding FileInfos.List}"
+                                 SelectedValue="{Binding FileInfos.SelectedItemId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="local:FileInfoViewModel">
+
+                                    <Grid
+                                        Background="Transparent"
+                                        ColumnDefinitions="*,Auto">
+
+                                        <!--
+                                            文件名称
+                                        -->
+
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="8,0,4,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="#E5E5EA"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Text="{Binding JobName}" />
+
+                                        <!--
+                                            删除按钮
+                                        -->
+
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Margin="2,0,4,0"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        FontSize="18"
+                                                        Classes="destructive"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).FileInfos.DeleteItemCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        IconText="&#xEC24;">
+
+                                            <IconOnlyButton.Transitions>
+
+                                                <Transitions>
+
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+
+                                                </Transitions>
+
+                                            </IconOnlyButton.Transitions>
+
+                                        </IconOnlyButton>
+
+                                    </Grid>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--
+            ========================================================
+            EMPTY STATE
+            没有文件信息
+            ========================================================
+        -->
+
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !FileInfos.ListHasItem}"
+                    Orientation="Vertical"
+                    Spacing="10">
+
+            <!--
+                Icon
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       Opacity="0.8"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Text="&#xEC94;" />
+
+            <!--
+                Title
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="还没有文件信息操作" />
+
+            <!--
+                Description
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="创建一个文件信息操作以开始配置" />
+
+            <!--
+                Add Button
+            -->
+
+            <IconButton Width="155"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Center"
+                        CornerRadius="99"
+                        Command="{Binding FileInfos.AddNewItemCommand}"
+                        ButtonContent="新建文件信息操作" />
+
+        </StackPanel>
+
+        <!--
+            ========================================================
+            RIGHT
+            文件信息编辑区域
+            ========================================================
+        -->
+
+        <Grid Grid.Column="1"
+              IsVisible="{Binding FileInfos.ListHasItem}"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <!--
+                ====================================================
+                第一列：基本信息
+                ====================================================
+            -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+
+                <!--
+                    =================================================
+                    标题
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="基本信息" />
+
+                <!--
+                    =================================================
+                    描述
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="设置文件信息操作的基本属性" />
+
+                <!--
+                    =================================================
+                    基本信息卡片
+                    =================================================
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#202023"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        BoxShadow="0 4 16 0 #50000000">
+
+                    <StackPanel Spacing="10">
+
+                        <!--
+                            =================================================
+                            任务名称
+                            =================================================
+                        -->
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#8E8E93"
+                                       Text="任务名称" />
+
+                            <TextBox Name="JobNameTextBox"
+                                     Height="34"
+                                     Text="{Binding FileInfos.SelectedItem.JobName}" />
+
+                        </StackPanel>
+
+                        <!--
+                            =================================================
+                            任务描述
+                            =================================================
+                        -->
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#8E8E93"
+                                       Text="任务描述" />
+
+                            <TextBox Height="72"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     AcceptsTab="True"
+                                     Text="{Binding FileInfos.SelectedItem.Description}" />
+
+                        </StackPanel>
+
+                        <!--
+                            =================================================
+                            标题
+                            =================================================
+                        -->
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#8E8E93"
+                                       Text="标题" />
+
+                            <TextBox Height="34"
+                                     Text="{Binding FileInfos.SelectedItem.Title}" />
+
+                        </StackPanel>
+
+                        <!--
+                            =================================================
+                            科目
+                            =================================================
+                        -->
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#8E8E93"
+                                       Text="科目" />
+
+                            <TextBox Height="34"
+                                     Text="{Binding FileInfos.SelectedItem.SubJect}" />
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                第二列：文件属性
+                ====================================================
+            -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*,Auto">
+
+                <!--
+                    =================================================
+                    标题
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="文件属性" />
+
+                <!--
+                    =================================================
+                    描述
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="指定文件的附加详细信息" />
+
+                <!--
+                    =================================================
+                    文件属性卡片
+                    =================================================
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#202023"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        BoxShadow="0 4 16 0 #50000000">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                        <StackPanel Spacing="10">
+
+                            <!--
+                                =================================================
+                                作者
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="作者" />
+
+                                <TextBox Height="34"
+                                         Text="{Binding FileInfos.SelectedItem.Author}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                关键词
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="关键词" />
+
+                                <TextBox Height="34"
+                                         Text="{Binding FileInfos.SelectedItem.KeyWord}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                反馈
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="反馈" />
+
+                                <TextBox MinHeight="80"
+                                         VerticalContentAlignment="Top"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Text="{Binding FileInfos.SelectedItem.Comments}" />
+
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    保存 / 取消
+                    =================================================
+                -->
+
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding FileInfos.SelectedItem.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <!--
+                        Cancel
+                    -->
+
+                    <Button Content="取消修改"
+                            Classes="Cancel"
+                            Command="{Binding FileInfos.CancelItemCommand}" />
+
+                    <!--
+                        Save
+                    -->
+
+                    <Button Content="保存修改"
+                            Classes="Save"
+                            Command="{Binding FileInfos.SaveItemCommand}" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

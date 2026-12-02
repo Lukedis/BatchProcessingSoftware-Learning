@@ -1,0 +1,141 @@
+<Window x:Class="BatchProcessingSoftware.View.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:page="clr-namespace:BatchProcessingSoftware.View.PageViews"
+        xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+        Title="Batch Tool"
+        MinWidth="1280"
+        MinHeight="800"
+        d:DesignHeight="800"
+        d:DesignWidth="1280"
+        x:DataType="vm:MainWindowViewModel"
+        Background="Transparent"
+        ExtendClientAreaTitleBarHeightHint="44"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d">
+
+    <Border x:Name="WindowRoot"
+            Background="#161618"
+            BorderBrush="#303034"
+            CornerRadius="16"
+            BorderThickness="1"
+            RenderTransformOrigin="50%,50%">
+
+        <!--  标题栏与内容  -->
+        <Border ClipToBounds="True"
+                CornerRadius="16">
+            <Grid RowDefinitions="44,*">
+
+                <Grid Grid.Row="0"
+                      Background="#19191B"
+                      ColumnDefinitions="Auto,*,Auto"
+                      PointerPressed="TitleBar_OnPointerPressed">
+
+                    <StackPanel Grid.Column="0"
+                                Margin="14,0,0,0"
+                                Orientation="Horizontal"
+                                Spacing="7"
+                                VerticalAlignment="Center">
+
+                        <Ellipse Width="11"
+                                 Height="11"
+                                 Fill="#FF5F57"
+                                 Stroke="#E0443E"
+                                 StrokeThickness="0.5"
+                                 PointerPressed="CloseButton_OnPointerPressed">
+
+                            <ToolTip.Tip>
+                                关闭
+                            </ToolTip.Tip>
+
+                        </Ellipse>
+
+                        <Ellipse Width="11"
+                                 Height="11"
+                                 Fill="#FEBC2E"
+                                 Stroke="#D9A021"
+                                 StrokeThickness="0.5"
+                                 PointerPressed="MinimizeButton_OnPointerPressed">
+
+                            <ToolTip.Tip>
+                                最小化
+                            </ToolTip.Tip>
+
+                        </Ellipse>
+
+                        <Ellipse Width="11"
+                                 Height="11"
+                                 Fill="#28C840"
+                                 Stroke="#1FA83A"
+                                 StrokeThickness="0.5"
+                                 PointerPressed="MaximizeButton_OnPointerPressed">
+
+                            <ToolTip.Tip>
+                                最大化
+                            </ToolTip.Tip>
+
+                        </Ellipse>
+
+                    </StackPanel>
+
+                    <!--  标题内容  -->
+                    <StackPanel Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="0"
+                                IsHitTestVisible="False">
+
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F5F5F7"
+                                   Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
+
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontSize="8"
+                                   Foreground="#636366"
+                                   Text="SolidWorks 批处理" />
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2"
+                                Margin="0,0,14,0"
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False">
+
+                        <Ellipse Width="6"
+                                 Height="6"
+                                 VerticalAlignment="Center"
+                                 Fill="#30D158" />
+
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="9"
+                                   Foreground="#636366"
+                                   Text="SW2024" />
+
+                    </StackPanel>
+
+                    <Border Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Height="1"
+                            VerticalAlignment="Bottom"
+                            Background="#29292D"
+                            IsHitTestVisible="False" />
+
+                </Grid>
+
+                <page:MainWindowView Grid.Row="1" />
+
+            </Grid>
+
+        </Border>
+
+    </Border>
+
+</Window>

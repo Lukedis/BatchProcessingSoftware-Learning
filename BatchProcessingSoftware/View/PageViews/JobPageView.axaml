@@ -1,0 +1,540 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:controls="clr-namespace:BatchProcessingSoftware.Controls"
+             d:DataContext="{x:Static design:DesignData.JobsPageViewModel}"
+             mc:Ignorable="d"
+             Background="#FF1B1B1D"
+             Foreground="#F5F5F7"
+             d:DesignHeight="700"
+             d:DesignWidth="1100"
+             x:DataType="vm:JobsPageViewModel"
+             x:Class="BatchProcessingSoftware.View.PageViews.JobPageView">
+    <UserControl.Styles>
+        <Style Selector="Grid.PageRoute">
+            <Setter Property="RenderTransformOrigin"
+                    Value="50% 50%" />
+            <Style.Animations>
+                <Animation Duration="0:0:0.3"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity"
+                                Value="0" />
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="0.97" />
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="0.97" />
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity"
+                                Value="1" />
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="1" />
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="1" />
+                    </KeyFrame>
+
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border.JobItem">
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="BorderBrush"
+                    Value="#10FFFFFF" />
+        </Style>
+
+        <Style Selector="Border.JobItem:pointerover">
+            <Setter Property="Background"
+                    Value="#08FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.JobDeleteButton">
+            <Setter Property="Opacity"
+                    Value="0" />
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+            <Setter Property="Foreground"
+                    Value="#FFFF6961" />
+        </Style>
+
+        <Style Selector="Border.JobItem:pointerover Button.JobDeleteButton">
+            <Setter Property="Opacity"
+                    Value="1" />
+        </Style>
+
+        <Style Selector="Button.JobDeleteButton:pointerover">
+            <Setter Property="Background"
+                    Value="#18FF453A" />
+            <Setter Property="Foreground"
+                    Value="#FFFF7B73" />
+        </Style>
+
+        <Style Selector="Button.JobDeleteButton:pressed">
+            <Setter Property="Background"
+                    Value="#30FF453A" />
+        </Style>
+
+        <Style Selector="Button.AddJobButton">
+            <Setter Property="Background"
+                    Value="#7C4DFF" />
+            <Setter Property="BorderBrush"
+                    Value="#9575FF" />
+            <Setter Property="BorderThickness"
+                    Value="1" />
+            <Setter Property="Foreground"
+                    Value="White" />
+        </Style>
+
+        <Style Selector="Button.AddJobButton:pointerover">
+            <Setter Property="Background"
+                    Value="#8E68FF" />
+            <Setter Property="BorderBrush"
+                    Value="#A88FFF" />
+        </Style>
+
+        <Style Selector="Button.AddJobButton:pressed">
+            <Setter Property="Background"
+                    Value="#6840E8" />
+        </Style>
+
+        <Style Selector="Button.ClearJobsButton">
+            <Setter Property="Background"
+                    Value="#0DFFFFFF" />
+            <Setter Property="BorderBrush"
+                    Value="#16FFFFFF" />
+            <Setter Property="BorderThickness"
+                    Value="1" />
+            <Setter Property="Foreground"
+                    Value="#BFFFFFFF" />
+        </Style>
+
+        <Style Selector="Button.ClearJobsButton:pointerover">
+            <Setter Property="Background"
+                    Value="#14FF453A" />
+            <Setter Property="BorderBrush"
+                    Value="#35FF453A" />
+            <Setter Property="Foreground"
+                    Value="#FFFFB8B4" />
+        </Style>
+
+        <Style Selector="Button.ClearJobsButton:pressed">
+            <Setter Property="Background"
+                    Value="#24FF453A" />
+        </Style>
+
+        <Style Selector="TextBlock.ProgressText">
+            <Setter Property="FontSize"
+                    Value="10" />
+            <Setter Property="Foreground"
+                    Value="#70FFFFFF" />
+        </Style>
+
+        <Style Selector="TextBlock.TableHeaderText">
+            <Setter Property="FontSize"
+                    Value="12" />
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+            <Setter Property="Foreground"
+                    Value="#70FFFFFF" />
+        </Style>
+
+    </UserControl.Styles>
+
+    <Grid Margin="20"
+          Classes="PageRoute"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="16">
+
+        <!-- 标题 -->
+        <controls:HeaderBanner Grid.Row="0"
+                               IconText="&#xED3D;"
+                               Heading1="任务管理"
+                               Heading2="创建和管理批处理流程，以及流程中的操作。" />
+
+
+        <!-- 摘要卡片 -->
+        <UniformGrid Grid.Row="1"
+                     Columns="4"
+                     ColumnSpacing="12">
+
+
+            <!-- 总运行时长 -->
+            <SummaryCard Title="总运行时间"
+                         SubTitle="所有任务的总运行时间"
+                         Value="{Binding TotalRunTime}"
+                         BorderBrush="#5AC8FA" />
+
+
+            <!-- 总运行时长 -->
+            <SummaryCard Name="AllCard"
+                         Title="总任务数"
+                         SubTitle="{Binding CurrentlyRunningJobs}"
+                         Value="{Binding TotalJobs}"
+                         BorderBrush="#AF52DE"
+                         IsActive="{Binding IsFilterAll}"
+                         Command="{Binding SetFilterCommand}"
+                         CommandParameter="All" />
+
+
+            <!-- 成功 -->
+            <SummaryCard Name="SuccessCard"
+                         Title="成功"
+                         SubTitle="{Binding SuccessRate}"
+                         Value="{Binding SuccessfulJobs}"
+                         BorderBrush="#30D158"
+                         IsActive="{Binding IsFilterSuccessful}"
+                         Command="{Binding SetFilterCommand}"
+                         CommandParameter="Successful" />
+
+
+            <!-- 失败" -->
+            <SummaryCard Name="FailedCard"
+                         Title="失败"
+                         SubTitle="{Binding FailuresJobs}"
+                         Value="{Binding FailedJobs}"
+                         BorderBrush="#FF453A"
+                         IsActive="{Binding IsFilterFailed}"
+                         Command="{Binding SetFilterCommand}"
+                         CommandParameter="Failed" />
+
+        </UniformGrid>
+
+
+        <!-- 工具栏 -->
+        <Grid Grid.Row="2"
+              Height="40"
+              ColumnDefinitions="240,*,Auto"
+              ColumnSpacing="10"
+              VerticalAlignment="Center">
+
+            <!-- 搜索框 -->
+            <TextBox Grid.Column="0"
+                     Classes="search"
+                     Width="240"
+                     Height="38"
+                     VerticalAlignment="Center"
+                     Text="{Binding SearchText, Mode=TwoWay}"
+                     PlaceholderText="输入搜索的内容..." />
+
+            <!-- 过滤按钮 -->
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Spacing="6">
+
+                <FilterButton Text="所有"
+                              Classes="All"
+                              IsActive="{Binding IsFilterAll}"
+                              Command="{Binding SetFilterCommand}"
+                              CommandParameter="All" />
+
+                <FilterButton Text="运行中"
+                              Classes="Running"
+                              IsActive="{Binding IsFilterRunning}"
+                              Command="{Binding SetFilterCommand}"
+                              CommandParameter="Running" />
+
+                <FilterButton Text="成功"
+                              Classes="Successful"
+                              IsActive="{Binding IsFilterSuccessful}"
+                              Command="{Binding SetFilterCommand}"
+                              CommandParameter="Successful" />
+
+                <FilterButton Text="失败"
+                              Classes="Failed"
+                              IsActive="{Binding IsFilterFailed}"
+                              Command="{Binding SetFilterCommand}"
+                              CommandParameter="Failed" />
+
+                <FilterButton Text="暂停"
+                              Classes="Paused"
+                              IsActive="{Binding IsFilterPaused}"
+                              Command="{Binding SetFilterCommand}"
+                              CommandParameter="Paused" />
+
+            </StackPanel>
+
+            <!-- 行为 -->
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Spacing="7">
+
+                <!-- 添加按钮 -->
+                <Button Classes="AddJobButton"
+                        Width="104"
+                        Height="36"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        CornerRadius="9"
+                        Command="{Binding AddJobCommand}"
+                        ToolTip.Tip="创建新的批处理任务">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="7"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="＋"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="添加任务"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                </Button>
+
+                <!-- 清空按钮 -->
+                <Button Classes="ClearJobsButton"
+                        Width="72"
+                        Height="36"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        CornerRadius="9"
+                        Content="清空"
+                        Command="{Binding ClearJobsCommand}"
+                        ToolTip.Tip="清空所有任务" />
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- 行为 -->
+        <Border Grid.Row="3"
+                Background="#05000000"
+                BorderBrush="#12FFFFFF"
+                BorderThickness="1"
+                CornerRadius="12"
+                ClipToBounds="True">
+
+
+            <Grid RowDefinitions="44,*">
+                <!-- 表格表头 -->
+                <Border Grid.Row="0"
+                        Background="#08FFFFFF"
+                        BorderBrush="#14FFFFFF"
+                        BorderThickness="0,0,0,1">
+
+                    <Grid ColumnDefinitions="2.1*,3.1*,1.5*,1.35*,1.55*,64"
+                          Height="44">
+
+                        <!-- 作业名称 -->
+                        <SortColumnHeader Grid.Column="0"
+                                          Text="作业名称"
+                                          Command="{Binding SortByCommand}"
+                                          CommandParameter="Name"
+                                          SortArrow="{Binding SortArrowName}"
+                                          IsSortActive="{Binding IsSortByName}" />
+
+
+                        <!-- 描述 -->
+                        <SortColumnHeader Grid.Column="1"
+                                          Text="描述"
+                                          Command="{Binding SortByCommand}"
+                                          CommandParameter="Description"
+                                          SortArrow="{Binding SortArrowDescription}"
+                                          IsSortActive="{Binding IsSortByDescription}" />
+
+
+                        <!-- 进展 -->
+                        <SortColumnHeader Grid.Column="2"
+                                          Text="进展"
+                                          Command="{Binding SortByCommand}"
+                                          CommandParameter="Progress"
+                                          SortArrow="{Binding SortArrowProgress}"
+                                          IsSortActive="{Binding IsSortByProgress}" />
+
+
+                        <!-- 状态 -->
+                        <SortColumnHeader Grid.Column="3"
+                                          Text="状态"
+                                          Command="{Binding SortByCommand}"
+                                          CommandParameter="Status"
+                                          SortArrow="{Binding SortArrowStatus}"
+                                          IsSortActive="{Binding IsSortByStatus}" />
+
+
+                        <!-- 时间 -->
+                        <SortColumnHeader Grid.Column="4"
+                                          Text="时间"
+                                          Command="{Binding SortByCommand}"
+                                          CommandParameter="Date"
+                                          SortArrow="{Binding SortArrowDate}"
+                                          IsSortActive="{Binding IsSortByDate}" />
+
+
+                        <!-- 操作 -->
+                        <TextBlock Grid.Column="5"
+                                   Text="操作"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Classes="TableHeaderText" />
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- 工作项目 -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding FilteredJobs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingStackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <!-- Item Template -->
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:JobsItemViewModel">
+                                <!-- Job Row -->
+                                <Border Classes="JobItem"
+                                        Height="62"
+                                        Background="Transparent"
+                                        BorderBrush="#10FFFFFF"
+                                        BorderThickness="0,0,0,1"
+                                        Cursor="Hand">
+
+                                    <Grid ColumnDefinitions="2.1*,3.1*,1.5*,1.35*,1.55*,64"
+                                          VerticalAlignment="Stretch">
+                                        <!-- Job Name -->
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="16,0"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding JobName}"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#F5F5F7"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <!-- Description -->
+                                        <TextBlock Grid.Column="1"
+                                                   Margin="16,0"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding Description}"
+                                                   FontSize="12"
+                                                   Foreground="#8FFFFFFF"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!-- Progress -->
+                                        <StackPanel Grid.Column="2"
+                                                    Margin="16,0"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="5">
+
+                                            <ProgressBar Minimum="0"
+                                                         Maximum="1"
+                                                         Value="{Binding ProgressFraction}"
+                                                         Height="5"
+                                                         MinWidth="80"
+                                                         Background="#18FFFFFF"
+                                                         Foreground="{Binding Status, Converter={StaticResource JobStatusToProgressBrushConverter}}"
+                                                         CornerRadius="3"
+                                                         ShowProgressText="False" />
+
+                                            <TextBlock Classes="ProgressText"
+                                                       Text="{Binding ProgressText}"
+                                                       VerticalAlignment="Center" />
+
+                                        </StackPanel>
+
+                                        <!-- Status -->
+                                        <Border Grid.Column="3"
+                                                Width="82"
+                                                Height="28"
+                                                Margin="16,0"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Padding="9,0"
+                                                CornerRadius="14"
+                                                Background="#0DFFFFFF"
+                                                BorderBrush="#16FFFFFF"
+                                                BorderThickness="1">
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Spacing="7">
+
+                                                <Ellipse Width="6"
+                                                         Height="6"
+                                                         VerticalAlignment="Center"
+                                                         Fill="{Binding Status, Converter={StaticResource JobStatusToProgressBrushConverter}}" />
+
+                                                <TextBlock Text="{Binding StatusText}"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="11"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#C5FFFFFF"
+                                                           TextTrimming="CharacterEllipsis" />
+
+                                            </StackPanel>
+
+                                        </Border>
+                                        <!-- Date -->
+                                        <TextBlock Grid.Column="4"
+                                                   Margin="16,0"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding DateText}"
+                                                   FontSize="12"
+                                                   Foreground="#78FFFFFF"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <!-- Delete -->
+                                        <Button Grid.Column="5"
+                                                Classes="JobDeleteButton"
+                                                Width="32"
+                                                Height="32"
+                                                Padding="0"
+                                                VerticalContentAlignment="Center"
+                                                HorizontalContentAlignment="Center"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Command="{Binding $parent[ItemsControl].((vm:JobsPageViewModel)DataContext).RemoveJobCommand}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip.Tip="删除任务">
+
+                                            <TextBlock Text="&#xF4C7;"
+                                                       FontSize="20"
+                                                       FontFamily="{StaticResource IconFont}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+
+                                        </Button>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

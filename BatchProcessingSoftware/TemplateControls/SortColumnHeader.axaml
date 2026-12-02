@@ -1,0 +1,219 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <!-- ========================================================= -->
+    <!-- Preview -->
+    <!-- ========================================================= -->
+
+    <Design.PreviewWith>
+        <Border Padding="24"
+                Background="#111113">
+
+            <StackPanel Orientation="Vertical"
+                        Spacing="16">
+
+                <!-- 默认 -->
+                <controls:SortColumnHeader
+                    Text="作业名称"
+                    SortArrow="" />
+
+                <!-- 激活 -->
+                <controls:SortColumnHeader
+                    Text="时间"
+                    SortArrow="▼"
+                    IsSortActive="True" />
+
+            </StackPanel>
+
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- ========================================================= -->
+    <!-- Base -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader">
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="8,6" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="7"
+                        Padding="{TemplateBinding Padding}">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6"
+                                VerticalAlignment="Center">
+
+                        <!-- ================================================= -->
+                        <!-- Header Text -->
+                        <!-- ================================================= -->
+
+                        <TextBlock Name="HeaderText"
+                                   Text="{TemplateBinding Text}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#8FFFFFFF"
+                                   VerticalAlignment="Center" />
+
+                        <!-- ================================================= -->
+                        <!-- Sort Arrow -->
+                        <!-- ================================================= -->
+
+                        <TextBlock Name="SortArrowText"
+                                   Text="{TemplateBinding SortArrow}"
+                                   FontSize="9"
+                                   FontWeight="SemiBold"
+                                   Foreground="#55FFFFFF"
+                                   VerticalAlignment="Center" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader:pointerover">
+
+        <Setter Property="Background"
+                Value="#0FFFFFFF" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader:pointerover /template/ Border">
+
+        <Setter Property="Background"
+                Value="{TemplateBinding Background}" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Hover Text -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader:pointerover /template/ TextBlock#HeaderText">
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader:pointerover /template/ TextBlock#SortArrowText">
+
+        <Setter Property="Foreground"
+                Value="#B0FFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader[IsSortActive=True]">
+
+        <Setter Property="Background"
+                Value="#163A82C4" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader[IsSortActive=True] /template/ Border">
+
+        <Setter Property="Background"
+                Value="{TemplateBinding Background}" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active Text -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader[IsSortActive=True] /template/ TextBlock#HeaderText">
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader[IsSortActive=True] /template/ TextBlock#SortArrowText">
+
+        <Setter Property="Foreground"
+                Value="#64B5F6" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active + Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader[IsSortActive=True]:pointerover">
+
+        <Setter Property="Background"
+                Value="#204A94D1" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Pressed -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader:pressed">
+
+        <Setter Property="Background"
+                Value="#28609ED0" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader:pressed /template/ TextBlock#HeaderText">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+    </Style>
+
+    <Style Selector="controls|SortColumnHeader:pressed /template/ TextBlock#SortArrowText">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Disabled -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SortColumnHeader:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.4" />
+
+    </Style>
+
+</Styles>

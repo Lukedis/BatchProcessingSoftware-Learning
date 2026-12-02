@@ -1,0 +1,355 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    x:ClassModifier="internal">
+
+    <Design.PreviewWith>
+        <Border Padding="28"
+                Background="#111113">
+            <StackPanel Width="230"
+                        Spacing="16">
+
+                <NumericUpDown Increment="0.5"
+                               Maximum="10"
+                               Minimum="0"
+                               PlaceholderText="Enter number"
+                               Value="5" />
+
+                <NumericUpDown HorizontalContentAlignment="Center"
+                               VerticalContentAlignment="Center"
+                               ButtonSpinnerLocation="Left"
+                               Increment="0.5"
+                               Maximum="10"
+                               Minimum="0"
+                               PlaceholderText="Enter number"
+                               Value="2.5" />
+
+                <NumericUpDown ButtonSpinnerLocation="Left"
+                               Value="100">
+
+                    <NumericUpDown.InnerLeftContent>
+                        <TextBlock Margin="8,0,2,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="#98989D"
+                                   Text="m" />
+                    </NumericUpDown.InnerLeftContent>
+
+                    <NumericUpDown.InnerRightContent>
+                        <Button Margin="0,0,4,0"
+                                Padding="4,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Content="✕"
+                                FontSize="10"
+                                Foreground="#98989D" />
+                    </NumericUpDown.InnerRightContent>
+
+                </NumericUpDown>
+
+                <NumericUpDown Value="0">
+                    <DataValidationErrors.Error>
+                        <sys:Exception>
+                            <x:Arguments>
+                                <x:String>Invalid value</x:String>
+                            </x:Arguments>
+                        </sys:Exception>
+                    </DataValidationErrors.Error>
+                </NumericUpDown>
+
+                <NumericUpDown IsEnabled="False"
+                               Value="5" />
+
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <SolidColorBrush x:Key="MacDarkNumericBackground"
+                     Color="#1C1C1E" />
+
+    <SolidColorBrush x:Key="MacDarkNumericBackgroundHover"
+                     Color="#242426" />
+
+    <SolidColorBrush x:Key="MacDarkNumericBackgroundDisabled"
+                     Color="#2C2C2E" />
+
+    <SolidColorBrush x:Key="MacDarkNumericBorder"
+                     Color="#3A3A3C" />
+
+    <SolidColorBrush x:Key="MacDarkNumericBorderHover"
+                     Color="#4A4A4C" />
+
+    <SolidColorBrush x:Key="MacDarkNumericBorderDisabled"
+                     Color="#38383A" />
+
+    <SolidColorBrush x:Key="MacDarkNumericForeground"
+                     Color="#F5F5F7" />
+
+    <SolidColorBrush x:Key="MacDarkNumericPlaceholder"
+                     Color="#8E8E93" />
+
+    <SolidColorBrush x:Key="MacDarkNumericDisabledForeground"
+                     Color="#636366" />
+
+    <SolidColorBrush x:Key="MacDarkNumericFocus"
+                     Color="#0A84FF" />
+
+    <SolidColorBrush x:Key="MacDarkNumericError"
+                     Color="#FF453A" />
+
+    <ControlTheme x:Key="{x:Type NumericUpDown}"
+                  TargetType="NumericUpDown">
+
+        <Setter Property="Foreground"
+                Value="{StaticResource MacDarkNumericForeground}" />
+
+        <Setter Property="Background"
+                Value="{StaticResource MacDarkNumericBackground}" />
+
+        <Setter Property="PlaceholderForeground"
+                Value="{StaticResource MacDarkNumericPlaceholder}" />
+
+        <Setter Property="BorderBrush"
+                Value="{StaticResource MacDarkNumericBorder}" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="9" />
+
+        <Setter Property="MinHeight"
+                Value="32" />
+
+        <Setter Property="MinWidth"
+                Value="100" />
+
+        <Setter Property="Padding"
+                Value="10,0" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="Focusable"
+                Value="True" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+
+                <DataValidationErrors>
+
+                    <Border Name="PART_BackgroundBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True"
+                            BoxShadow="0 1 3 -1 #50000000">
+
+                        <ButtonSpinner Name="PART_Spinner"
+                                       MinWidth="0"
+                                       Padding="0"
+                                       HorizontalContentAlignment="Stretch"
+                                       VerticalContentAlignment="Stretch"
+                                       Background="Transparent"
+                                       BorderBrush="Transparent"
+                                       BorderThickness="0"
+                                       CornerRadius="{TemplateBinding CornerRadius}"
+                                       AllowSpin="{TemplateBinding AllowSpin}"
+                                       ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                                       Focusable="False"
+                                       IsTabStop="False"
+                                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}">
+
+                            <TextBox Name="PART_TextBox"
+                                     MinWidth="0"
+                                     Margin="0"
+                                     Padding="{TemplateBinding Padding}"
+                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                     Background="Transparent"
+                                     BorderBrush="Transparent"
+                                     BorderThickness="0"
+                                     CornerRadius="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     FontWeight="{TemplateBinding FontWeight}"
+                                     TextAlignment="{TemplateBinding TextAlignment}"
+                                     TextWrapping="NoWrap"
+                                     AcceptsReturn="False"
+                                     FocusAdorner="{x:Null}"
+                                     Focusable="True"
+                                     InnerLeftContent="{Binding InnerLeftContent, RelativeSource={RelativeSource TemplatedParent}}"
+                                     InnerRightContent="{Binding InnerRightContent, RelativeSource={RelativeSource TemplatedParent}}"
+                                     IsReadOnly="{TemplateBinding IsReadOnly}"
+                                     PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                                     PlaceholderText="{TemplateBinding PlaceholderText}"
+                                     Text="{TemplateBinding Text}" />
+
+                        </ButtonSpinner>
+
+                    </Border>
+
+                </DataValidationErrors>
+
+            </ControlTemplate>
+        </Setter>
+
+        <!-- Hover -->
+
+        <Style Selector="^:pointerover /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="Background"
+                    Value="{StaticResource MacDarkNumericBackgroundHover}" />
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericBorderHover}" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 5 -1 #60000000" />
+
+        </Style>
+
+        <!-- Focus -->
+
+        <Style Selector="^:focus-within /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericFocus}" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #400A84FF, 0 2 5 -1 #60000000" />
+
+        </Style>
+
+        <!-- Focus + Hover -->
+
+        <Style Selector="^:focus-within:pointerover /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="Background"
+                    Value="{StaticResource MacDarkNumericBackgroundHover}" />
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericFocus}" />
+
+        </Style>
+
+        <!-- Error -->
+
+        <Style Selector="^:error /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericError}" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #45FF453A, 0 2 5 -1 #60000000" />
+
+        </Style>
+
+        <!-- Error + Focus -->
+
+        <Style Selector="^:error:focus-within /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericError}" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #60FF453A, 0 2 5 -1 #60000000" />
+
+        </Style>
+
+        <!-- Disabled -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="1" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#PART_BackgroundBorder">
+
+                <Setter Property="Background"
+                        Value="{StaticResource MacDarkNumericBackgroundDisabled}" />
+
+                <Setter Property="BorderBrush"
+                        Value="{StaticResource MacDarkNumericBorderDisabled}" />
+
+                <Setter Property="BoxShadow"
+                        Value="none" />
+
+            </Style>
+
+            <Style Selector="^ /template/ TextBox#PART_TextBox">
+
+                <Setter Property="Foreground"
+                        Value="{StaticResource MacDarkNumericDisabledForeground}" />
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ReadOnly -->
+
+        <Style Selector="^:readonly /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="Background"
+                    Value="#222224" />
+
+            <Setter Property="BorderBrush"
+                    Value="#353537" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 1 3 -1 #45000000" />
+
+        </Style>
+
+        <!-- ReadOnly + Hover -->
+
+        <Style Selector="^:readonly:pointerover /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="Background"
+                    Value="#28282A" />
+
+            <Setter Property="BorderBrush"
+                    Value="#464648" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 5 -1 #55000000" />
+
+        </Style>
+
+        <!-- ReadOnly + Focus -->
+
+        <Style Selector="^:readonly:focus-within /template/ Border#PART_BackgroundBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkNumericFocus}" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #400A84FF, 0 2 5 -1 #60000000" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

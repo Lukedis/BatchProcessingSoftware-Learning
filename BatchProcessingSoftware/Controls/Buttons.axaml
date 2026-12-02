@@ -1,0 +1,343 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS 27 Dark Button Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="32"
+                Background="#111113">
+
+            <StackPanel Spacing="12">
+
+                <Button Content="普通按钮" />
+
+                <Button Classes="accent"
+                        Content="主要操作" />
+
+                <Button Content="禁用按钮"
+                        IsEnabled="False" />
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+
+                    <Button Content="普通" />
+
+                    <Button Classes="accent"
+                            Content="主要" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Button
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type Button}"
+                  TargetType="Button">
+
+        <!--
+            ========================================================
+            Basic
+            ========================================================
+        -->
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="BorderBrush"
+                Value="#48484A" />
+
+        <Setter Property="BorderThickness"
+                Value="0.5" />
+
+        <Setter Property="CornerRadius"
+                Value="5" />
+
+        <Setter Property="Padding"
+                Value="12,4" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BoxShadow="0 1 3 0 #45000000"
+                        ClipToBounds="True"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <Border.Transitions>
+
+                        <Transitions>
+
+                            <BrushTransition Property="Background"
+                                             Easing="CubicEaseOut"
+                                             Duration="0:0:0.12" />
+
+                            <BrushTransition Property="BorderBrush"
+                                             Easing="CubicEaseOut"
+                                             Duration="0:0:0.12" />
+
+                            <BoxShadowsTransition Property="BoxShadow"
+                                                  Easing="CubicEaseOut"
+                                                  Duration="0:0:0.12" />
+
+                        </Transitions>
+
+                    </Border.Transitions>
+
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Background="Transparent"
+                                      BorderBrush="Transparent"
+                                      BorderThickness="0"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Foreground="{TemplateBinding Foreground}" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!--
+            ========================================================
+            Access Key
+            ========================================================
+        -->
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+
+            <Setter Property="RecognizesAccessKey"
+                    Value="True" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Hover
+            ========================================================
+        -->
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Background"
+                    Value="#38383A" />
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="BorderBrush"
+                    Value="#5A5A5C" />
+
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#PART_Border">
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 5 0 #55000000" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Pressed
+            ========================================================
+        -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="Background"
+                    Value="#48484A" />
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="BorderBrush"
+                    Value="#666668" />
+
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#PART_Border">
+
+            <Setter Property="BoxShadow"
+                    Value="0 1 2 0 #40000000" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Disabled
+            ========================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="#2C2C2E" />
+
+            <Setter Property="BorderBrush"
+                    Value="#3A3A3C" />
+
+            <Setter Property="BoxShadow"
+                    Value="none" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Accent
+            ========================================================
+        -->
+
+        <Style Selector="^.accent">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^.accent /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="#0A84FF" />
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 1 4 0 #500A84FF" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Accent Hover
+            ========================================================
+        -->
+
+        <Style Selector="^.accent:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^.accent:pointerover /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="#409CFF" />
+
+            <Setter Property="BorderBrush"
+                    Value="#409CFF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 6 0 #650A84FF" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Accent Pressed
+            ========================================================
+        -->
+
+        <Style Selector="^.accent:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^.accent:pressed /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="#0071E3" />
+
+            <Setter Property="BorderBrush"
+                    Value="#0071E3" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 1 2 0 #500A84FF" />
+
+        </Style>
+
+        <!--
+            ========================================================
+            Accent Disabled
+            ========================================================
+        -->
+
+        <Style Selector="^.accent:disabled">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^.accent:disabled /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="#550A84FF" />
+
+            <Setter Property="BorderBrush"
+                    Value="#550A84FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="none" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

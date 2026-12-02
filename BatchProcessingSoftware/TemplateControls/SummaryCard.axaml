@@ -1,0 +1,263 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <!-- ========================================================= -->
+    <!-- Preview -->
+    <!-- ========================================================= -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="24"
+                Background="#111113">
+
+            <StackPanel Spacing="14">
+
+                <!-- Normal -->
+
+                <controls:SummaryCard
+                    Title="总任务数"
+                    Value="24"
+                    SubTitle="3 个任务正在运行"
+                    BorderBrush="#A78BFA" />
+
+                <!-- Active -->
+
+                <controls:SummaryCard
+                    Title="成功"
+                    Value="18"
+                    SubTitle="75% 成功率"
+                    BorderBrush="#30D158"
+                    IsActive="True" />
+
+                <!-- Normal -->
+
+                <controls:SummaryCard
+                    Title="失败"
+                    Value="3"
+                    SubTitle="3 个任务失败"
+                    BorderBrush="#FF453A" />
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!-- ========================================================= -->
+    <!-- Base -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard">
+
+        <Setter Property="Width"
+                Value="250" />
+
+        <Setter Property="Height"
+                Value="132" />
+
+        <!-- Dark Glass -->
+
+        <Setter Property="Background"
+                Value="#14171B" />
+
+        <!-- 默认非常淡的边框 -->
+
+        <Setter Property="BorderBrush"
+                Value="#20FFFFFF" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="16" />
+
+        <Setter Property="Padding"
+                Value="16" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Stretch" />
+
+        <!-- ===================================================== -->
+        <!-- Template -->
+        <!-- ===================================================== -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="CardBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+
+                    <Grid ColumnDefinitions="3,*"
+                          RowDefinitions="Auto,Auto,*"
+                          RowSpacing="4">
+
+                        <!-- ================================================= -->
+                        <!-- Active Indicator -->
+                        <!-- ================================================= -->
+
+                        <Border Name="ActiveIndicator"
+                                Grid.Column="0"
+                                Grid.RowSpan="3"
+                                Width="3"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Stretch"
+                                Background="{TemplateBinding BorderBrush}"
+                                CornerRadius="2"
+                                Opacity="0" />
+
+                        <!-- ================================================= -->
+                        <!-- Content -->
+                        <!-- ================================================= -->
+
+                        <Grid Grid.Column="1"
+                              Grid.RowSpan="3"
+                              Margin="10,0,0,0"
+                              RowDefinitions="Auto,Auto,*"
+                              RowSpacing="4">
+
+                            <!-- ================================================= -->
+                            <!-- Header -->
+                            <!-- ================================================= -->
+
+                            <Grid Grid.Row="0"
+                                  ColumnDefinitions="*,Auto">
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Text="{TemplateBinding Title}"
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Foreground="#A5FFFFFF"
+                                    VerticalAlignment="Center" />
+
+                                <!-- Status Dot -->
+
+                                <Border Name="StatusDot"
+                                        Grid.Column="1"
+                                        Width="7"
+                                        Height="7"
+                                        CornerRadius="4"
+                                        Background="{TemplateBinding BorderBrush}"
+                                        Opacity="0.35"
+                                        VerticalAlignment="Center" />
+
+                            </Grid>
+
+                            <!-- ================================================= -->
+                            <!-- Value -->
+                            <!-- ================================================= -->
+
+                            <TextBlock Name="ValueText"
+                                       Grid.Row="1"
+                                       Text="{TemplateBinding Value}"
+                                       FontSize="27"
+                                       FontWeight="SemiBold"
+                                       Foreground="#F5F5F7"
+                                       VerticalAlignment="Center"
+                                       Margin="0,2,0,0" />
+
+                            <!-- ================================================= -->
+                            <!-- Subtitle -->
+                            <!-- ================================================= -->
+
+                            <TextBlock
+                                Grid.Row="2"
+                                Text="{TemplateBinding SubTitle}"
+                                FontSize="11"
+                                Foreground="#70FFFFFF"
+                                VerticalAlignment="Bottom"
+                                TextTrimming="CharacterEllipsis" />
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Normal Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard:pointerover">
+
+        <Setter Property="Background"
+                Value="#1D2228" />
+
+        <Setter Property="BorderBrush"
+                Value="#38FFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard[IsActive=True]">
+
+        <!-- 明显亮于普通状态 -->
+
+        <Setter Property="Background"
+                Value="#292F36" />
+
+        <!-- 保留 Card 自己的颜色 -->
+
+        <Setter Property="BorderThickness"
+                Value="1.5" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard[IsActive=True]:pointerover">
+
+        <Setter Property="Background"
+                Value="#333A42" />
+
+        <Setter Property="BorderThickness"
+                Value="1.5" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Pressed -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard:pressed">
+
+        <Setter Property="Background"
+                Value="#22272D" />
+
+        <Setter Property="Opacity"
+                Value="0.92" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Disabled -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|SummaryCard:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.4" />
+
+    </Style>
+
+</Styles>

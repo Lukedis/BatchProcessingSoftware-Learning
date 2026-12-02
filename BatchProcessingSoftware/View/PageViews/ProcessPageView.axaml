@@ -1,0 +1,503 @@
+<UserControl x:Class="BatchProcessingSoftware.View.PageViews.ProcessPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:vm1="clr-namespace:BatchProcessingSoftware.ViewModel"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             xmlns:controls="clr-namespace:BatchProcessingSoftware.Controls"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Background="#FF191919"
+             Foreground="#FFDDDDDD"
+             d:DataContext="{x:Static design:DesignData.ProcessPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ProcessPageViewModel"
+             mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.PageRoute">
+            <Setter Property="RenderTransformOrigin" Value="50% 50%" />
+            <Style.Animations>
+                <Animation Duration="0:0:0.3"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.95" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.95" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <!-- 需要视图创建完成需要更新的适合使用这个 -->
+    <Interaction.Behaviors>
+        <InitializedTrigger>
+            <InvokeCommandAction Command="{Binding InitializationListCommand}" />
+        </InitializedTrigger>
+    </Interaction.Behaviors>
+
+    <Grid Margin="16"
+          Classes="PageRoute"
+          RowDefinitions="Auto,*">
+
+        <!--  标题与图标  -->
+        <controls:HeaderBanner Grid.Row="0"
+                               IconText="&#xED46;"
+                               Heading1="流程管理"
+                               Heading2="创建和管理批处理流程，以及流程中的操作。" />
+
+        <!--  内容  -->
+        <Grid Grid.Row="1"
+              Margin="12,8,12,12"
+              Classes="PageRoute"
+              ColumnDefinitions="260,*"
+              ColumnSpacing="14">
+
+            <!--  左侧流程列表  -->
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="流程列表" />
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="流程列表。每个流程是要对作业中的每个文件执行的一组操作。"
+                           TextWrapping="Wrap" />
+
+                <!--  流程列表  -->
+                <Border Grid.Row="2"
+                        Padding="10"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="24">
+                    <Grid RowDefinitions="Auto,*">
+                        <!--  添加流程列表  -->
+                        <IconButton Grid.Row="0"
+                                    Height="30"
+                                    Margin="0,0,0,8"
+                                    HorizontalAlignment="Stretch"
+                                    ButtonContent="添加新的进程"
+                                    Command="{Binding ProcessList.AddNewItemCommand}"
+                                    IconText="&#xEA0F;" />
+                        <!--  流程列表  -->
+                        <Border Grid.Row="1"
+                                Padding="3"
+                                Background="#202023"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="24">
+
+                            <ListBox Background="Transparent"
+                                     ItemsSource="{Binding ProcessList.List}"
+                                     SelectedValue="{Binding ProcessList.SelectedItemId}"
+                                     SelectedValueBinding="{Binding Id}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm1:ProcessViewModel">
+                                        <Grid Background="Transparent"
+                                              ColumnDefinitions="*,Auto">
+                                            <!--  任务名  -->
+                                            <TextBlock Grid.Column="0"
+                                                       VerticalAlignment="Center"
+                                                       FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                       Foreground="#E5E5EA"
+                                                       Text="{Binding JobName}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <!--  删除按钮  -->
+                                            <IconOnlyButton Grid.Column="1"
+                                                            Classes="destructive"
+                                                            Height="25"
+                                                            Command="{Binding $parent[ListBox].((vm:ProcessPageViewModel)DataContext).ProcessList.DeleteItemCommand}"
+                                                            CommandParameter="{Binding Id}"
+                                                            IconText="&#xEC24;"
+                                                            IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                            Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+                                                <IconOnlyButton.Transitions>
+                                                    <Transitions>
+                                                        <DoubleTransition Duration="0:0:0.2"
+                                                                          Easing="CubicEaseOut"
+                                                                          Property="Opacity" />
+                                                    </Transitions>
+                                                </IconOnlyButton.Transitions>
+                                            </IconOnlyButton>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!--  空列表显示的内容  -->
+            <StackPanel Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding !ProcessList.ListHasItem}"
+                        Orientation="Vertical"
+                        Spacing="10">
+
+                <!--
+                    Empty Icon
+                -->
+
+                <TextBlock HorizontalAlignment="Center"
+                           FontFamily="{DynamicResource IconFont}"
+                           FontSize="40"
+                           Foreground="#0A84FF"
+                           Opacity="0.7"
+                           Text="&#xEC94;" />
+
+                <!--
+                    Empty Title
+                -->
+
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="15"
+                           FontWeight="SemiBold"
+                           Foreground="#F5F5F7"
+                           Text="暂时还没有进程任务" />
+
+                <!--
+                    Empty Description
+                -->
+
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="12"
+                           Foreground="#8E8E93"
+                           Text="请在左侧点击“添加新的进程”开始配置" />
+
+                <!--
+                    Empty Action
+                -->
+
+                <IconButton Width="150"
+                            Height="32"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            ButtonContent="添加新的进程"
+                            Command="{Binding ProcessList.AddNewItemCommand}"
+                            CornerRadius="99" />
+
+            </StackPanel>
+
+            <!--  进程设置与流程操作  -->
+            <Grid Grid.Column="1"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="12"
+                  IsVisible="{Binding ProcessList.ListHasItem}">
+
+                <!--  进程设置  -->
+                <Grid Grid.Column="0"
+                      RowDefinitions="Auto,Auto,*">
+
+                    <TextBlock Grid.Row="0"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#F5F5F7"
+                               Text="进程设置" />
+
+                    <TextBlock Grid.Row="1"
+                               Margin="0,2,0,8"
+                               FontSize="11"
+                               Foreground="#8E8E93"
+                               Text="设置流程的主要属性。" />
+
+                    <Grid Grid.Row="2"
+                          RowDefinitions="Auto,*"
+                          RowSpacing="10">
+
+                        <Border Grid.Row="0"
+                                Padding="12"
+                                Background="#1B1B1D"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="24">
+
+                            <StackPanel Spacing="10">
+                                <StackPanel Spacing="4">
+                                    <TextBlock FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#8E8E93"
+                                               Text="任务名称" />
+                                    <TextBox Background="#202023"
+                                             BorderBrush="#303034"
+                                             CornerRadius="7"
+                                             Foreground="#F5F5F7"
+                                             Text="{Binding ProcessList.SelectedItem.JobName}" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="4">
+                                    <TextBlock FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#8E8E93"
+                                               Text="任务描述" />
+                                    <TextBox Height="52"
+                                             AcceptsReturn="True"
+                                             Background="#202023"
+                                             BorderBrush="#303034"
+                                             CornerRadius="7"
+                                             Foreground="#F5F5F7"
+                                             Text="{Binding ProcessList.SelectedItem.Description}"
+                                             TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <!--  操作列表  -->
+                        <Border Grid.Row="1"
+                                Padding="12"
+                                Background="#1B1B1D"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="24">
+
+                            <Grid RowDefinitions="Auto,Auto,*"
+                                  RowSpacing="6">
+
+                                <TextBlock Grid.Row="0"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="操作列表" />
+
+                                <TextBlock Grid.Row="1"
+                                           FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="选择此流程中要使用的操作" />
+                                <!--  操作列表  -->
+                                <Border Grid.Row="2"
+                                        Padding="3"
+                                        Background="#202023"
+                                        BorderBrush="#303034"
+                                        BorderThickness="1"
+                                        CornerRadius="24">
+
+                                    <ListBox Background="Transparent"
+                                             Foreground="#F5F5F7"
+                                             Classes="draggable"
+                                             x:Name="ActionListBox"
+                                             PointerPressed="ActionList_OnPointerPressed"
+                                             ItemsSource="{Binding ProcessList.SelectedItem.Actions}"
+                                             SelectedIndex="{Binding ProcessList.SelectedItem.SelectedActionIndex}"
+                                             SelectedValueBinding="{Binding Id}">
+
+                                        <!-- 集合变化更新列表排序 -->
+                                        <Interaction.Behaviors>
+                                            <CollectionChangedTrigger
+                                                Collection="{Binding ProcessList.SelectedItem.Actions}">
+                                                <InvokeCommandAction Command="{Binding UpdateActionSortOrderCommand}" />
+                                            </CollectionChangedTrigger>
+                                        </Interaction.Behaviors>
+
+                                        <!-- 弹出的内容 -->
+                                        <FlyoutBase.AttachedFlyout>
+                                            <Flyout Placement="Pointer">
+                                                <ListBox Background="Transparent"
+                                                         Foreground="#F5F5F7"
+                                                         ItemsSource="{Binding AvailableActionsList}">
+                                                    <ListBox.ItemContainerTheme>
+                                                        <ControlTheme x:DataType="vm1:AvailableActionItemViewModel"
+                                                                      BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                                                      TargetType="ListBoxItem">
+                                                            <Setter Property="IsEnabled" Value="{Binding IsSelectable}" />
+                                                            <Setter Property="Padding" Value="0" />
+                                                        </ControlTheme>
+                                                    </ListBox.ItemContainerTheme>
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Padding="5"
+                                                                    Background="Transparent"
+                                                                    PointerPressed="ActionContextMenu_OnPointerPressed">
+                                                                <Grid ColumnDefinitions="Auto,10,*,Auto">
+                                                                    <!--  类别  -->
+                                                                    <TextBlock Grid.Column="0"
+                                                                               FontWeight="Black"
+                                                                               Foreground="#0A84FF"
+                                                                               IsVisible="{Binding ActionViewModel, Converter={x:Static ObjectConverters.IsNull}}"
+                                                                               Text="{Binding Category}" />
+                                                                    <!--  操作名称  -->
+                                                                    <TextBlock Grid.Column="0"
+                                                                               Padding="3"
+                                                                               Foreground="#F5F5F7"
+                                                                               IsVisible="{Binding ActionViewModel, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                                               Text="{Binding ActionViewModel.JobName}" />
+                                                                </Grid>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                            </Flyout>
+                                        </FlyoutBase.AttachedFlyout>
+
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm1:ProcessActionViewModel">
+                                                <Grid Background="Transparent"
+                                                      ColumnDefinitions="Auto,*,Auto">
+
+                                                    <Label Grid.Column="0"
+                                                           Content="{Binding SortOrderDisPlay}"
+                                                           VerticalAlignment="Center"
+                                                           FontWeight="Bold" />
+
+                                                    <StackPanel Grid.Column="1"
+                                                                VerticalAlignment="Center"
+                                                                Spacing="1">
+                                                        <TextBlock FontWeight="Bold"
+                                                                   Foreground="#F5F5F7"
+                                                                   Text="{Binding JobName}"
+                                                                   TextTrimming="CharacterEllipsis" />
+
+                                                        <TextBlock Name="Description"
+                                                                   Text="{Binding Description}"
+                                                                   TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                    <!--  删除按钮  -->
+                                                    <StackPanel Grid.Column="2"
+                                                                VerticalAlignment="Center"
+                                                                IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                                Opacity="{Binding $parent[ListBoxItem].IsSelected}"
+                                                                Orientation="Horizontal"
+                                                                Spacing="5">
+                                                        <StackPanel.Transitions>
+                                                            <Transitions>
+                                                                <DoubleTransition Duration="0:0:0.2"
+                                                                        Easing="CubicEaseOut"
+                                                                        Property="Opacity" />
+                                                            </Transitions>
+                                                        </StackPanel.Transitions>
+                                                        <Panel>
+                                                            <IconOnlyButton Height="25"
+                                                                            Classes="destructive"
+                                                                            Command="{Binding $parent[ListBox].((vm:ProcessPageViewModel)DataContext).DeleteActionFromProcessCommand}"
+                                                                            CommandParameter="{Binding}"
+                                                                            IconText="&#xEC23;" />
+                                                        </Panel>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!--  流程操作  -->
+                <Grid Grid.Column="1"
+                      RowDefinitions="Auto,Auto,*,Auto">
+
+                    <TextBlock Grid.Row="0"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#F5F5F7"
+                               Text="流程操作" />
+
+                    <TextBlock Grid.Row="1"
+                               Margin="0,2,0,8"
+                               FontSize="11"
+                               Foreground="#8E8E93"
+                               Text="选择你想要添加到流程中的操作，点击添加，或将其拖拽至列表中"
+                               TextWrapping="Wrap" />
+                    <!--  流程操作列表  -->
+                    <Border Grid.Row="2"
+                            Padding="12"
+                            Background="#1B1B1D"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="24">
+
+                        <ListBox Background="Transparent"
+                                 Foreground="#F5F5F7"
+                                 ItemsSource="{Binding AvailableActionsList}">
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme x:DataType="vm1:AvailableActionItemViewModel"
+                                              BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                              TargetType="ListBoxItem">
+                                    <Setter Property="IsEnabled" Value="{Binding IsSelectable}" />
+                                    <Setter Property="Padding" Value="{Binding Padding}" />
+                                </ControlTheme>
+                            </ListBox.ItemContainerTheme>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,10,*,Auto">
+                                        <!--  类别  -->
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                                            <TextBlock
+                                                FontWeight="Black"
+                                                Foreground="#0A84FF"
+                                                FontSize="15"
+                                                FontFamily="{DynamicResource IconFont}"
+                                                IsVisible="{Binding ActionViewModel, Converter={x:Static ObjectConverters.IsNull}}"
+                                                Text="{Binding IconPath}" />
+                                            <TextBlock
+                                                FontWeight="Black"
+                                                Foreground="#0A84FF"
+                                                IsVisible="{Binding ActionViewModel, Converter={x:Static ObjectConverters.IsNull}}"
+                                                Text="{Binding Category}" />
+                                        </StackPanel>
+                                        <!--  操作名称  -->
+                                        <TextBlock Grid.Column="0"
+                                                   Padding="6"
+                                                   FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   IsVisible="{Binding ActionViewModel, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                   Text="{Binding ActionViewModel.JobName}" />
+                                        <!--  添加流程操作到操作列表  -->
+                                        <IconOnlyButton Grid.Column="3"
+                                                        FontSize="12"
+                                                        Classes="edit"
+                                                        IconText="&#xEA0F;"
+                                                        IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Command="{Binding $parent[ListBox].((vm:ProcessPageViewModel)DataContext).AddActionToProcessCommand}"
+                                                        CommandParameter="{Binding}" />
+
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                    </Border>
+
+                    <!--  保存按钮与取消按钮  -->
+                    <StackPanel Grid.Row="3"
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                IsVisible="{Binding ProcessList.SelectedItem.HasChanged, FallbackValue=false}"
+                                Orientation="Horizontal"
+                                Spacing="8">
+
+                        <Button Content="取消修改"
+                                Classes="Cancel"
+                                Command="{Binding ProcessList.CancelItemCommand}" />
+
+                        <Button Content="保存修改"
+                                Classes="Save"
+                                Command="{Binding ProcessList.SaveItemCommand}" />
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,28 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Padding="20" Width="300">
+            <!--  Add Controls for Previewer Here  -->
+            <ListBox Classes="draggable">
+                <ListBoxItem>Header1</ListBoxItem>
+                <ListBoxItem>Header2</ListBoxItem>
+                <ListBoxItem>Header3</ListBoxItem>
+                <ListBoxItem>Header4</ListBoxItem>
+            </ListBox>
+        </Border>
+    </Design.PreviewWith>
+
+    <!--  Add Styles Here  -->
+    <Style Selector=":is(ListBox).draggable > :is(ListBoxItem)">
+        <Setter Property="ZIndex" Value="0" />
+        <Setter Property="(Interaction.Behaviors)">
+            <BehaviorCollectionTemplate>
+                <BehaviorCollection>
+                    <ItemDragBehavior HorizontalDragThreshold="3"
+                                      Orientation="Vertical"
+                                      VerticalDragThreshold="3" />
+                </BehaviorCollection>
+            </BehaviorCollectionTemplate>
+        </Setter>
+    </Style>
+</Styles>

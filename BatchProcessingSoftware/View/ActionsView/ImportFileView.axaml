@@ -1,0 +1,534 @@
+<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.ImportFileView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:local="clr-namespace:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260,*"
+          ColumnSpacing="14">
+
+        <!--
+            ========================================================
+            LEFT
+            导入文件操作列表
+            ========================================================
+        -->
+
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+
+            <!--
+                ====================================================
+                标题
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="导入文件操作" />
+
+            <!--
+                ====================================================
+                描述
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="导入文件操作可通过自定义参数导入多种文件格式。" />
+
+            <!--
+                ====================================================
+                列表卡片
+                ====================================================
+            -->
+
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    BoxShadow="0 4 16 0 #50000000">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!--
+                        =================================================
+                        新建
+                        =================================================
+                    -->
+
+                    <IconButton Grid.Row="0"
+                                Height="32"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                ButtonContent="新建导入文件操作"
+                                Command="{Binding AddNewImportFileCommand}"
+                                IconText="&#xEA0F;" />
+
+                    <!--
+                        =================================================
+                        列表
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#19191B"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+
+                        <ListBox Background="Transparent"
+                                 ItemsSource="{Binding ImportFiles}"
+                                 SelectedValue="{Binding SelectedImportFileId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="local:ImportFileViewModel">
+
+                                    <Grid MinHeight="34"
+                                          Background="Transparent"
+                                          ColumnDefinitions="*,Auto">
+
+                                        <!--
+                                            =================================================
+                                            名称
+                                            =================================================
+                                        -->
+
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="8,0,4,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="#E5E5EA"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   Text="{Binding JobName}"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!--
+                                            =================================================
+                                            删除
+                                            =================================================
+                                        -->
+
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Margin="2,0,4,0"
+                                                        Classes="destructive"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteImportFileCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        FontSize="18"
+                                                        IconText="&#xEC24;"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+
+                                            <IconOnlyButton.Transitions>
+
+                                                <Transitions>
+
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+
+                                                </Transitions>
+
+                                            </IconOnlyButton.Transitions>
+
+                                        </IconOnlyButton>
+
+                                    </Grid>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--
+            ========================================================
+            EMPTY STATE
+            ========================================================
+        -->
+
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !HasImportFile}"
+                    Orientation="Vertical"
+                    Spacing="10">
+
+            <!--
+                ====================================================
+                Icon
+                ====================================================
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       Opacity="0.8"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Text="&#xEC94;" />
+
+            <!--
+                ====================================================
+                Title
+                ====================================================
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="导入文件操作可通过自定义参数导入多种文件格式" />
+
+            <!--
+                ====================================================
+                Description
+                ====================================================
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="要开始操作，请新建一个导入文件操作" />
+
+            <!--
+                ====================================================
+                Add Button
+                ====================================================
+            -->
+
+            <IconButton Width="155"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Center"
+                        CornerRadius="99"
+                        Command="{Binding AddNewImportFileCommand}"
+                        ButtonContent="新建导入文件操作"
+                        IconText="&#xEA0F;" />
+
+        </StackPanel>
+
+        <!--
+            ========================================================
+            RIGHT
+            编辑区域
+            ========================================================
+        -->
+
+        <Grid Grid.Column="1"
+              IsVisible="{Binding HasImportFile}"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <!--
+                ====================================================
+                第一列：文件操作
+                ====================================================
+            -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+
+                <!--
+                    =================================================
+                    标题
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="文件操作" />
+
+                <!--
+                    =================================================
+                    描述
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="配置导入文件操作的基本属性" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      RowSpacing="10">
+
+                    <!--
+                        =================================================
+                        基本信息卡片
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="0"
+                            Padding="12"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            BoxShadow="0 4 16 0 #50000000">
+
+                        <StackPanel Spacing="10">
+
+                            <!--
+                                =================================================
+                                任务名称
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务名称" />
+
+                                <TextBox Name="JobNameTextBox"
+                                         Height="34"
+                                         Text="{Binding SelectedImportFile.JobName}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                任务描述
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务描述" />
+
+                                <TextBox Height="58"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Text="{Binding SelectedImportFile.Description}"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                文件名
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="文件名" />
+
+                                <TextBox Height="34"
+                                         Text="{Binding SelectedImportFile.FileName}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                保存位置
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="保存位置" />
+
+                                <TextBox Height="34"
+                                         Text="{Binding SelectedImportFile.SaveLocation}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                导入参数
+                                =================================================
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="导入参数" />
+
+                                <TextBox Height="34"
+                                         Text="{Binding SelectedImportFile.ImportArguments}" />
+
+                            </StackPanel>
+
+                            <!--
+                                =================================================
+                                添加到项目
+                                =================================================
+                            -->
+
+                            <CheckBox Margin="0,2,0,0"
+                                      Content="添加到项目"
+                                      IsChecked="{Binding SelectedImportFile.AddToProject}" />
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                第二列：配置
+                ====================================================
+            -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*,Auto">
+
+                <!--
+                    =================================================
+                    标题
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="配置" />
+
+                <!--
+                    =================================================
+                    描述
+                    =================================================
+                -->
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="设置导入文件操作的应用方式" />
+
+                <!--
+                    =================================================
+                    配置卡片
+                    =================================================
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#202023"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        BoxShadow="0 4 16 0 #50000000">
+
+                    <StackPanel VerticalAlignment="Top"
+                                Spacing="12">
+
+                        <TextBlock FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F5F5F7"
+                                   Text="导入设置" />
+
+                        <TextBlock FontSize="11"
+                                   Foreground="#8E8E93"
+                                   Text="根据任务配置导入指定文件，并将文件保存到对应位置。"
+                                   TextWrapping="Wrap" />
+
+                        <Border Margin="0,4,0,0"
+                                Padding="10"
+                                Background="#19191B"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="8">
+
+                            <StackPanel Spacing="6">
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="当前状态" />
+
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="等待执行" />
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    保存 / 取消
+                    =================================================
+                -->
+
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding SelectedImportFile.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Button Content="取消修改"
+                            Classes="Cancel"
+                            Command="{Binding CancelImportFileCommand}" />
+
+                    <Button Content="保存修改"
+                            Classes="Save"
+                            Command="{Binding SaveImportFileCommand}" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

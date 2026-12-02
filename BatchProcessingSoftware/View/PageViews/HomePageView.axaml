@@ -1,0 +1,649 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.PageViews.HomePageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:vm1="clr-namespace:BatchProcessingSoftware.ViewModel"
+             xmlns:control="using:BatchProcessingSoftware.Controls"
+             d:DataContext="{x:Static design:DesignData.HomePageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:HomePageViewModel"
+             Background="#FF191919"
+             mc:Ignorable="d">
+
+    <!-- ========================================================= -->
+    <!-- 页面动画 -->
+    <!-- ========================================================= -->
+
+    <UserControl.Styles>
+
+        <Style Selector="Grid.PageRoute">
+
+            <Setter Property="RenderTransformOrigin"
+                    Value="50% 50%" />
+
+            <Style.Animations>
+
+                <Animation Duration="0:0:0.3"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+
+                    <KeyFrame Cue="0%">
+
+                        <Setter Property="Opacity"
+                                Value="0" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="0.96" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="0.96" />
+
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+
+                        <Setter Property="Opacity"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="1" />
+
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+
+        </Style>
+
+        <!-- ===================================================== -->
+        <!-- 页面标题 -->
+        <!-- ===================================================== -->
+
+        <Style Selector="TextBlock.PageTitle">
+            <Setter Property="FontSize"
+                    Value="19" />
+            <Setter Property="FontWeight"
+                    Value="Bold" />
+            <Setter Property="Foreground"
+                    Value="#F5F5F7" />
+        </Style>
+
+        <Style Selector="TextBlock.PageDescription">
+            <Setter Property="FontSize"
+                    Value="12" />
+            <Setter Property="Foreground"
+                    Value="#8E8E93" />
+        </Style>
+
+        <!-- ===================================================== -->
+        <!-- Section 标题 -->
+        <!-- ===================================================== -->
+
+        <Style Selector="TextBlock.SectionTitle">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+            <Setter Property="Foreground"
+                    Value="#F5F5F7" />
+        </Style>
+
+        <Style Selector="TextBlock.SectionDescription">
+            <Setter Property="FontSize"
+                    Value="11" />
+            <Setter Property="Foreground"
+                    Value="#8E8E93" />
+            <Setter Property="TextWrapping"
+                    Value="Wrap" />
+        </Style>
+
+        <!-- ===================================================== -->
+        <!-- 工具栏按钮 -->
+        <!-- ===================================================== -->
+
+        <Style Selector="StackPanel.FileToolbar > Button">
+            <Setter Property="CornerRadius"
+                    Value="0" />
+            <Setter Property="Padding"
+                    Value="9,7" />
+            <Setter Property="MinWidth"
+                    Value="54" />
+            <Setter Property="MinHeight"
+                    Value="34" />
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch" />
+        </Style>
+
+        <Style Selector="StackPanel.FileToolbar > Button:nth-child(1)">
+            <Setter Property="CornerRadius"
+                    Value="8,0,0,8" />
+        </Style>
+
+        <Style Selector="StackPanel.FileToolbar > Button:nth-last-child(1)">
+            <Setter Property="CornerRadius"
+                    Value="0,8,8,0" />
+        </Style>
+
+        <!-- ===================================================== -->
+        <!-- 列表容器 -->
+        <!-- ===================================================== -->
+        <Style Selector="Border.ListContainer">
+            <Setter Property="Background"
+                    Value="#202023" />
+            <Setter Property="BorderBrush"
+                    Value="#303034" />
+            <Setter Property="BorderThickness"
+                    Value="1" />
+            <Setter Property="CornerRadius"
+                    Value="10" />
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- ========================================================= -->
+    <!-- 首次加载 -->
+    <!-- ========================================================= -->
+
+    <Interaction.Behaviors>
+
+        <LoadedTrigger>
+
+            <InvokeCommandAction
+                Command="{Binding InitializationListCommand}" />
+
+        </LoadedTrigger>
+
+    </Interaction.Behaviors>
+
+    <!-- ========================================================= -->
+    <!-- 页面 -->
+    <!-- ========================================================= -->
+
+    <Grid Margin="24"
+          Classes="PageRoute"
+          RowDefinitions="Auto,*">
+
+        <!-- ===================================================== -->
+        <!-- 页面 Header -->
+        <!-- ===================================================== -->
+        <control:HeaderBanner Grid.Row="0"
+                              IconText="&#xED46;"
+                              Heading1="没有链接"
+                              Heading2="fdsfdsfsddsa" />
+
+        <!-- ===================================================== -->
+        <!-- 主区域 -->
+        <!-- ===================================================== -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="24">
+
+            <!-- ================================================= -->
+            <!-- SolidWorks 文件 -->
+            <!-- ================================================= -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,Auto,*"
+                  RowSpacing="10">
+
+                <!-- Section Header -->
+
+                <StackPanel Grid.Row="0"
+                            Spacing="3">
+
+                    <TextBlock Classes="SectionTitle"
+                               Text="SolidWorks 文件" />
+
+                    <TextBlock Classes="SectionDescription"
+                               Text="选择并编辑下方的 SolidWorks 文件，将对这些文件进行操作。" />
+
+                </StackPanel>
+
+                <!-- 文件工具栏 -->
+
+                <StackPanel Grid.Row="1"
+                            Classes="FileToolbar"
+                            Orientation="Horizontal">
+
+                    <Button ToolTip.Tip="打开文件"
+                            Command="{Binding OpenFileCommand}">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/open-file.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="添加绘图文件"
+                            Command="{Binding FindDrawingCommand}">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/drawings.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="打开文件夹"
+                            Command="{Binding OpenFolderCommand}">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/file.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="预览">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/prview.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="删除文件"
+                            Command="{Binding DeleteFileCommand}">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/delete.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="打印">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/Print.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="文件参考">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/reference.png" />
+
+                    </Button>
+
+                    <Button ToolTip.Tip="文件链接">
+
+                        <Image Width="24"
+                               Height="20"
+                               Stretch="Uniform"
+                               Source="avares://BatchProcessingSoftware/Assets/Png/links.png" />
+
+                    </Button>
+
+                </StackPanel>
+
+                <!-- 文件列表 -->
+
+                <Border Grid.Row="3"
+                        CornerRadius="24"
+                        Classes="ListContainer"
+                        Padding="4">
+                    <ListBox Background="Transparent"
+                             SelectedItem="{Binding SelectedSolidWorksFile}"
+                             ItemsSource="{Binding SolidWorksFileList}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0"
+                                      ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="10">
+                                    <Image Grid.Column="0"
+                                           Width="26"
+                                           Height="26"
+                                           Stretch="Uniform"
+                                           Source="{Binding FileType,
+                                           Converter={StaticResource SolidWorksFileIconConverter}}" />
+                                    <StackPanel Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Spacing="1">
+                                        <TextBlock FontSize="12"
+                                                   Foreground="#F5F5F7"
+                                                   Text="{Binding FileName}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding FilePath}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                </Border>
+
+            </Grid>
+
+            <!-- ================================================= -->
+            <!-- 动作列表 -->
+            <!-- ================================================= -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,Auto,*,Auto"
+                  RowSpacing="10">
+
+                <!-- Section Header -->
+
+                <StackPanel Grid.Row="0"
+                            Spacing="3">
+
+                    <TextBlock Classes="SectionTitle"
+                               Text="动作列表" />
+
+                    <TextBlock Classes="SectionDescription"
+                               Text="选择动作以及执行顺序，任务将在 SolidWorks 中运行。" />
+
+                </StackPanel>
+
+                <!-- 操作栏 -->
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="*,Auto">
+
+                    <!-- 模式 -->
+
+                    <StackPanel Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="14"
+                                VerticalAlignment="Center">
+
+                        <CheckBox Content="快速查看模式"
+                                  IsChecked="{Binding QuickView}" />
+
+                        <CheckBox Content="关闭前保存"
+                                  IsChecked="{Binding SaveOnClose}" />
+
+                    </StackPanel>
+
+                    <!-- 添加 -->
+                    <IconButton Grid.Column="1"
+                                x:Name="LoadProcessList"
+                                Classes="primary"
+                                ButtonContent="添加"
+                                IconText="&#xF00F;"
+                                VerticalAlignment="Center">
+
+                        <IconButton.Flyout>
+
+                            <Flyout>
+
+                                <ListBox ItemsSource="{Binding ProcessList}"
+                                         CornerRadius="24"
+                                         PointerReleased="LoadButton_OnPointerReleased">
+
+                                    <ListBox.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Border
+                                                Background="Transparent"
+                                                Padding="4">
+
+                                                <TextBlock FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Text="{Binding JobName}"
+                                                           ToolTip.Tip="{Binding Description}" />
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </ListBox.ItemTemplate>
+
+                                </ListBox>
+
+                            </Flyout>
+
+                        </IconButton.Flyout>
+
+                    </IconButton>
+
+                </Grid>
+
+                <!-- 动作列表 -->
+
+                <Border Grid.Row="3"
+                        Classes="ListContainer"
+                        CornerRadius="24"
+                        Padding="4">
+
+                    <ListBox x:Name="ActionListBox"
+                             Background="Transparent"
+                             Foreground="#F5F5F7"
+                             Classes="draggable"
+                             ItemsSource="{Binding Actions}"
+                             SelectedIndex="{Binding SelectedActionIndex}"
+                             SelectedValueBinding="{Binding Id}"
+                             PointerPressed="ActionList_OnPointerPressed">
+
+                        <!-- 集合变化 -->
+
+                        <Interaction.Behaviors>
+
+                            <CollectionChangedTrigger
+                                Collection="{Binding Actions}">
+
+                                <InvokeCommandAction
+                                    Command="{Binding UpdateActionSortOrderCommand}" />
+
+                            </CollectionChangedTrigger>
+
+                        </Interaction.Behaviors>
+
+                        <!-- 右键 / 添加动作 -->
+
+                        <FlyoutBase.AttachedFlyout>
+
+                            <Flyout Placement="Pointer">
+
+                                <ListBox Background="Transparent"
+                                         Foreground="#F5F5F7"
+                                         ItemsSource="{Binding AvailableActionsList}">
+
+                                    <ListBox.ItemContainerTheme>
+
+                                        <ControlTheme
+                                            x:DataType="vm1:AvailableActionItemViewModel"
+                                            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                            TargetType="ListBoxItem">
+
+                                            <Setter Property="IsEnabled"
+                                                    Value="{Binding IsSelectable}" />
+
+                                            <Setter Property="Padding"
+                                                    Value="0" />
+
+                                        </ControlTheme>
+
+                                    </ListBox.ItemContainerTheme>
+
+                                    <ListBox.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Border Padding="0"
+                                                    Background="Transparent"
+                                                    PointerPressed="ActionContextMenu_OnPointerPressed">
+
+                                                <Grid ColumnDefinitions="Auto,*"
+                                                      ColumnSpacing="8">
+
+                                                    <!-- 分类 -->
+
+                                                    <StackPanel Grid.Column="0"
+                                                                Orientation="Horizontal"
+                                                                Spacing="5"
+                                                                IsVisible="{Binding ActionViewModel,
+                                                                Converter={x:Static ObjectConverters.IsNull}}">
+
+                                                        <TextBlock FontFamily="{DynamicResource IconFont}"
+                                                                   FontSize="14"
+                                                                   FontWeight="Black"
+                                                                   Foreground="#0A84FF"
+                                                                   Text="{Binding IconPath}" />
+
+                                                        <TextBlock FontWeight="SemiBold"
+                                                                   Foreground="#0A84FF"
+                                                                   Text="{Binding Category}" />
+
+                                                    </StackPanel>
+
+                                                    <!-- 操作名称 -->
+
+                                                    <TextBlock Grid.Column="0"
+                                                               Padding="8"
+                                                               Foreground="#F5F5F7"
+                                                               IsVisible="{Binding ActionViewModel,
+                                                               Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                               Text="{Binding ActionViewModel.JobName}" />
+
+                                                </Grid>
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </ListBox.ItemTemplate>
+
+                                </ListBox>
+
+                            </Flyout>
+
+                        </FlyoutBase.AttachedFlyout>
+
+                        <!-- ===================================== -->
+                        <!-- Action Item -->
+                        <!-- ===================================== -->
+
+                        <ListBox.ItemTemplate>
+
+                            <DataTemplate x:DataType="vm1:ProcessActionViewModel">
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="10">
+
+                                    <!-- 序号 -->
+                                    <TextBlock HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Grid.Column="0"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="Purple"
+                                               Text="{Binding SortOrderDisPlay}" />
+
+                                    <!-- 内容 -->
+                                    <StackPanel Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Spacing="2">
+
+                                        <TextBlock FontWeight="Bold"
+                                                   Foreground="#F5F5F7"
+                                                   Text="{Binding JobName}"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <TextBlock Name="Description"
+                                                   Foreground="WhiteSmoke"
+                                                   Opacity="0.6"
+                                                   Text="{Binding Description}"
+                                                   TextTrimming="CharacterEllipsis">
+
+                                            <TextBlock.Styles>
+                                                <Style Selector="ListBoxItem:selected TextBlock#Description">
+                                                    <Setter Property="Foreground"
+                                                            Value="White" />
+                                                </Style>
+                                            </TextBlock.Styles>
+
+                                        </TextBlock>
+
+                                    </StackPanel>
+
+                                    <!-- 删除 -->
+
+                                    <StackPanel Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="5"
+                                                IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+
+                                        <StackPanel.Transitions>
+
+                                            <Transitions>
+
+                                                <DoubleTransition
+                                                    Duration="0:0:0.2"
+                                                    Easing="CubicEaseOut"
+                                                    Property="Opacity" />
+
+                                            </Transitions>
+
+                                        </StackPanel.Transitions>
+
+                                        <IconOnlyButton
+                                            FontSize="18"
+                                            Classes="destructive"
+                                            IconText="&#xEC23;"
+                                            Command="{Binding $parent[ListBox].((vm:HomePageViewModel)DataContext).DeleteActionCommand}"
+                                            CommandParameter="{Binding}" />
+
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                </Border>
+
+                <!-- ================================================= -->
+                <!-- 底部操作 -->
+                <!-- ================================================= -->
+
+                <Grid Grid.Row="4"
+                      ColumnDefinitions="*,Auto"
+                      Margin="0,2,0,0">
+
+                    <TextBlock Grid.Column="0"
+                               VerticalAlignment="Center"
+                               FontSize="11"
+                               Foreground="#636366"
+                               Text="拖动项目可以调整执行顺序。" />
+
+                    <Button Grid.Column="1"
+                            Command="{Binding RunJobsCommand}"
+                            Content="运行任务"
+                            Classes="accent"
+                            Padding="3"
+                            HorizontalAlignment="Right"
+                            HorizontalContentAlignment="Center"
+                            MinWidth="50" />
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

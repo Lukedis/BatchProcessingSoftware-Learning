@@ -1,0 +1,194 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ErrorView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel"
+             MinWidth="520"
+             MinHeight="380"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ErrorViewModel}"
+             d:DesignHeight="380"
+             d:DesignWidth="520"
+             x:DataType="vm:ErrorViewModel"
+             mc:Ignorable="d">
+
+    <Border Padding="24"
+            Background="#E61C1C1F"
+            BorderBrush="#25FFFFFF"
+            BorderThickness="1"
+            CornerRadius="14"
+            BoxShadow="0 12 32 0 #65000000">
+
+        <Grid RowDefinitions="Auto,Auto,*,Auto"
+              RowSpacing="16">
+
+            <!-- ====================================================
+                 Header
+                 ==================================================== -->
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="12">
+
+                <!-- ==================================================
+                     Error Icon
+                     ================================================== -->
+
+                <Border Grid.Column="0"
+                        Width="38"
+                        Height="38"
+                        VerticalAlignment="Top"
+                        Background="#18FF453A"
+                        BorderBrush="#35FF453A"
+                        BorderThickness="1"
+                        CornerRadius="11">
+
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource IconFont}"
+                               FontSize="17"
+                               Foreground="#FF453A"
+                               Text="&#xECA1;" />
+
+                </Border>
+
+                <!-- ==================================================
+                     Title
+                     ================================================== -->
+
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="3">
+
+                    <TextBlock FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#F5F5F7"
+                               Text="{Binding Title}"
+                               TextWrapping="Wrap" />
+
+                    <TextBlock FontSize="11"
+                               Foreground="#8E8E93"
+                               Text="发生错误，以下是详细信息"
+                               TextWrapping="Wrap" />
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- ====================================================
+                 Divider
+                 ==================================================== -->
+
+            <Border Grid.Row="1"
+                    Height="1"
+                    Background="#18FFFFFF" />
+
+            <!-- ====================================================
+                 Error Details
+                 ==================================================== -->
+
+            <Border Grid.Row="2"
+                    Background="#141416"
+                    BorderBrush="#20FFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    ClipToBounds="True">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!-- ==================================================
+                         Detail Header
+                         ================================================== -->
+
+                    <Border Grid.Row="0"
+                            Padding="10,7"
+                            BorderBrush="#14FFFFFF"
+                            BorderThickness="0,0,0,1">
+
+                        <Grid ColumnDefinitions="Auto,*">
+
+                            <StackPanel Grid.Column="0"
+                                        Orientation="Horizontal"
+                                        Spacing="6">
+
+                                <Ellipse Width="6"
+                                         Height="6"
+                                         VerticalAlignment="Center"
+                                         Fill="#FF453A" />
+
+                                <TextBlock VerticalAlignment="Center"
+                                           FontSize="10"
+                                           Foreground="#8E8E93"
+                                           Text="ERROR" />
+
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1"
+                                       HorizontalAlignment="Right"
+                                       FontSize="10"
+                                       Foreground="#636366"
+                                       Text="详细信息" />
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ==================================================
+                         Description
+                         ================================================== -->
+
+                    <ScrollViewer Grid.Row="1"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <TextBox Padding="12"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 FontSize="12"
+                                 Foreground="#D1D1D6"
+                                 IsReadOnly="True"
+                                 LineHeight="18"
+                                 Text="{Binding Description}"
+                                 TextWrapping="Wrap" />
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Border>
+
+            <!-- ====================================================
+                 Bottom Status
+                 ==================================================== -->
+
+            <Grid Grid.Row="3"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,0,0,0">
+
+                <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           FontSize="10"
+                           Foreground="#636366"
+                           Text="请检查错误信息后重试。" />
+
+                <!-- Accent Error Indicator -->
+
+                <Border Grid.Column="1"
+                        Width="8"
+                        Height="8"
+                        VerticalAlignment="Center"
+                        Background="#FF453A"
+                        CornerRadius="4"
+                        Opacity="0.85" />
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+
+</UserControl>

@@ -1,0 +1,394 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+
+        <Border Width="360"
+                Padding="32"
+                Background="#1C1C1E">
+
+            <StackPanel HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="10">
+
+                <Button Classes="Cancel"
+                        Content="取消" />
+
+                <Button Classes="Save"
+                        Content="保存" />
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Base
+        macOS 27 Dark
+        ============================================================
+    -->
+
+    <Style Selector="Button.Cancel, Button.Save">
+
+        <Setter Property="Height" Value="30" />
+        <Setter Property="MinWidth" Value="72" />
+        <Setter Property="Padding" Value="14,0" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="CornerRadius" Value="7" />
+
+        <Setter Property="ClipToBounds" Value="True" />
+
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+
+        <Setter Property="Cursor" Value="Hand" />
+
+        <Setter Property="BorderThickness" Value="1" />
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Border"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+
+                    <!--
+                        不做 Background / BorderBrush 颜色动画
+                        保持 macOS 简洁风格
+                    -->
+
+                    <Border.Transitions>
+                        <Transitions>
+
+                            <BoxShadowsTransition
+                                Easing="CubicEaseOut"
+                                Property="BoxShadow"
+                                Duration="0:0:0.12" />
+
+                        </Transitions>
+                    </Border.Transitions>
+
+                    <ContentPresenter
+                        Name="PART_ContentPresenter"
+                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                        Foreground="{TemplateBinding Foreground}" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!--
+        ============================================================
+        Cancel
+        ============================================================
+    -->
+
+    <Style Selector="Button.Cancel">
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="BorderBrush"
+                Value="#48484A" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 1 3 0 #40000000" />
+
+    </Style>
+
+    <!--
+        Cancel Hover
+
+        背景保持不变
+    -->
+
+    <Style Selector="Button.Cancel:pointerover">
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#5A5A5C" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel:pointerover /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 2 6 0 #55000000" />
+
+    </Style>
+
+    <!--
+        Cancel Pressed
+
+        背景保持不变
+    -->
+
+    <Style Selector="Button.Cancel:pressed">
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#D1D1D6" />
+
+        <Setter Property="BorderBrush"
+                Value="#626264" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel:pressed /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#D1D1D6" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel:pressed /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 1 2 0 #30000000" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Save
+        macOS Accent Blue
+        ============================================================
+    -->
+
+    <Style Selector="Button.Save">
+
+        <Setter Property="Background"
+                Value="#0A84FF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#3397FF" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <Style Selector="Button.Save /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+    </Style>
+
+    <Style Selector="Button.Save /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 1 4 0 #450A84FF" />
+
+    </Style>
+
+    <!--
+        Save Hover
+
+        背景保持 #0A84FF
+    -->
+
+    <Style Selector="Button.Save:pointerover">
+
+        <Setter Property="Background"
+                Value="#0A84FF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#5EABFF" />
+
+    </Style>
+
+    <Style Selector="Button.Save:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+    </Style>
+
+    <Style Selector="Button.Save:pointerover /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 2 7 0 #600A84FF" />
+
+    </Style>
+
+    <!--
+        Save Pressed
+
+        背景保持 #0A84FF
+    -->
+
+    <Style Selector="Button.Save:pressed">
+
+        <Setter Property="Background"
+                Value="#0A84FF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#338EEB" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+    </Style>
+
+    <Style Selector="Button.Save:pressed /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+    </Style>
+
+    <Style Selector="Button.Save:pressed /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 1 2 0 #400A84FF" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Disabled
+        ============================================================
+    -->
+
+    <Style Selector="Button.Cancel:disabled">
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#6E6E73" />
+
+        <Setter Property="BorderBrush"
+                Value="#38383A" />
+
+        <Setter Property="Opacity"
+                Value="0.6" />
+
+        <Setter Property="Cursor"
+                Value="Arrow" />
+
+    </Style>
+
+    <Style Selector="Button.Cancel:disabled /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#6E6E73" />
+
+    </Style>
+
+    <Style Selector="Button.Save:disabled">
+
+        <Setter Property="Background"
+                Value="#315A7A" />
+
+        <Setter Property="Foreground"
+                Value="#AFC9DE" />
+
+        <Setter Property="BorderBrush"
+                Value="#416985" />
+
+        <Setter Property="Opacity"
+                Value="0.55" />
+
+        <Setter Property="Cursor"
+                Value="Arrow" />
+
+    </Style>
+
+    <Style Selector="Button.Save:disabled /template/ ContentPresenter#PART_ContentPresenter">
+
+        <Setter Property="Foreground"
+                Value="#AFC9DE" />
+
+    </Style>
+
+    <!--
+        Disabled Shadow
+    -->
+
+    <Style
+        Selector="Button.Cancel:disabled /template/ Border#PART_Border,
+                    Button.Save:disabled /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="none" />
+
+    </Style>
+
+</Styles>

@@ -1,0 +1,560 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System"
+                    x:ClassModifier="internal">
+
+    <Design.PreviewWith>
+        <Border Padding="28"
+                Background="#111318">
+
+            <StackPanel Width="240"
+                        Spacing="16">
+
+                <ComboBox HorizontalAlignment="Stretch"
+                          PlaceholderText="Select an item">
+
+                    <ComboBoxItem>
+                        Option 1
+                    </ComboBoxItem>
+
+                    <ComboBoxItem IsSelected="True">
+                        Option 2 (Selected)
+                    </ComboBoxItem>
+
+                    <ComboBoxItem>
+                        Option 3
+                    </ComboBoxItem>
+
+                </ComboBox>
+
+                <ComboBox Width="240"
+                          HorizontalContentAlignment="Left"
+                          SelectedIndex="1"
+                          IsEnabled="False">
+
+                    <ComboBoxItem>
+                        Option 1
+                    </ComboBoxItem>
+
+                    <ComboBoxItem>
+                        Option 2
+                    </ComboBoxItem>
+
+                </ComboBox>
+
+                <ComboBox PlaceholderText="Error state">
+
+                    <DataValidationErrors.Error>
+                        <sys:Exception>
+                            <x:Arguments>
+                                <x:String>
+                                    Required field
+                                </x:String>
+                            </x:Arguments>
+                        </sys:Exception>
+                    </DataValidationErrors.Error>
+
+                </ComboBox>
+
+                <ComboBox IsEditable="True"
+                          Text="Editable Combo">
+
+                    <ComboBoxItem>
+                        Option A
+                    </ComboBoxItem>
+
+                    <ComboBoxItem>
+                        Option B
+                    </ComboBoxItem>
+
+                </ComboBox>
+
+            </StackPanel>
+
+        </Border>
+    </Design.PreviewWith>
+
+    <Thickness x:Key="ComboBoxPadding">
+        10,0,8,0
+    </Thickness>
+
+    <x:Double x:Key="ComboBoxMinHeight">
+        30
+    </x:Double>
+
+    <!-- macOS 风格箭头 -->
+    <StreamGeometry x:Key="MacOsArrowGlyph">
+        M 1,1.5 L 4.5,5 L 8,1.5
+    </StreamGeometry>
+
+    <ControlTheme x:Key="{x:Type ComboBox}"
+                  TargetType="ComboBox">
+
+        <Setter Property="Padding"
+                Value="{DynamicResource ComboBoxPadding}" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <Setter Property="MaxDropDownHeight"
+                Value="360" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="BorderBrush"
+                Value="#48484A" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="7" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="FontFamily"
+                Value="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" />
+
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility"
+                Value="Disabled" />
+
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility"
+                Value="Auto" />
+
+        <Setter Property="MinHeight"
+                Value="{DynamicResource ComboBoxMinHeight}" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Top" />
+
+        <Setter Property="PlaceholderForeground"
+                Value="#8E8E93" />
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <DataValidationErrors>
+
+                    <Grid ColumnDefinitions="*,26">
+
+                        <!-- ComboBox 背景 -->
+
+                        <Border x:Name="Background"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                MinWidth="{DynamicResource ComboBoxThemeMinWidth}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                BoxShadow="0 1 2 0 #80000000, 0 0 1 0 #60000000">
+
+                            <Border.Transitions>
+
+                                <Transitions>
+
+                                    <BoxShadowsTransition Easing="CubicEaseOut"
+                                                          Property="BoxShadow"
+                                                          Duration="0:0:0.1" />
+
+                                    <BrushTransition Easing="CubicEaseOut"
+                                                     Property="Background"
+                                                     Duration="0:0:0.1" />
+
+                                    <BrushTransition Easing="CubicEaseOut"
+                                                     Property="BorderBrush"
+                                                     Duration="0:0:0.1" />
+
+                                </Transitions>
+
+                            </Border.Transitions>
+
+                        </Border>
+
+                        <!-- Placeholder -->
+
+                        <TextBlock x:Name="PlaceholderTextBlock"
+                                   Grid.Column="0"
+                                   Margin="{TemplateBinding Padding}"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                   Foreground="{TemplateBinding PlaceholderForeground}"
+                                   Text="{TemplateBinding PlaceholderText}">
+
+                            <TextBlock.IsVisible>
+
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+
+                                    <Binding Converter="{x:Static ObjectConverters.IsNull}"
+                                             Path="SelectionBoxItem"
+                                             RelativeSource="{RelativeSource TemplatedParent}" />
+
+                                    <Binding Path="!IsEditable"
+                                             RelativeSource="{RelativeSource TemplatedParent}" />
+
+                                </MultiBinding>
+
+                            </TextBlock.IsVisible>
+
+                        </TextBlock>
+
+                        <!-- 当前选中内容 -->
+
+                        <ContentControl x:Name="ContentPresenter"
+                                        Grid.Column="0"
+                                        Margin="{TemplateBinding Padding}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Content="{TemplateBinding SelectionBoxItem}"
+                                        IsVisible="{TemplateBinding IsEditable,
+                                                                  Converter={x:Static BoolConverters.Not}}"
+                                        ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+
+                        <!-- Editable ComboBox -->
+
+                        <TextBox Name="PART_EditableTextBox"
+                                 Grid.Column="0"
+                                 Margin="{TemplateBinding Padding}"
+                                 Padding="0"
+                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 FontFamily="{TemplateBinding FontFamily}"
+                                 FontSize="{TemplateBinding FontSize}"
+                                 Foreground="{TemplateBinding Foreground}"
+                                 IsVisible="{TemplateBinding IsEditable}"
+                                 PlaceholderText="{TemplateBinding PlaceholderText}"
+                                 Text="{TemplateBinding Text,
+                                                        Mode=TwoWay}">
+
+                            <TextBox.Resources>
+
+                                <SolidColorBrush x:Key="TextControlBackgroundFocused"
+                                                 Color="Transparent" />
+
+                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver"
+                                                 Color="Transparent" />
+
+                                <Thickness x:Key="TextControlBorderThemeThicknessFocused">
+                                    0
+                                </Thickness>
+
+                            </TextBox.Resources>
+
+                        </TextBox>
+
+                        <!-- ComboBox 箭头 -->
+
+                        <Path x:Name="DropDownGlyph"
+                              Grid.Column="1"
+                              Width="8"
+                              Height="5"
+                              Margin="0,0,10,0"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Center"
+                              RenderTransformOrigin="50%,50%"
+                              IsHitTestVisible="False"
+                              Data="{StaticResource MacOsArrowGlyph}"
+                              Stretch="None"
+                              Stroke="#8E8E93"
+                              StrokeJoin="Round"
+                              StrokeLineCap="Round"
+                              StrokeThickness="1.5">
+
+                            <Path.RenderTransform>
+                                <RotateTransform Angle="0" />
+                            </Path.RenderTransform>
+
+                            <Path.Transitions>
+
+                                <Transitions>
+
+                                    <!-- 箭头旋转动画 -->
+
+                                    <TransformOperationsTransition Easing="CubicEaseOut"
+                                                                   Property="RenderTransform"
+                                                                   Duration="0:0:0.15" />
+
+                                    <!-- 箭头颜色动画 -->
+
+                                    <BrushTransition Easing="CubicEaseOut"
+                                                     Property="Stroke"
+                                                     Duration="0:0:0.1" />
+
+                                </Transitions>
+
+                            </Path.Transitions>
+
+                        </Path>
+
+                        <!-- Popup -->
+
+                        <Popup Name="PART_Popup"
+                               Grid.Column="0"
+                               MinWidth="{Binding Bounds.Width,
+                                                  RelativeSource={RelativeSource TemplatedParent}}"
+                               MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                               InheritsTransform="True"
+                               IsLightDismissEnabled="True"
+                               IsOpen="{TemplateBinding IsDropDownOpen,
+                                                        Mode=TwoWay}"
+                               Placement="AnchorAndGravity"
+                               PlacementConstraintAdjustment="SlideY"
+                               PlacementTarget="Background"
+                               WindowManagerAddShadowHint="False">
+
+                            <Border x:Name="PopupBorder"
+                                    Margin="0,4,0,4"
+                                    Padding="4"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#F22C2C2E"
+                                    BorderBrush="#48484A"
+                                    BorderThickness="1"
+                                    CornerRadius="9"
+                                    RenderTransformOrigin="50%,0%"
+                                    BoxShadow="0 12 30 0 #A0000000, 0 2 6 0 #70000000"
+                                    ClipToBounds="True">
+
+                                <!-- Popup 位移动画 -->
+
+                                <Border.RenderTransform>
+                                    <TranslateTransform Y="0" />
+                                </Border.RenderTransform>
+
+                                <ScrollViewer
+                                    HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                    IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}"
+                                    IsScrollChainingEnabled="False"
+                                    VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+
+                                    <ItemsPresenter Name="PART_ItemsPresenter"
+                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+
+                                </ScrollViewer>
+
+                            </Border>
+
+                        </Popup>
+
+                    </Grid>
+
+                </DataValidationErrors>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!-- 鼠标悬停 -->
+
+        <Style Selector="^:pointerover /template/ Border#Background">
+
+            <Setter Property="Background"
+                    Value="#333336" />
+
+            <Setter Property="BorderBrush"
+                    Value="#636366" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 5 0 #90000000, 0 0 1 0 #70000000" />
+
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Path#DropDownGlyph">
+
+            <Setter Property="Stroke"
+                    Value="#F5F5F7" />
+
+        </Style>
+
+        <!-- Focus -->
+
+        <Style Selector="^:focus-visible /template/ Border#Background">
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 3 #500A84FF, 0 1 2 0 #70000000" />
+
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Path#DropDownGlyph">
+
+            <Setter Property="Stroke"
+                    Value="#0A84FF" />
+
+        </Style>
+
+        <!-- =========================
+             下拉打开状态
+             ========================= -->
+
+        <Style Selector="^:dropdownopen">
+
+            <!-- 箭头旋转 180° -->
+
+            <Style Selector="^ /template/ Path#DropDownGlyph">
+
+                <Setter Property="RenderTransform"
+                        Value="rotate(180deg)" />
+
+                <Setter Property="Stroke"
+                        Value="#FF0189FC" />
+
+            </Style>
+
+            <!-- ComboBox 边框 -->
+
+            <Style Selector="^ /template/ Border#Background">
+
+                <Setter Property="BorderBrush"
+                        Value="#FF0189FC" />
+
+            </Style>
+
+            <!-- Popup 从上往下滑入 -->
+
+            <Style Selector="^ /template/ Border#PopupBorder">
+
+                <Style.Animations>
+
+                    <Animation Easing="CubicEaseOut"
+                               FillMode="Forward"
+                               Duration="0:0:0.22">
+
+                        <!-- 起始 -->
+
+                        <KeyFrame Cue="0%">
+
+                            <Setter Property="Opacity"
+                                    Value="0" />
+
+                            <Setter Property="TranslateTransform.Y"
+                                    Value="-8" />
+
+                        </KeyFrame>
+
+                        <!-- 中间 -->
+
+                        <KeyFrame Cue="65%">
+
+                            <Setter Property="Opacity"
+                                    Value="0.92" />
+
+                            <Setter Property="TranslateTransform.Y"
+                                    Value="-1" />
+
+                        </KeyFrame>
+
+                        <!-- 最终 -->
+
+                        <KeyFrame Cue="100%">
+
+                            <Setter Property="Opacity"
+                                    Value="1" />
+
+                            <Setter Property="TranslateTransform.Y"
+                                    Value="0" />
+
+                        </KeyFrame>
+
+                    </Animation>
+
+                </Style.Animations>
+
+            </Style>
+
+        </Style>
+
+        <!-- Error -->
+
+        <Style Selector="^:error /template/ Border#Background">
+
+            <Setter Property="BorderBrush"
+                    Value="#FF453A" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 3 #60FF453A, 0 1 2 0 #70000000" />
+
+        </Style>
+
+        <!-- Disabled -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.4" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#Background">
+
+                <Setter Property="BoxShadow"
+                        Value="0 0 0 0 #00000000" />
+
+                <Setter Property="Background"
+                        Value="#242426" />
+
+                <Setter Property="BorderBrush"
+                        Value="#3A3A3C" />
+
+            </Style>
+
+            <Style Selector="^ /template/ ContentControl#ContentPresenter">
+
+                <Setter Property="Foreground"
+                        Value="#8E8E93" />
+
+            </Style>
+
+            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
+
+                <Setter Property="Foreground"
+                        Value="#636366" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#DropDownGlyph">
+
+                <Setter Property="Stroke"
+                        Value="#636366" />
+
+            </Style>
+
+        </Style>
+
+        <!-- Editable ComboBox -->
+
+        <Style Selector="^[IsEditable=true]">
+
+            <Setter Property="IsTabStop"
+                    Value="False" />
+
+            <Setter Property="KeyboardNavigation.TabNavigation"
+                    Value="Local" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

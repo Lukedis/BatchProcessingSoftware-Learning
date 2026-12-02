@@ -1,0 +1,484 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS 27 Dark Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="30"
+                Background="#111113">
+
+            <StackPanel Spacing="24">
+
+                <!-- 深色胶囊分段控件 -->
+
+                <Border Padding="3"
+                        HorizontalAlignment="Center"
+                        Background="#2C2C2E"
+                        BorderBrush="#3A3A3C"
+                        BorderThickness="1"
+                        CornerRadius="99">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="2">
+
+                        <TabItem Tag="&#xEDC8;"
+                                 Header="常规" />
+
+                        <TabItem Tag="&#xEC94;"
+                                 Header="打印机"
+                                 IsSelected="True" />
+
+                        <TabItem Tag="&#xEA4E;"
+                                 Header="高级" />
+
+                        <TabItem Header="不可用"
+                                 IsEnabled="False" />
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- 更深色胶囊分段控件 -->
+
+                <Border Padding="4"
+                        HorizontalAlignment="Center"
+                        Background="#1C1C1E"
+                        BorderBrush="#3A3A3C"
+                        BorderThickness="1"
+                        CornerRadius="99">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="3">
+
+                        <TabItem Tag="&#xEDC8;"
+                                 Header="常规" />
+
+                        <TabItem Tag="&#xEC94;"
+                                 Header="打印机"
+                                 IsSelected="True" />
+
+                        <TabItem Tag="&#xEA4E;"
+                                 Header="高级" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        macOS 27 Dark Colors
+        ============================================================
+    -->
+
+    <!-- 普通文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgNormal"
+                     Color="#A1A1A6" />
+
+    <!-- 选中文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgSelected"
+                     Color="#FFFFFF" />
+
+    <!-- 禁用文字 -->
+    <SolidColorBrush x:Key="MacDarkTabFgDisabled"
+                     Color="#636366" />
+
+    <!--
+        选中背景
+        用户指定的蓝色
+    -->
+    <SolidColorBrush x:Key="MacDarkTabBgSelected"
+                     Color="#FF0069F9" />
+
+    <!-- 选中边框 -->
+    <SolidColorBrush x:Key="MacDarkTabBorderSelected"
+                     Color="#FF4D94FF" />
+
+    <!--
+        ============================================================
+        Size
+        ============================================================
+    -->
+
+    <x:Double x:Key="TabItemMinHeight">
+        30
+    </x:Double>
+
+    <!--
+        ============================================================
+        macOS 27 Dark TabItem
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type TabItem}"
+                  TargetType="TabItem">
+
+        <!-- ===================================================== -->
+        <!-- Basic -->
+        <!-- ===================================================== -->
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+        <Setter Property="FontWeight"
+                Value="Medium" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="Foreground"
+                Value="{StaticResource MacDarkTabFgNormal}" />
+
+        <Setter Property="Padding"
+                Value="15,5" />
+
+        <Setter Property="Margin"
+                Value="0" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="CornerRadius"
+                Value="99" />
+
+        <Setter Property="MinHeight"
+                Value="{DynamicResource TabItemMinHeight}" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!--
+            ========================================================
+            Transitions
+            ========================================================
+
+            只允许 Pressed 的缩放动画。
+
+            不对以下属性做过渡：
+
+            Background
+            Foreground
+            BorderBrush
+            BoxShadow
+        -->
+
+        <Setter Property="Transitions">
+
+            <Transitions>
+
+                <TransformOperationsTransition
+                    Easing="CubicEaseOut"
+                    Property="RenderTransform"
+                    Duration="0:0:0.10" />
+
+            </Transitions>
+
+        </Setter>
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_LayoutRoot"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <StackPanel Name="StackPanel"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Orientation="Horizontal"
+                                Spacing="6">
+
+                        <!-- ================================================= -->
+                        <!-- Icon -->
+                        <!-- ================================================= -->
+
+                        <TextBlock Name="PART_Icon"
+                                   Width="14"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   IsVisible="{Binding Tag,
+                                               RelativeSource={RelativeSource TemplatedParent},
+                                               Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Text="{TemplateBinding Tag}" />
+
+                        <!-- ================================================= -->
+                        <!-- Header -->
+                        <!-- ================================================= -->
+
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!--
+            ============================================================
+            Access Key
+            ============================================================
+        -->
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+
+            <Setter Property="RecognizesAccessKey"
+                    Value="True" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Hover
+            ============================================================
+
+            完全不修改任何颜色。
+
+            Hover：
+            Background  不变
+            Foreground  不变
+            BorderBrush 不变
+            BoxShadow   不变
+        -->
+
+        <Style Selector="^:pointerover" />
+
+        <!--
+            ============================================================
+            Pressed
+            ============================================================
+
+            只做轻微缩放。
+
+            Background 保持原样。
+        -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="RenderTransform"
+                    Value="scale(0.98)" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Selected
+            ============================================================
+        -->
+
+        <Style Selector="^:selected">
+
+            <Setter Property="Foreground"
+                    Value="{StaticResource MacDarkTabFgSelected}" />
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+
+        </Style>
+
+        <!--
+            Selected Background
+        -->
+
+        <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+
+            <Setter Property="Background"
+                    Value="{StaticResource MacDarkTabBgSelected}" />
+
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MacDarkTabBorderSelected}" />
+
+            <Setter Property="BorderThickness"
+                    Value="1" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 6 0 #50000000" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Selected + Hover
+            ============================================================
+
+            明确保持选中蓝色。
+
+            不添加 Hover 背景。
+        -->
+
+        <Style Selector="^:selected:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^:selected:pointerover /template/ Border#PART_LayoutRoot">
+
+            <Setter Property="Background"
+                    Value="#FF0069F9" />
+
+            <Setter Property="BorderBrush"
+                    Value="#FF4D94FF" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Selected + Pressed
+            ============================================================
+
+            背景仍然保持 #FF0069F9。
+        -->
+
+        <Style Selector="^:selected:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="RenderTransform"
+                    Value="scale(0.98)" />
+
+        </Style>
+
+        <Style Selector="^:selected:pressed /template/ Border#PART_LayoutRoot">
+
+            <Setter Property="Background"
+                    Value="#FF0069F9" />
+
+            <Setter Property="BorderBrush"
+                    Value="#FF4D94FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 6 0 #50000000" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Setter Property="Foreground"
+                    Value="{StaticResource MacDarkTabFgDisabled}" />
+
+            <Setter Property="RenderTransform"
+                    Value="none" />
+
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#PART_LayoutRoot">
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Setter Property="BoxShadow"
+                    Value="none" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Disabled + Selected
+            ============================================================
+        -->
+
+        <Style Selector="^:disabled:selected">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="RenderTransform"
+                    Value="none" />
+
+        </Style>
+
+        <Style Selector="^:disabled:selected /template/ Border#PART_LayoutRoot">
+
+            <Setter Property="Background"
+                    Value="#FF0069F9" />
+
+            <Setter Property="BorderBrush"
+                    Value="#FF4D94FF" />
+
+            <Setter Property="BorderThickness"
+                    Value="1" />
+
+            <Setter Property="BoxShadow"
+                    Value="none" />
+
+        </Style>
+
+        <!--
+            ============================================================
+            Focus
+            ============================================================
+
+            macOS 风格保持简洁。
+            不增加额外蓝色 Focus 边框。
+        -->
+
+        <Style Selector="^:focus-visible" />
+
+    </ControlTheme>
+
+</ResourceDictionary>

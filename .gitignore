@@ -1,0 +1,20 @@
+# 构建产物
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+
+# 用户与 IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# 本地数据库与日志
+*.db
+*.db-shm
+*.db-wal
+identifier.sqlite
+lastcrash.json
+*.log

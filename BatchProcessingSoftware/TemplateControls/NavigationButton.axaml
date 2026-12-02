@@ -1,0 +1,406 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <!--
+        ============================================================
+        Design Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Width="260"
+                Padding="16"
+                Background="#191919">
+
+            <Grid>
+
+                <!--
+                    模拟选中 Indicator
+                -->
+
+                <Border Width="228"
+                        Height="36"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Margin="0,76,0,0"
+                        Background="#0CFFFFFF"
+                        BorderBrush="#28FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="9"
+                        IsHitTestVisible="False" />
+
+
+                <!--
+                    Navigation Buttons
+                -->
+
+                <StackPanel Spacing="3">
+
+                    <controls:NavigationButton ButtonContent="首页"
+                                               IconText="&#xE88A;" />
+
+                    <controls:NavigationButton ButtonContent="系统设置"
+                                               IconText="&#xE8B8;"
+                                               IsSelected="True" />
+
+                    <controls:NavigationButton ButtonContent="数据分析"
+                                               IconText="&#xE85C;" />
+
+                    <controls:NavigationButton ButtonContent="不可用选项"
+                                               IconText="&#xE8F4;"
+                                               IsEnabled="False" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+
+    <!--
+        ============================================================
+        Base
+        macOS 27 Navigation Button
+        ============================================================
+    -->
+
+    <Style Selector="controls|NavigationButton">
+
+        <!--
+            ========================================================
+            Size
+            ========================================================
+        -->
+
+        <Setter Property="Height"
+                Value="36" />
+
+        <Setter Property="Padding"
+                Value="10,0" />
+
+
+        <!--
+            ========================================================
+            Typography
+            ========================================================
+        -->
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="Foreground"
+                Value="#B8B8BD" />
+
+
+        <!--
+            ========================================================
+            Background
+            ========================================================
+
+            永远透明。
+
+            Selected Indicator 由 SharedIndicator 单独负责。
+        -->
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="CornerRadius"
+                Value="8" />
+
+
+        <!--
+            ========================================================
+            Layout
+            ========================================================
+        -->
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="ClipToBounds"
+                Value="False" />
+
+
+        <!--
+            ========================================================
+            Template
+            ========================================================
+        -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Border"
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <Grid Margin="4,0"
+                          ColumnDefinitions="22,*"
+                          VerticalAlignment="Center">
+
+
+                        <!--
+                            ==================================================
+                            Icon
+                            ==================================================
+                        -->
+
+                        <TextBlock Name="PART_Icon"
+                                   Grid.Column="0"
+                                   Width="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource IconFont}"
+                                   FontSize="15"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="{TemplateBinding IconText}">
+
+                            <TextBlock.Transitions>
+
+                                <Transitions>
+
+                                    <BrushTransition Property="Foreground"
+                                                     Easing="CubicEaseOut"
+                                                     Duration="0:0:0.12" />
+
+                                    <DoubleTransition Property="Opacity"
+                                                      Easing="CubicEaseOut"
+                                                      Duration="0:0:0.12" />
+
+                                </Transitions>
+
+                            </TextBlock.Transitions>
+
+                        </TextBlock>
+
+
+                        <!--
+                            ==================================================
+                            Content
+                            ==================================================
+                        -->
+
+                        <TextBlock Name="PART_Content"
+                                   Grid.Column="1"
+                                   Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{TemplateBinding FontFamily}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="{TemplateBinding ButtonContent}">
+
+                            <TextBlock.Transitions>
+
+                                <Transitions>
+
+                                    <BrushTransition Property="Foreground"
+                                                     Easing="CubicEaseOut"
+                                                     Duration="0:0:0.12" />
+
+                                </Transitions>
+
+                            </TextBlock.Transitions>
+
+                        </TextBlock>
+
+                    </Grid>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+
+        <!--
+            ========================================================
+            Hover
+            ========================================================
+
+            只有未选中项目需要 Hover 背景。
+
+            选中项目的 SharedIndicator 会保持自己的背景。
+        -->
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#E5E5EA" />
+
+        </Style>
+
+
+
+        <!--
+            ========================================================
+            Pressed
+            ========================================================
+        -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Selected
+            ========================================================
+
+            注意：
+            这里绝对不要设置 Background。
+
+            SharedIndicator 才是选中背景。
+        -->
+
+        <Style Selector="^[IsSelected=True]">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="FontWeight"
+                    Value="Medium" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Selected Icon
+            ========================================================
+        -->
+
+        <Style Selector="^[IsSelected=True] /template/ TextBlock#PART_Icon">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="Opacity"
+                    Value="1" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Selected Content
+            ========================================================
+        -->
+
+        <Style Selector="^[IsSelected=True] /template/ TextBlock#PART_Content">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="FontWeight"
+                    Value="Medium" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Selected + Hover
+            ========================================================
+
+            Indicator 继续负责背景。
+
+            NavigationButton 本身不再添加第二层背景。
+        -->
+
+        <Style Selector="^[IsSelected=True]:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+
+        <Style Selector="^[IsSelected=True]:pointerover /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Selected + Pressed
+            ========================================================
+        -->
+
+        <Style Selector="^[IsSelected=True]:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+        </Style>
+
+
+        <Style Selector="^[IsSelected=True]:pressed /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+        </Style>
+
+
+        <!--
+            ========================================================
+            Disabled
+            ========================================================
+        -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.32" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+        </Style>
+
+
+        <Style Selector="^:disabled /template/ Border#PART_Border">
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+        </Style>
+
+
+    </Style>
+
+</Styles>

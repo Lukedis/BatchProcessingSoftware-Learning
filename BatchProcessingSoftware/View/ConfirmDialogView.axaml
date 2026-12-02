@@ -1,0 +1,363 @@
+<UserControl x:Class="BatchProcessingSoftware.View.ConfirmDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel"
+             Width="{Binding DialogWidth}"
+             Height="{Binding DialogHeight}"
+             MinWidth="380"
+             Padding="0"
+             d:DataContext="{x:Static design:DesignData.ConfirmDialogViewModel}"
+             d:DesignWidth="390"
+             x:DataType="vm:ConfirmDialogViewModel"
+             ClipToBounds="False"
+             Foreground="{DynamicResource PrimaryTextBrush}"
+             mc:Ignorable="d">
+
+    <!--
+        ============================================================
+        Local Styles
+        ============================================================
+    -->
+
+    <UserControl.Styles>
+
+        <!--
+            ========================================================
+            Dialog Entrance Animation
+            ========================================================
+        -->
+
+        <Style Selector="Border#DialogContainer">
+
+            <Setter Property="RenderTransformOrigin"
+                    Value="50% 50%" />
+
+            <Setter Property="RenderTransform">
+
+                <Setter.Value>
+
+                    <ScaleTransform ScaleX="0.94"
+                                    ScaleY="0.94" />
+
+                </Setter.Value>
+
+            </Setter>
+
+            <Setter Property="Opacity"
+                    Value="0" />
+
+            <Style.Animations>
+
+                <Animation Duration="0:0:0.24"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+
+                    <!-- 起始 -->
+
+                    <KeyFrame Cue="0%">
+
+                        <Setter Property="Opacity"
+                                Value="0" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="0.94" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="0.94" />
+
+                    </KeyFrame>
+
+                    <!-- 快速出现 -->
+
+                    <KeyFrame Cue="45%">
+
+                        <Setter Property="Opacity"
+                                Value="0.78" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="0.985" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="0.985" />
+
+                    </KeyFrame>
+
+                    <!-- 最终位置 -->
+
+                    <KeyFrame Cue="100%">
+
+                        <Setter Property="Opacity"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleX"
+                                Value="1" />
+
+                        <Setter Property="ScaleTransform.ScaleY"
+                                Value="1" />
+
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+
+        </Style>
+
+        <!--
+            ========================================================
+            Processing Spinner
+            ========================================================
+        -->
+
+        <Style Selector="TextBlock.ProcessingSpinner">
+
+            <Style.Animations>
+
+                <Animation Duration="0:0:0.9"
+                           IterationCount="Infinite">
+
+                    <KeyFrame Cue="0%">
+
+                        <Setter Property="RotateTransform.Angle"
+                                Value="0" />
+
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+
+                        <Setter Property="RotateTransform.Angle"
+                                Value="360" />
+
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+
+        </Style>
+
+    </UserControl.Styles>
+
+    <!--
+        ============================================================
+        Dialog
+        ============================================================
+    -->
+
+    <Border Name="DialogContainer"
+            Width="{Binding DialogWidth}"
+            MinWidth="380"
+            Padding="20,18,20,0"
+            Background="#E61C1C1F"
+            BorderBrush="#25FFFFFF"
+            BorderThickness="1"
+            BoxShadow="0 12 30 0 #65000000"
+            BackgroundSizing="CenterBorder"
+            RenderTransformOrigin="50% 50%"
+            CornerRadius="12">
+
+        <Border.RenderTransform>
+            <ScaleTransform />
+        </Border.RenderTransform>
+
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              RowSpacing="0">
+
+            <!--
+                ====================================================
+                Header
+                ====================================================
+            -->
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="12"
+                  Margin="0,0,0,14">
+
+                <!--
+                    ==================================================
+                    Icon
+                    ==================================================
+                -->
+
+                <Border Grid.Column="0"
+                        Width="32"
+                        Height="32"
+                        Background="#122A84FF"
+                        BorderBrush="#200A84FF"
+                        BorderThickness="1"
+                        CornerRadius="9"
+                        VerticalAlignment="Top">
+
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource IconFont}"
+                               FontSize="15"
+                               Foreground="#0A84FF"
+                               Text="{Binding IconText}" />
+
+                </Border>
+
+                <!--
+                    ==================================================
+                    Title / Message
+                    ==================================================
+                -->
+
+                <StackPanel Grid.Column="1"
+                            Spacing="4">
+
+                    <!-- Title -->
+
+                    <TextBlock Foreground="#F5F5F7"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               LineHeight="16"
+                               Text="{Binding Title}"
+                               TextWrapping="Wrap" />
+
+                    <!-- Message -->
+
+                    <ScrollViewer MaxHeight="120"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <TextBlock Foreground="#A1A1A6"
+                                   FontSize="11"
+                                   LineHeight="15"
+                                   Text="{Binding Message}"
+                                   TextWrapping="Wrap" />
+
+                    </ScrollViewer>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                Status
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="1"
+                       Margin="44,0,0,0"
+                       Foreground="#FF453A"
+                       FontSize="11"
+                       FontWeight="Medium"
+                       IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Text="{Binding StatusText}"
+                       TextWrapping="Wrap" />
+
+            <!--
+                ====================================================
+                Bottom Area
+                ====================================================
+            -->
+
+            <Grid Grid.Row="2"
+                  Margin="0,18,0,0">
+
+                <!--
+                    ==================================================
+                    Normal Buttons
+                    ==================================================
+                -->
+
+                <Grid ColumnDefinitions="*,Auto,Auto"
+                      Margin="0 0 0 20"
+                      ColumnSpacing="8"
+                      IsVisible="{Binding !IsProcessing}">
+
+                    <!--
+                        Empty leading space
+                    -->
+
+                    <Border Grid.Column="0"
+                            Background="Transparent" />
+
+                    <!--
+                        Cancel
+                    -->
+
+                    <Button Grid.Column="1"
+                            Height="24"
+                            MinWidth="74"
+                            Padding="16,0"
+                            CornerRadius="6"
+                            Content="{Binding CancelText}"
+                            Classes="MacSecondary"
+                            Command="{Binding CancelCommand}" />
+
+                    <!--
+                        Confirm
+                    -->
+
+                    <Button Grid.Column="2"
+                            Height="24"
+                            MinWidth="74"
+                            Padding="16,0"
+                            CornerRadius="6"
+                            Content="{Binding ConfirmText}"
+                            Classes="MacPrimary"
+                            Command="{Binding ConfirmCommand}" />
+
+                </Grid>
+
+                <!--
+                    ==================================================
+                    Processing
+                    ==================================================
+                -->
+
+                <Border Height="30"
+                        HorizontalAlignment="Right"
+                        Padding="8,4"
+                        Background="#122A2A2E"
+                        BorderBrush="#22FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="7"
+                        IsVisible="{Binding IsProcessing}">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="7">
+
+                        <!-- Spinner -->
+
+                        <TextBlock Classes="ProcessingSpinner"
+                                   FontFamily="{DynamicResource IconFont}"
+                                   FontSize="13"
+                                   Foreground="#0A84FF"
+                                   RenderTransformOrigin="50% 50%"
+                                   Text="{Binding ProgressText}">
+
+                            <TextBlock.RenderTransform>
+
+                                <RotateTransform />
+
+                            </TextBlock.RenderTransform>
+
+                        </TextBlock>
+
+                        <!-- Text -->
+
+                        <TextBlock VerticalAlignment="Center"
+                                   Foreground="#0A84FF"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Text="正在处理..." />
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+
+</UserControl>

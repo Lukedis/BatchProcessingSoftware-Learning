@@ -1,0 +1,593 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.CustomPropertiesView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:local="using:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260,*"
+          ColumnSpacing="14">
+
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+
+            <!--
+                ====================================================
+                Header
+                ====================================================
+            -->
+
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="自定义属性" />
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="带复杂业务逻辑的自定义属性的更新、删除与编辑。" />
+
+            <!--
+                ====================================================
+                Custom Property List Card
+                ====================================================
+            -->
+
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#1B1B1D"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!--
+                        Add Button
+                    -->
+
+                    <IconButton Grid.Row="0"
+                                Height="30"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding AddNewCustomPropertyCommand}"
+                                ButtonContent="添加新的自定义属性"
+                                IconText="&#xEA0F;" />
+
+                    <!--
+                        List
+                    -->
+
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+
+                        <ListBox Background="Transparent"
+                                 Foreground="#F5F5F7"
+                                 ItemsSource="{Binding CustomProperties}"
+                                 SelectedValue="{Binding SelectedCustomPropertyId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="local:CustomPropertiesViewModel">
+                                    <Grid Background="Transparent"
+                                          ColumnDefinitions="*,Auto">
+                                        <!--
+                                            Property Name
+                                        -->
+                                        <TextBlock Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   Foreground="#E5E5EA"
+                                                   Text="{Binding JobName}" />
+                                        <!--
+                                            Delete
+                                        -->
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        FontSize="20"
+                                                        Classes="destructive"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteSelectedCustomPropertyCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        IconText="&#xEC24;">
+                                            <IconOnlyButton.Transitions>
+                                                <Transitions>
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+                                                </Transitions>
+                                            </IconOnlyButton.Transitions>
+                                        </IconOnlyButton>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!--
+            ========================================================
+            2. EMPTY STATE
+            ========================================================
+        -->
+
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !HasCustomProperties}"
+                    Orientation="Vertical"
+                    Spacing="10">
+            <!--
+                Icon
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       Opacity="0.7"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Text="&#xEC94;" />
+
+            <!--
+                Title
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="暂时还没有自定义属性" />
+
+            <!--
+                Description
+            -->
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="请在左侧点击“添加新自定义属性”开始配置" />
+
+            <!--
+                Add
+            -->
+
+            <IconButton Width="155"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        CornerRadius="99"
+                        Command="{Binding AddNewCustomPropertyCommand}"
+                        ButtonContent="添加新的自定义属性"
+                        IconText="&#xEA0F;" />
+
+        </StackPanel>
+
+        <!--
+            ========================================================
+            3. RIGHT - Content
+            ========================================================
+        -->
+
+        <Grid Grid.Column="1"
+              IsVisible="{Binding HasCustomProperties}"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <!--
+                ====================================================
+                3.1 General Settings
+                ====================================================
+            -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto,*">
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="自定义属性设置" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="配置自定义属性基本属性" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      RowSpacing="10">
+
+                    <!--
+                        =================================================
+                        Basic Information
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="0"
+                            Padding="12"
+                            Background="#1B1B1D"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12">
+
+                        <StackPanel Spacing="10">
+
+                            <!--
+                                Job Name
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务名称" />
+
+                                <TextBox Name="JobNameTextBox"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedCustomProperty.JobName}" />
+
+                            </StackPanel>
+
+                            <!--
+                                Description
+                            -->
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务描述" />
+
+                                <TextBox Height="52"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Text="{Binding SelectedCustomProperty.Description}" />
+
+                            </StackPanel>
+
+                            <!--
+                                Print Options
+                            -->
+
+                            <StackPanel Margin="0,2,0,0"
+                                        Orientation="Horizontal"
+                                        Spacing="16">
+
+                                <CheckBox Foreground="#F5F5F7"
+                                          Content="打印模型"
+                                          IsChecked="{Binding SelectedPrintJob.PrintModel}" />
+
+                                <CheckBox Foreground="#F5F5F7"
+                                          Content="打印绘制"
+                                          IsChecked="{Binding SelectedPrintJob.PrintDrawings}" />
+
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!--
+                        =================================================
+                        Operation Rules
+                        =================================================
+                    -->
+
+                    <Border Grid.Row="1"
+                            Padding="12"
+                            Background="#1B1B1D"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="12">
+
+                        <StackPanel Orientation="Vertical"
+                                    Spacing="5">
+
+                            <TextBlock FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="#F5F5F7"
+                                       Text="操作规则" />
+
+                            <TextBlock Margin="0,2,0,8"
+                                       FontSize="11"
+                                       Foreground="#8E8E93"
+                                       Text="先选择操作类型，再选择适用于该类型的对应字段。" />
+
+                            <Grid ColumnDefinitions="80,*"
+                                  ColumnSpacing="10"
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                  RowSpacing="5">
+
+                                <!--
+                                    Rule Type
+                                -->
+
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="规则类型" />
+
+                                <ComboBox Grid.Row="0"
+                                          Grid.Column="1"
+                                          Background="#202023"
+                                          BorderBrush="#303034"
+                                          Foreground="#F5F5F7"
+                                          ItemsSource="{Binding CustomPropertiesRuleTypes}"
+                                          SelectedItem="{Binding SelectedCustomProperty.RuleType}" />
+
+                                <!--
+                                    File Name
+                                -->
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="文件名"
+                                       IsVisible="{Binding SelectedCustomProperty.FileNameIsVisible}" />
+
+                                <TextBox Grid.Row="1"
+                                         Grid.Column="1"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         Foreground="#F5F5F7"
+                                         CornerRadius="7"
+                                         IsVisible="{Binding SelectedCustomProperty.FileNameIsVisible}"
+                                         Text="{Binding SelectedCustomProperty.FileName}" />
+
+                                <!--
+                                    File Type
+                                -->
+
+                                <Label Grid.Row="2"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="文件类型"
+                                       IsVisible="{Binding SelectedCustomProperty.FileTypeIsVisible}" />
+
+                                <ComboBox Grid.Row="2"
+                                          Grid.Column="1"
+                                          Background="#202023"
+                                          BorderBrush="#303034"
+                                          Foreground="#F5F5F7"
+                                          ItemsSource="{Binding CustomPropertiesFileTypeOptions}"
+                                          SelectedItem="{Binding SelectedCustomProperty.FileType}"
+                                          IsVisible="{Binding SelectedCustomProperty.FileTypeIsVisible}" />
+
+                                <!--
+                                    Change Name
+                                -->
+
+                                <Label Grid.Row="3"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="更名为"
+                                       IsVisible="{Binding SelectedCustomProperty.ChangeNameIsVisible}" />
+
+                                <TextBox Grid.Row="3"
+                                         Grid.Column="1"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         Foreground="#F5F5F7"
+                                         CornerRadius="7"
+                                         IsVisible="{Binding SelectedCustomProperty.ChangeNameIsVisible}"
+                                         Text="{Binding SelectedCustomProperty.ChangeNameTo}" />
+
+                                <!--
+                                    Value Rule
+                                -->
+
+                                <Label Grid.Row="4"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="值规则"
+                                       IsVisible="{Binding SelectedCustomProperty.ValueRuleIsVisible}" />
+
+                                <TextBox Grid.Row="4"
+                                         Grid.Column="1"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         Foreground="#F5F5F7"
+                                         CornerRadius="7"
+                                         IsVisible="{Binding SelectedCustomProperty.ValueRuleIsVisible}"
+                                         Text="{Binding SelectedCustomProperty.ValueRule}" />
+
+                                <!--
+                                    Copy From Config
+                                -->
+
+                                <Label Grid.Row="5"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="从配置复制"
+                                       IsVisible="{Binding SelectedCustomProperty.CopyFromConfigIsVisible}" />
+
+                                <TextBox Grid.Row="5"
+                                         Grid.Column="1"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         Foreground="#F5F5F7"
+                                         CornerRadius="7"
+                                         IsVisible="{Binding SelectedCustomProperty.CopyFromConfigIsVisible}"
+                                         Text="{Binding SelectedCustomProperty.CopyFromConfiguration}" />
+
+                                <!--
+                                    Copy To Field
+                                -->
+
+                                <Label Grid.Row="6"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#8E8E93"
+                                       Content="复制到字段"
+                                       IsVisible="{Binding SelectedCustomProperty.CopyToFileldConfigIsVisible}" />
+
+                                <TextBox Grid.Row="6"
+                                         Grid.Column="1"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         Foreground="#F5F5F7"
+                                         CornerRadius="7"
+                                         IsVisible="{Binding SelectedCustomProperty.CopyToFileldConfigIsVisible}"
+                                         Text="{Binding SelectedCustomProperty.CopyToFileld}" />
+
+                            </Grid>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                3.2 Advanced Configuration
+                ====================================================
+            -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*,Auto">
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="配置" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="设置用于配置自定义属性规则应用方式的特定选项" />
+
+                <!--
+                    =================================================
+                    Advanced Options
+                    =================================================
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel Orientation="Vertical"
+                                Spacing="15">
+
+                        <CheckBox Content="设置自定义属性"
+                                  Foreground="#F5F5F7"
+                                  IsChecked="{Binding SelectedCustomProperty.SetCustomProperty}" />
+
+                        <CheckBox Content="设置配置专用属性"
+                                  Foreground="#F5F5F7"
+                                  IsChecked="{Binding SelectedCustomProperty.SetConfigSpecificProperties}" />
+
+                        <TextBox Background="#202023"
+                                 BorderBrush="#303034"
+                                 Foreground="#F5F5F7"
+                                 CornerRadius="7"
+                                 IsVisible="{Binding SelectedCustomProperty.SetConfigSpecificProperties}"
+                                 Text="{Binding SelectedCustomProperty.SetAllConfigurationPropertiesFilter}" />
+
+                        <CheckBox Content="排除部分"
+                                  Foreground="#F5F5F7"
+                                  IsChecked="{Binding SelectedCustomProperty.ExcludeParts}" />
+
+                        <CheckBox Content="排除程序集"
+                                  Foreground="#F5F5F7"
+                                  IsChecked="{Binding SelectedCustomProperty.ExcludeAssemblies}" />
+
+                        <CheckBox Content="排除图纸"
+                                  Foreground="#F5F5F7"
+                                  IsChecked="{Binding SelectedCustomProperty.ExcludeDrawings}" />
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    Save / Cancel
+                    =================================================
+                -->
+
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding SelectedCustomProperty.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Button Content="取消修改"
+                            Classes="Cancel"
+                            Command="{Binding CancelCustomPropertyCommand}" />
+
+                    <Button Content="保存修改"
+                            Classes="Save"
+                            Command="{Binding SaveCustomPropertyCommand}" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

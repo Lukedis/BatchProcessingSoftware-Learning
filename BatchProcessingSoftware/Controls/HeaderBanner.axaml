@@ -1,0 +1,51 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:control="using:BatchProcessingSoftware.Controls"
+             mc:Ignorable="d"
+             d:DesignWidth="200"
+             x:Class="BatchProcessingSoftware.Controls.HeaderBanner"
+             x:DataType="control:HeaderBanner">
+
+    <Grid Margin="0,0,0,24"
+          ColumnDefinitions="Auto,*">
+
+        <!-- 图标 -->
+        <Border Grid.Column="0"
+                Width="42"
+                Height="42"
+                Margin="0,0,14,0"
+                Background="#202023"
+                BorderBrush="#343438"
+                BorderThickness="1"
+                CornerRadius="12">
+
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="20"
+                       Foreground="#0A84FF"
+                       Text="{Binding IconText}" />
+
+        </Border>
+
+        <!-- 标题 -->
+        <StackPanel Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Spacing="3">
+
+            <TextBlock FontSize="19"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="{Binding Heading1}" />
+
+            <TextBlock FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="{Binding Heading2}" />
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

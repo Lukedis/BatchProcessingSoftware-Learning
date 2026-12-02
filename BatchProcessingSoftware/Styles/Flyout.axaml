@@ -1,0 +1,101 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="40"
+                Background="#111113">
+
+            <Border Width="280"
+                    Padding="6"
+                    Background="#E61C1C1F"
+                    BorderBrush="#35FFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    BoxShadow="0 12 32 0 #70000000">
+
+                <TextBlock Padding="12"
+                           Foreground="#F5F5F7"
+                           Text="Flyout Preview" />
+
+            </Border>
+
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- macOS 27 Flyout -->
+    <Style Selector="FlyoutPresenter">
+
+        <!-- 不要透明 -->
+        <Setter Property="Background"
+                Value="#E61C1C1F" />
+
+        <Setter Property="BorderBrush"
+                Value="#35FFFFFF" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="14" />
+
+        <Setter Property="Padding"
+                Value="2" />
+
+    </Style>
+
+    <!-- Flyout 内部 ListBox -->
+    <Style Selector="FlyoutPresenter ListBox">
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="0" />
+
+    </Style>
+
+    <!-- ListBoxItem -->
+    <Style Selector="FlyoutPresenter ListBoxItem">
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Padding"
+                Value="0" />
+
+        <Setter Property="CornerRadius"
+                Value="8" />
+
+    </Style>
+
+    <!-- Hover -->
+    <Style Selector="FlyoutPresenter ListBoxItem:pointerover">
+
+        <Setter Property="Background"
+                Value="#18FFFFFF" />
+
+    </Style>
+
+    <!-- Selected -->
+    <Style Selector="FlyoutPresenter ListBoxItem:selected">
+
+        <Setter Property="Background"
+                Value="#28FFFFFF" />
+
+    </Style>
+
+    <!-- Disabled -->
+    <Style Selector="FlyoutPresenter ListBoxItem:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.45" />
+
+    </Style>
+
+</Styles>

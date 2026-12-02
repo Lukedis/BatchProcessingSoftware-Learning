@@ -1,0 +1,286 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <!-- ========================================================= -->
+    <!-- Preview -->
+    <!-- ========================================================= -->
+
+    <Design.PreviewWith>
+        <Border Padding="24"
+                Background="#111113">
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8">
+
+                <!-- 未选中 -->
+                <controls:FilterButton Text="所有" />
+
+                <!-- 选中 -->
+                <controls:FilterButton Text="运行中"
+                                       IsActive="True"
+                                       Classes="Running" />
+
+                <!-- 选中 -->
+                <controls:FilterButton Text="成功"
+                                       IsActive="True"
+                                       Classes="Successful" />
+
+                <!-- 选中 -->
+                <controls:FilterButton Text="失败"
+                                       IsActive="True"
+                                       Classes="Failed" />
+
+                <!-- 选中 -->
+                <controls:FilterButton Text="暂停"
+                                       IsActive="True"
+                                       Classes="Paused" />
+
+            </StackPanel>
+
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- ========================================================= -->
+    <!-- Base -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton">
+
+        <Setter Property="MinWidth"
+                Value="58" />
+
+        <Setter Property="MinHeight"
+                Value="32" />
+
+        <Setter Property="Padding"
+                Value="12,7" />
+
+        <!--
+            默认完全透明
+        -->
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="9" />
+
+        <Setter Property="Foreground"
+                Value="#9FFFFFFF" />
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <!-- ===================================================== -->
+        <!-- Template -->
+        <!-- ===================================================== -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+
+                    <ContentPresenter Content="{TemplateBinding Text}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      HorizontalContentAlignment="Center"
+                                      VerticalContentAlignment="Center" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Normal Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton:pointerover">
+
+        <Setter Property="Background"
+                Value="#0FFFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#20FFFFFF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Pressed -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton:pressed">
+
+        <Setter Property="Background"
+                Value="#18FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#30FFFFFF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Running -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.Running[IsActive=True]">
+
+        <Setter Property="Background"
+                Value="#5AC8FA" />
+
+        <Setter Property="BorderBrush"
+                Value="#5AC8FA" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Successful -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.Successful[IsActive=True]">
+
+        <Setter Property="Background"
+                Value="#30D158" />
+
+        <Setter Property="BorderBrush"
+                Value="#30D158" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Failed -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.Failed[IsActive=True]">
+
+        <Setter Property="Background"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#FF453A" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Paused -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.Paused[IsActive=True]">
+
+        <Setter Property="Background"
+                Value="#FF9F0A" />
+
+        <Setter Property="BorderBrush"
+                Value="#FF9F0A" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- All -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.All[IsActive=True]">
+
+        <Setter Property="Background"
+                Value="#A78BFA" />
+
+        <Setter Property="BorderBrush"
+                Value="#A78BFA" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFFFF" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Active Hover -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton.Running[IsActive=True]:pointerover">
+
+        <Setter Property="Opacity"
+                Value="0.88" />
+
+    </Style>
+
+    <Style Selector="controls|FilterButton.Successful[IsActive=True]:pointerover">
+
+        <Setter Property="Opacity"
+                Value="0.88" />
+
+    </Style>
+
+    <Style Selector="controls|FilterButton.Failed[IsActive=True]:pointerover">
+
+        <Setter Property="Opacity"
+                Value="0.88" />
+
+    </Style>
+
+    <Style Selector="controls|FilterButton.Paused[IsActive=True]:pointerover">
+
+        <Setter Property="Opacity"
+                Value="0.88" />
+
+    </Style>
+
+    <Style Selector="controls|FilterButton.All[IsActive=True]:pointerover">
+
+        <Setter Property="Opacity"
+                Value="0.88" />
+
+    </Style>
+
+    <!-- ========================================================= -->
+    <!-- Disabled -->
+    <!-- ========================================================= -->
+
+    <Style Selector="controls|FilterButton:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.4" />
+
+    </Style>
+
+</Styles>

@@ -1,0 +1,319 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        FileInfoView
+        macOS 27 Style ListBoxItem
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Width="360"
+                Padding="20"
+                Background="#111113">
+
+            <Border Padding="5"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="12">
+
+                <ListBox Background="Transparent">
+
+                    <ListBoxItem>
+                        文件信息操作 1
+                    </ListBoxItem>
+
+                    <ListBoxItem IsSelected="True">
+                        文件信息操作 2
+                    </ListBoxItem>
+
+                    <ListBoxItem>
+                        文件信息操作 3
+                    </ListBoxItem>
+
+                    <ListBoxItem IsEnabled="False">
+                        禁用的操作
+                    </ListBoxItem>
+
+                </ListBox>
+
+            </Border>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Resources
+        ============================================================
+    -->
+
+    <Thickness x:Key="ListBoxItemPadding">
+        7,5
+    </Thickness>
+
+    <!--
+        ============================================================
+        ListBoxItem
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type ListBoxItem}"
+                  TargetType="ListBoxItem">
+
+        <!-- ========================================================
+         Basic
+         ======================================================== -->
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="Foreground"
+                Value="#FFE5E5EA" />
+
+        <Setter Property="Padding"
+                Value="7,5" />
+
+        <Setter Property="Margin"
+                Value="2,1" />
+
+        <Setter Property="CornerRadius"
+                Value="10" />
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!-- ========================================================
+         Template
+         ======================================================== -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Container"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="0 0 0 0 #00000000"
+                        ClipToBounds="False">
+
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      FontSize="{TemplateBinding FontSize}"
+                                      FontWeight="{TemplateBinding FontWeight}"
+                                      Foreground="{TemplateBinding Foreground}" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!-- ========================================================
+         Selected
+         ======================================================== -->
+
+        <Style Selector="^:selected">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFFFF" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#FF0069F9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#FF0069F9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Hover
+         未选中时也不改变背景
+         ======================================================== -->
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFE5E5EA" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Selected + Hover
+         保持 #FF0069F9
+         ======================================================== -->
+
+        <Style Selector="^:selected:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFFFF" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#FF0069F9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#FF0069F9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Pressed
+         未选中时不改变背景
+         ======================================================== -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFE5E5EA" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Selected + Pressed
+         保持 #FF0069F9
+         ======================================================== -->
+
+        <Style Selector="^:selected:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFFFF" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#FF0069F9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#FF0069F9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Disabled
+         ======================================================== -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Foreground"
+                    Value="#FF8E8E93" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BoxShadow"
+                        Value="0 0 0 0 #00000000" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Disabled + Selected
+         ======================================================== -->
+
+        <Style Selector="^:disabled:selected">
+
+            <Setter Property="Opacity"
+                    Value="0.45" />
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFFFF" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#FF0069F9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#FF0069F9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+         Focus
+         不改变背景
+         ======================================================== -->
+
+        <Style Selector="^:focus-visible">
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BoxShadow"
+                        Value="0 0 0 0 #00000000" />
+
+            </Style>
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

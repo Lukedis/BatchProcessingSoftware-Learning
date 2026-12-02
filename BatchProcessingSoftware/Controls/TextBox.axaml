@@ -1,0 +1,778 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:ClassModifier="internal">
+
+    <!-- ============================================================
+         Preview
+         ============================================================ -->
+
+    <Design.PreviewWith>
+
+        <Border
+            Padding="30"
+            Background="#111113">
+
+            <StackPanel
+                Width="320"
+                Spacing="14">
+
+                <!-- 默认多行 -->
+                <TextBox
+                    Height="100"
+                    PlaceholderText="输入内容..." />
+
+                <!-- 居中 -->
+                <TextBox
+                    Text="Centered Text"
+                    TextAlignment="Center"
+                    VerticalContentAlignment="Center" />
+
+                <!-- 搜索 -->
+                <TextBox
+                    Classes="search"
+                    PlaceholderText="Search..." />
+
+                <!-- 清除 -->
+                <TextBox
+                    Classes="clearButton"
+                    Text="Clearable content" />
+
+                <!-- 密码 -->
+                <TextBox
+                    Classes="revealPasswordButton"
+                    PasswordChar="•"
+                    Text="macOS27Secret" />
+
+                <!-- Floating Placeholder -->
+                <TextBox
+                    PlaceholderText="Floating Label"
+                    UseFloatingPlaceholder="True" />
+
+                <TextBox
+                    PlaceholderText="Floating Label"
+                    Text="Active Content"
+                    UseFloatingPlaceholder="True" />
+
+                <!-- Disabled -->
+                <TextBox
+                    IsEnabled="False"
+                    Text="Disabled State" />
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!-- ============================================================
+         Icons
+         ============================================================ -->
+
+    <StreamGeometry x:Key="TextBoxSearchIconData">
+        M9.5,3
+        C13.0898564,3 16,5.9101456 16,9.5
+        C16,10.9850618 15.5020126,12.3538467 14.6620584,13.4552467
+        L18.6035534,17.3964466
+        C18.7988155,17.5917088 18.7988155,17.9082912 18.6035534,18.1035534
+        C18.4082912,18.2988155 18.0917088,18.2988155 17.8964466,18.1035534
+        L13.9552467,14.1620584
+        C12.8538466,15.0020126 11.4850618,15.5 9.5,15.5
+        C5.9101456,15.5 3,12.5898564 3,9.5
+        C3,5.9101456 5.9101456,3 9.5,3
+        Z
+
+        M9.5,4
+        C6.46243388,4 4,6.46243388 4,9.5
+        C4,12.5375661 6.46243388,15 9.5,15
+        C12.5375661,15 15,12.5375661 15,9.5
+        C15,6.46243388 12.5375661,4 9.5,4
+        Z
+    </StreamGeometry>
+
+    <StreamGeometry x:Key="TextBoxClearButtonData">
+        M10 0
+        C4.47715 0 0 4.47715 0 10
+        C0 15.5228 4.47715 20 10 20
+        C15.5228 20 20 15.5228 20 10
+        C20 4.47715 15.5228 0 10 0
+        Z
+
+        M13.7071 6.29289
+        C14.0976 6.68342 14.0976 7.31658 13.7071 7.70711
+        L11.4142 10
+        L13.7071 12.2929
+        C14.0976 12.6834 14.0976 13.3166 13.7071 13.7071
+        C13.3166 14.0976 12.6834 14.0976 12.2929 13.7071
+        L10 11.4142
+        L7.70711 13.7071
+        C7.31658 14.0976 6.68342 14.0976 6.29289 13.7071
+        C5.90237 13.3166 5.90237 12.6834 6.29289 13.7071
+        L8.58579 10
+        L6.29289 7.70711
+        C5.90237 7.31658 5.90237 6.68342 6.29289 6.29289
+        C6.68342 5.90237 7.31658 5.90237 7.70711 6.29289
+        L10 8.58579
+        L12.2929 6.29289
+        C12.6834 5.90237 13.3166 5.90237 13.7071 6.29289
+        Z
+    </StreamGeometry>
+
+    <StreamGeometry x:Key="PasswordBoxRevealButtonData">
+        m10.051 7.0032
+        c2.215 0 4.0105 1.7901 4.0105 3.9984
+        s-1.7956 3.9984-4.0105 3.9984
+        c-2.215 0-4.0105-1.7901-4.0105-3.9984
+        s1.7956-3.9984 4.0105-3.9984
+        zm0 1.4994
+        c-1.3844 0-2.5066 1.1188-2.5066 2.499
+        s1.1222 2.499 2.5066 2.499
+        2.5066-1.1188 2.5066-2.499
+        -1.1222-2.499-2.5066-2.499
+        zm0-5.0026
+        c4.6257 0 8.6188 3.1487 9.7267 7.5613
+        0.10085 0.40165-0.14399 0.80877-0.54686 0.90931
+        -0.40288 0.10054-0.81122-0.14355-0.91208-0.54521
+        -0.94136-3.7492-4.3361-6.4261-8.2678-6.4261
+        -3.9334 0-7.3292 2.6792-8.2689 6.4306
+        -0.10063 0.40171-0.50884 0.64603-0.91177 0.54571
+        s-0.648-0.5073-0.54737-0.90901
+        c1.106-4.4152 5.1003-7.5667 9.728-7.5667
+        z
+    </StreamGeometry>
+
+    <StreamGeometry x:Key="PasswordBoxHideButtonData">
+        m0.21967 0.21965
+        c-0.26627 0.26627-0.29047 0.68293-0.07262 0.97654
+        l0.07262 0.08412
+        4.0346 4.0346
+        c-1.922 1.3495-3.3585 3.365-3.9554 5.7495
+        -0.10058 0.4018 0.14362 0.8091 0.54543 0.9097
+        0.40182 0.1005 0.80909-0.1436 0.90968-0.5455
+        0.52947-2.1151 1.8371-3.8891 3.5802-5.0341
+        l1.8096 1.8098
+        c-0.70751 0.7215-1.1438 1.71-1.1438 2.8003
+        0 2.2092 1.7909 4 4 4
+        1.0904 0 2.0788-0.4363 2.8004-1.1438
+        l5.9193 5.9195
+        c0.2929 0.2929 0.7677 0.2929 1.0606 0
+        0.2663-0.2662 0.2905-0.6829 0.0726-0.9765
+        l-0.0726-0.0841
+        -6.1135-6.1142
+        0.0012-0.0015
+        -1.2001-1.1979
+        -2.8699-2.8693
+        2e-3-8e-4
+        -2.8812-2.8782
+        0.0012-0.0018
+        -1.1333-1.1305
+        -4.3064-4.3058
+        c-0.29289-0.29289-0.76777-0.29289-1.0607 0
+        z
+
+        m7.9844 9.0458
+        3.5351 3.5351
+        c-0.45 0.4358-1.0633 0.704-1.7392 0.704
+        -1.3807 0-2.5-1.1193-2.5-2.5
+        0-0.6759 0.26824-1.2892 0.7041-1.7391
+        z
+
+        m1.7959-5.7655
+        c-1.0003 0-1.9709 0.14807-2.8889 0.425
+        l1.237 1.2362
+        c0.5358-0.10587 1.0883-0.16119 1.6519-0.16119
+        3.9231 0 7.3099 2.6803 8.2471 6.4332
+        0.1004 0.4018 0.5075 0.6462 0.9094 0.5459
+        0.4019-0.1004 0.6463-0.5075 0.5459-0.9094
+        -1.103-4.417-5.0869-7.5697-9.7024-7.5697
+        zm0.1947 3.5093
+        3.8013 3.8007
+        c-0.1018-2.0569-1.7488-3.7024-3.8013-3.8007
+        z
+    </StreamGeometry>
+
+    <!-- ============================================================
+         Context Menu
+         ============================================================ -->
+
+    <MenuFlyout
+        x:Key="DefaultTextBoxContextFlyout"
+        ShowMode="{OnFormFactor Desktop=Standard, Mobile=Transient}">
+
+        <MenuItem
+            IsEnabled="{Binding $parent[TextBox].CanCut}"
+            Command="{Binding $parent[TextBox].Cut}"
+            Header="Cut"
+            InputGesture="{x:Static TextBox.CutGesture}" />
+
+        <MenuItem
+            IsEnabled="{Binding $parent[TextBox].CanCopy}"
+            Command="{Binding $parent[TextBox].Copy}"
+            Header="Copy"
+            InputGesture="{x:Static TextBox.CopyGesture}" />
+
+        <MenuItem
+            IsEnabled="{Binding $parent[TextBox].CanPaste}"
+            Command="{Binding $parent[TextBox].Paste}"
+            Header="Paste"
+            InputGesture="{x:Static TextBox.PasteGesture}" />
+
+    </MenuFlyout>
+
+    <!-- ============================================================
+         TextBox Button
+         ============================================================ -->
+
+    <ControlTheme
+        x:Key="MacOsTextBoxButton"
+        TargetType="Button">
+
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Margin" Value="2,0" />
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Foreground" Value="#8E8E93" />
+
+        <Setter Property="Template">
+
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button">
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}" />
+
+                    </Border>
+
+                </ControlTemplate>
+
+            </Setter.Value>
+
+        </Setter>
+
+        <Style Selector="^:pointerover">
+
+            <Setter
+                Property="Foreground"
+                Value="#F5F5F7" />
+
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border">
+
+            <Setter
+                Property="Background"
+                Value="#38383A" />
+
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border">
+
+            <Setter
+                Property="Background"
+                Value="#48484A" />
+
+        </Style>
+
+    </ControlTheme>
+
+    <!-- ============================================================
+         Password Toggle Button
+         ============================================================ -->
+
+    <ControlTheme
+        x:Key="MacOsTextBoxToggleButton"
+        BasedOn="{StaticResource MacOsTextBoxButton}"
+        TargetType="ToggleButton">
+
+        <Setter Property="Template">
+
+            <Setter.Value>
+
+                <ControlTemplate TargetType="ToggleButton">
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}" />
+
+                    </Border>
+
+                </ControlTemplate>
+
+            </Setter.Value>
+
+        </Setter>
+
+        <Style Selector="^:checked">
+
+            <Setter
+                Property="Foreground"
+                Value="#0A84FF" />
+
+        </Style>
+
+    </ControlTheme>
+
+    <!-- ============================================================
+         TextBox
+         ============================================================ -->
+
+    <ControlTheme
+        x:Key="{x:Type TextBox}"
+        TargetType="TextBox">
+
+        <!-- 基础颜色 -->
+
+        <Setter
+            Property="Foreground"
+            Value="#F5F5F7" />
+
+        <Setter
+            Property="Background"
+            Value="#2C2C2E" />
+
+        <Setter
+            Property="CaretBrush"
+            Value="#0A84FF" />
+
+        <Setter
+            Property="BorderBrush"
+            Value="#48484A" />
+
+        <Setter
+            Property="SelectionBrush"
+            Value="#5A84B8" />
+
+        <Setter
+            Property="SelectionForegroundBrush"
+            Value="#FFFFFF" />
+
+        <Setter
+            Property="PlaceholderForeground"
+            Value="#8E8E93" />
+
+        <Setter
+            Property="BorderThickness"
+            Value="1" />
+
+        <Setter
+            Property="CornerRadius"
+            Value="7" />
+
+        <Setter
+            Property="MinHeight"
+            Value="32" />
+
+        <Setter
+            Property="MinWidth"
+            Value="80" />
+
+        <!-- ========================================================
+             默认多行
+             ======================================================== -->
+
+        <Setter
+            Property="AcceptsReturn"
+            Value="True" />
+
+        <Setter
+            Property="TextWrapping"
+            Value="Wrap" />
+
+        <Setter
+            Property="VerticalContentAlignment"
+            Value="Top" />
+
+        <Setter
+            Property="HorizontalContentAlignment"
+            Value="Left" />
+
+        <Setter
+            Property="Padding"
+            Value="9,6" />
+
+        <Setter
+            Property="FontSize"
+            Value="13" />
+
+        <Setter
+            Property="FontWeight"
+            Value="Regular" />
+
+        <Setter
+            Property="FocusAdorner"
+            Value="{x:Null}" />
+
+        <Setter
+            Property="ScrollViewer.IsScrollChainingEnabled"
+            Value="True" />
+
+        <Setter
+            Property="ContextFlyout"
+            Value="{StaticResource DefaultTextBoxContextFlyout}" />
+
+        <!-- ========================================================
+             Template
+             ======================================================== -->
+
+        <Setter Property="Template">
+
+            <Setter.Value>
+
+                <ControlTemplate TargetType="TextBox">
+
+                    <DataValidationErrors>
+
+                        <Border
+                            Name="PART_BorderElement"
+                            MinWidth="{TemplateBinding MinWidth}"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True"
+                            BoxShadow="0 1 2 0 #60000000">
+
+                            <Grid
+                                ColumnDefinitions="Auto,*,Auto">
+
+                                <!-- 左侧内容 -->
+
+                                <ContentPresenter
+                                    Grid.Column="0"
+                                    Margin="6,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding InnerLeftContent}" />
+
+                                <!-- 文本 -->
+
+                                <ScrollViewer
+                                    Name="PART_ScrollViewer"
+                                    Grid.Column="1"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                    VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                                    AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                                    BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}"
+                                    IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}">
+
+                                    <Panel>
+
+                                        <!-- Placeholder -->
+
+                                        <TextBlock
+                                            Name="PART_Placeholder"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            FontSize="{TemplateBinding FontSize}"
+                                            Foreground="{TemplateBinding PlaceholderForeground}"
+                                            Text="{TemplateBinding PlaceholderText}"
+                                            TextAlignment="{TemplateBinding TextAlignment}"
+                                            TextWrapping="{TemplateBinding TextWrapping}">
+
+                                            <TextBlock.IsVisible>
+
+                                                <MultiBinding
+                                                    Converter="{x:Static BoolConverters.And}">
+
+                                                    <Binding
+                                                        Converter="{x:Static StringConverters.IsNullOrEmpty}"
+                                                        ElementName="PART_TextPresenter"
+                                                        Path="PreeditText" />
+
+                                                    <Binding
+                                                        Converter="{x:Static StringConverters.IsNullOrEmpty}"
+                                                        Path="Text"
+                                                        RelativeSource="{RelativeSource TemplatedParent}" />
+
+                                                </MultiBinding>
+
+                                            </TextBlock.IsVisible>
+
+                                        </TextBlock>
+
+                                        <!-- TextPresenter -->
+
+                                        <TextPresenter
+                                            Name="PART_TextPresenter"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            TextAlignment="{TemplateBinding TextAlignment}"
+                                            TextWrapping="{TemplateBinding TextWrapping}"
+                                            CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                            CaretBrush="{TemplateBinding CaretBrush}"
+                                            CaretIndex="{TemplateBinding CaretIndex}"
+                                            LetterSpacing="{TemplateBinding LetterSpacing}"
+                                            LineHeight="{TemplateBinding LineHeight}"
+                                            PasswordChar="{TemplateBinding PasswordChar}"
+                                            RevealPassword="{TemplateBinding RevealPassword}"
+                                            SelectionBrush="{TemplateBinding SelectionBrush}"
+                                            SelectionEnd="{TemplateBinding SelectionEnd}"
+                                            SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                            SelectionStart="{TemplateBinding SelectionStart}"
+                                            Text="{TemplateBinding Text, Mode=TwoWay}" />
+
+                                    </Panel>
+
+                                    <ScrollViewer.Styles>
+
+                                        <Style
+                                            Selector="ScrollContentPresenter#PART_ContentPresenter">
+
+                                            <Setter
+                                                Property="Cursor"
+                                                Value="IBeam" />
+
+                                        </Style>
+
+                                    </ScrollViewer.Styles>
+
+                                </ScrollViewer>
+
+                                <!-- 右侧内容 -->
+
+                                <ContentPresenter
+                                    Grid.Column="2"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding InnerRightContent}" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataValidationErrors>
+
+                </ControlTemplate>
+
+            </Setter.Value>
+
+        </Setter>
+
+        <!-- ========================================================
+             Hover
+             ======================================================== -->
+
+        <Style
+            Selector="^:pointerover /template/ Border#PART_BorderElement">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#636366" />
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 1 3 0 #70000000" />
+
+        </Style>
+
+        <!-- ========================================================
+             Focus
+             ======================================================== -->
+
+        <Style
+            Selector="^:focus /template/ Border#PART_BorderElement">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#0A84FF" />
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 0 0 1 #400A84FF, 0 1 3 0 #70000000" />
+
+        </Style>
+
+        <!-- ========================================================
+             Disabled
+             ======================================================== -->
+
+        <Style Selector="^:disabled">
+
+            <Setter
+                Property="Opacity"
+                Value="0.45" />
+
+            <Setter
+                Property="Cursor"
+                Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#PART_BorderElement">
+
+                <Setter
+                    Property="Background"
+                    Value="#242426" />
+
+                <Setter
+                    Property="BorderBrush"
+                    Value="#3A3A3C" />
+
+                <Setter
+                    Property="BoxShadow"
+                    Value="none" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Error
+             ======================================================== -->
+
+        <Style
+            Selector="^:error /template/ Border#PART_BorderElement">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF453A" />
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 0 0 1 #40FF453A" />
+
+        </Style>
+
+        <!-- ========================================================
+             Floating Placeholder
+             ======================================================== -->
+
+        <Style
+            Selector="^ /template/ TextBlock#PART_FloatingPlaceholder">
+
+            <Setter
+                Property="Cursor"
+                Value="IBeam" />
+
+        </Style>
+
+        <!-- ========================================================
+             Password
+             ======================================================== -->
+
+        <Style
+            Selector="^.revealPasswordButton[AcceptsReturn=False][IsReadOnly=False]:not(TextBox:empty)">
+
+            <Setter Property="InnerRightContent">
+
+                <Template>
+
+                    <ToggleButton
+                        ClipToBounds="True"
+                        IsChecked="{Binding $parent[TextBox].RevealPassword, Mode=TwoWay}"
+                        Theme="{StaticResource MacOsTextBoxToggleButton}">
+
+                        <Panel>
+
+                            <PathIcon
+                                Width="12"
+                                Height="9"
+                                IsVisible="{Binding !$parent[ToggleButton].IsChecked}"
+                                Data="{StaticResource PasswordBoxRevealButtonData}" />
+
+                            <PathIcon
+                                Width="12"
+                                Height="12"
+                                IsVisible="{Binding $parent[ToggleButton].IsChecked}"
+                                Data="{StaticResource PasswordBoxHideButtonData}" />
+
+                        </Panel>
+
+                    </ToggleButton>
+
+                </Template>
+
+            </Setter>
+
+        </Style>
+
+        <!-- ========================================================
+             Clear Button
+             ======================================================== -->
+
+        <Style
+            Selector="^.clearButton[AcceptsReturn=False][IsReadOnly=False]:focus:not(TextBox:empty)">
+
+            <Setter Property="InnerRightContent">
+
+                <Template>
+
+                    <Button
+                        Command="{Binding $parent[TextBox].Clear}"
+                        ClipToBounds="True"
+                        Theme="{StaticResource MacOsTextBoxButton}">
+
+                        <PathIcon
+                            Width="11"
+                            Height="11"
+                            Data="{StaticResource TextBoxClearButtonData}" />
+
+                    </Button>
+
+                </Template>
+
+            </Setter>
+
+        </Style>
+
+        <!-- ========================================================
+             Search
+             ======================================================== -->
+
+        <Style Selector="^.search">
+
+            <Setter
+                Property="CornerRadius"
+                Value="16" />
+
+            <Setter
+                Property="Padding"
+                Value="7,4,8,4" />
+
+            <Setter
+                Property="AcceptsReturn"
+                Value="False" />
+
+            <Setter
+                Property="TextWrapping"
+                Value="NoWrap" />
+
+            <Setter
+                Property="VerticalContentAlignment"
+                Value="Center" />
+
+            <Setter Property="InnerLeftContent">
+
+                <Template>
+
+                    <PathIcon
+                        Width="12"
+                        Height="12"
+                        Margin="4,0,2,0"
+                        Foreground="#8E8E93"
+                        Data="{StaticResource TextBoxSearchIconData}" />
+
+                </Template>
+
+            </Setter>
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

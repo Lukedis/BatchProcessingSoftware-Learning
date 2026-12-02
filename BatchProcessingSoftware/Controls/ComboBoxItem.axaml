@@ -1,0 +1,468 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS Dark ComboBoxItem Preview
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="28"
+                Background="#111113">
+
+            <Border Width="240"
+                    Padding="4"
+                    Background="#2C2C2E"
+                    BorderBrush="#48484A"
+                    BorderThickness="1"
+                    CornerRadius="9"
+                    BoxShadow="0 12 30 0 #A0000000, 0 2 6 0 #70000000">
+
+                <StackPanel HorizontalAlignment="Stretch"
+                            Spacing="2">
+
+                    <ComboBoxItem>
+                        Item 1
+                    </ComboBoxItem>
+
+                    <ComboBoxItem>
+                        Item 2 with long text
+                    </ComboBoxItem>
+
+                    <ComboBoxItem IsSelected="True">
+                        Item 3 (Selected)
+                    </ComboBoxItem>
+
+                    <ComboBoxItem IsEnabled="False">
+                        Item 4 (Disabled)
+                    </ComboBoxItem>
+
+                    <ComboBoxItem IsEnabled="False"
+                                  IsSelected="True">
+                        Item 5 (Disabled Selected)
+                    </ComboBoxItem>
+
+                </StackPanel>
+
+            </Border>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        macOS Check Mark
+        ============================================================
+    -->
+
+    <StreamGeometry x:Key="MacCheckMarkIcon">
+        M1.5,4.5 L4.25,7.25 L9.5,1.5
+    </StreamGeometry>
+
+    <!--
+        ============================================================
+        ComboBoxItem
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type ComboBoxItem}"
+                  TargetType="ComboBoxItem">
+
+        <!-- ========================================================
+             Basic
+             ======================================================== -->
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="8,5" />
+
+        <Setter Property="Margin"
+                Value="0" />
+
+        <Setter Property="CornerRadius"
+                Value="6" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="FontFamily"
+                Value="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!-- ========================================================
+             Template
+             ======================================================== -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_RootBorder"
+                        Background="Transparent"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+
+                    <Border Name="PART_Container"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <!--
+                            左侧固定 24px 用于勾选标记
+                            右侧为文字
+                        -->
+
+                        <Grid ColumnDefinitions="24,*"
+                              ColumnSpacing="4">
+
+                            <!-- ====================================================
+                                 Check Mark
+                                 ==================================================== -->
+
+                            <Path Name="PART_CheckGlyph"
+                                  Grid.Column="0"
+                                  Width="10"
+                                  Height="8"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  IsVisible="False"
+                                  Data="{StaticResource MacCheckMarkIcon}"
+                                  Stretch="None"
+                                  Stroke="#0A84FF"
+                                  StrokeJoin="Round"
+                                  StrokeLineCap="Round"
+                                  StrokeThickness="1.6" />
+
+                            <!-- ====================================================
+                                 Content
+                                 ==================================================== -->
+
+                            <ContentPresenter Name="PART_ContentPresenter"
+                                              Grid.Column="1"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                        </Grid>
+
+                    </Border>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!-- ========================================================
+             Hover
+
+             Hover 才显示背景
+             ======================================================== -->
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="Background"
+                    Value="#0A84FF" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#0A84FF" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Pressed
+
+             不单独改变背景
+             使用 Hover 的背景
+             ======================================================== -->
+
+        <Style Selector="^:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+        </Style>
+
+        <!-- ========================================================
+             Selected
+
+             只有 ✓
+             不改变背景
+             不显示边框
+             ======================================================== -->
+
+        <Style Selector="^:selected">
+
+            <Setter Property="Foreground"
+                    Value="#F5F5F7" />
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="IsVisible"
+                        Value="True" />
+
+                <Setter Property="Stroke"
+                        Value="#0A84FF" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Selected + Hover
+
+             Hover 背景 + 蓝色 ✓
+             ======================================================== -->
+
+        <Style Selector="^:selected:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="Background"
+                    Value="#0A84FF" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#0A84FF" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="IsVisible"
+                        Value="True" />
+
+                <Setter Property="Stroke"
+                        Value="#FFFFFF" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Selected + Pressed
+
+             保持 Hover 状态
+             ======================================================== -->
+
+        <Style Selector="^:selected:pressed">
+
+            <Setter Property="Foreground"
+                    Value="#FFFFFF" />
+
+            <Setter Property="Background"
+                    Value="#0A84FF" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="#0A84FF" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="IsVisible"
+                        Value="True" />
+
+                <Setter Property="Stroke"
+                        Value="#FFFFFF" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Disabled
+             ======================================================== -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+
+                <Setter Property="Foreground"
+                        Value="#8E8E93" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Disabled + Selected
+
+             无背景 + 灰色 ✓
+             ======================================================== -->
+
+        <Style Selector="^:disabled:selected">
+
+            <Setter Property="Opacity"
+                    Value="0.38" />
+
+            <Setter Property="Background"
+                    Value="Transparent" />
+
+            <Setter Property="BorderBrush"
+                    Value="Transparent" />
+
+            <Setter Property="BorderThickness"
+                    Value="0" />
+
+            <Style Selector="^ /template/ Border#PART_Container">
+
+                <Setter Property="Background"
+                        Value="Transparent" />
+
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+
+                <Setter Property="BorderThickness"
+                        Value="0" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="IsVisible"
+                        Value="True" />
+
+                <Setter Property="Stroke"
+                        Value="#636366" />
+
+            </Style>
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

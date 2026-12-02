@@ -1,0 +1,357 @@
+﻿<UserControl x:Class="BatchProcessingSoftware.View.ActionsView.SaveModelView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:local="clr-namespace:BatchProcessingSoftware.ViewModel.ActionsViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             xmlns:dialog="using:BatchProcessingSoftware.AttachedProperties"
+             dialog:TopLevelLocator.CaptureTopLevel="True"
+             dialog:DialogInjector.AddDesignTimeDialog="True"
+             Background="Transparent"
+             Foreground="#F5F5F7"
+             d:DataContext="{x:Static design:DesignData.ActionsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:ActionsPageViewModel"
+             mc:Ignorable="d">
+
+    <Grid Margin="12,8,12,12"
+          ColumnDefinitions="260, *"
+          ColumnSpacing="14">
+
+        <!--  第一列内容  -->
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,Auto,*">
+
+            <TextBlock Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#F5F5F7"
+                       Text="保存模型操作" />
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,2,0,8"
+                       FontSize="11"
+                       Foreground="#8E8E93"
+                       Text="用作可用于导出多种格式的模型。" />
+
+            <!--  文件信息列表  -->
+            <Border Grid.Row="2"
+                    Padding="10"
+                    Background="#1B1B1D"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    BoxShadow="0 4 16 0 #50000000"
+                    CornerRadius="12">
+
+                <Grid RowDefinitions="Auto, *">
+
+                    <!--  添加文件信息按钮  -->
+                    <IconButton Grid.Row="0"
+                                Height="30"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                ButtonContent="新建保存模型操作"
+                                Command="{Binding AddNewSaveModelCommand}"
+                                IconText="&#xEA0F;" />
+
+                    <!--  文件信息列表  -->
+                    <Border Grid.Row="1"
+                            Padding="3"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="8">
+
+                        <ListBox Background="Transparent"
+                                 Foreground="#F5F5F7"
+                                 ItemsSource="{Binding SaveModels}"
+                                 SelectedValue="{Binding SelectedSaveModelId}"
+                                 SelectedValueBinding="{Binding Id}"
+                                 SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="local:SaveModelViewModel">
+
+                                    <Grid Background="Transparent"
+                                          ColumnDefinitions="*, Auto">
+
+                                        <TextBlock Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="#E5E5EA"
+                                                   FontWeight="{Binding HasChanged, Converter={StaticResource BooleanToBoldFontConverter}}"
+                                                   Text="{Binding JobName}" />
+
+                                        <IconOnlyButton Grid.Column="1"
+                                                        Classes="destructive"
+                                                        Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeleteSaveModelCommand}"
+                                                        CommandParameter="{Binding Id}"
+                                                        FontSize="20"
+                                                        IconText="&#xEC24;"
+                                                        IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                        Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+
+                                            <IconOnlyButton.Transitions>
+
+                                                <Transitions>
+
+                                                    <DoubleTransition Easing="CubicEaseOut"
+                                                                      Property="Opacity"
+                                                                      Duration="0:0:0.2" />
+
+                                                </Transitions>
+
+                                            </IconOnlyButton.Transitions>
+
+                                        </IconOnlyButton>
+
+                                    </Grid>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--  没有内容的显示  -->
+        <StackPanel Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding !HasSaveModel}"
+                    Orientation="Vertical"
+                    Spacing="10">
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontFamily="{DynamicResource IconFont}"
+                       FontSize="40"
+                       Foreground="#0A84FF"
+                       Opacity="0.6"
+                       Text="&#xEC94;" />
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#F5F5F7"
+                       Text="保存模型操作可用于导出多种格式的模型" />
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="12"
+                       Foreground="#8E8E93"
+                       Text="首先，请创建一个新的保存模型操作。" />
+
+            <IconButton Width="155"
+                        Height="32"
+                        Margin="0,6,0,0"
+                        ButtonContent="新建保存模型操作"
+                        Command="{Binding AddNewSaveModelCommand}"
+                        CornerRadius="99" />
+
+        </StackPanel>
+
+        <Grid Grid.Column="1"
+              ColumnDefinitions="*, *"
+              ColumnSpacing="12"
+              IsVisible="{Binding HasSaveModel}">
+
+            <!--  1. 通用与打印机设置  -->
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto, Auto, *">
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="通用设置" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="设置保存模型任务的主要属性" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto, *"
+                      RowSpacing="10">
+
+                    <!--  子卡片：基本表单 Border  -->
+                    <Border Grid.Row="0"
+                            Padding="12"
+                            Background="#1B1B1D"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            BoxShadow="0 4 16 0 #50000000"
+                            CornerRadius="12">
+
+                        <StackPanel Spacing="10">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务名称" />
+
+                                <TextBox Name="JobNameTextBox"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedSaveModel.JobName}" />
+
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="任务描述" />
+
+                                <TextBox Height="52"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedSaveModel.Description}"
+                                         TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="文件名" />
+
+                                <TextBox Height="52"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedSaveModel.FileName}"
+                                         TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock FontSize="11"
+                                           FontWeight="Medium"
+                                           Foreground="#8E8E93"
+                                           Text="保存位置" />
+
+                                <TextBox Height="52"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         Background="#202023"
+                                         BorderBrush="#303034"
+                                         CornerRadius="7"
+                                         Foreground="#F5F5F7"
+                                         Text="{Binding SelectedSaveModel.SaveLocation}"
+                                         TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <CheckBox Content="保存所有配置"
+                                      Foreground="#F5F5F7"
+                                      IsChecked="{Binding SelectedSaveModel.SaveAllConfigurations}" />
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!--  2. 高级绘制设置与操作  -->
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto, Auto, *, Auto">
+
+                <TextBlock Grid.Row="0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#F5F5F7"
+                           Text="详情" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,2,0,8"
+                           FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="指定附加细节" />
+
+                <!--  高级绘制设置 Border  -->
+                <Border Grid.Row="2"
+                        Padding="12"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        BoxShadow="0 4 16 0 #50000000"
+                        CornerRadius="12">
+
+                    <!--  导出格式  -->
+                    <ScrollViewer>
+
+                        <ItemsControl ItemsSource="{Binding SelectedSaveModel.ExportFormats}">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <CheckBox Content="{Binding Key}"
+                                              Foreground="#F5F5F7"
+                                              IsChecked="{Binding Value}" />
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </ScrollViewer>
+
+                </Border>
+
+                <!--  底部保存/取消胶囊操作栏  -->
+                <StackPanel Grid.Row="3"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding SelectedSaveModel.HasChanged, FallbackValue=false}"
+                            Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Button Classes="Cancel"
+                            Command="{Binding CancelSaveModelCommand}"
+                            Content="取消修改" />
+
+                    <Button Classes="Save"
+                            Command="{Binding SaveSaveModelCommand}"
+                            Content="保存修改" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

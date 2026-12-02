@@ -1,0 +1,427 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        ============================================================
+        Dark Blue / macOS Style Theme
+        Avalonia 12.1.1
+        ============================================================
+    -->
+
+
+    <!--
+        ============================================================
+        1. Main Background
+        ============================================================
+    -->
+
+    <!--  主窗口：深灰蓝渐变  -->
+    <LinearGradientBrush x:Key="NeuBaseBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#111318" />
+        <GradientStop Offset="0.5" Color="#151820" />
+        <GradientStop Offset="1" Color="#1A1E27" />
+    </LinearGradientBrush>
+
+
+    <!--  Sidebar  -->
+    <LinearGradientBrush x:Key="SidebarBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#111318" />
+        <GradientStop Offset="1" Color="#151820" />
+    </LinearGradientBrush>
+
+
+    <!--  Main Content  -->
+    <LinearGradientBrush x:Key="MainTextBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#181B22" />
+        <GradientStop Offset="1" Color="#14171D" />
+    </LinearGradientBrush>
+
+
+    <!--
+        ============================================================
+        2. Card
+        ============================================================
+    -->
+
+    <!--  普通 Card  -->
+    <LinearGradientBrush x:Key="CardBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#20242D" />
+        <GradientStop Offset="1" Color="#1B1F27" />
+    </LinearGradientBrush>
+
+
+    <!--  Card Highlight  -->
+    <LinearGradientBrush x:Key="CardHighlightBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#252B36" />
+        <GradientStop Offset="1" Color="#202631" />
+    </LinearGradientBrush>
+
+
+    <!--  Sub Card  -->
+    <LinearGradientBrush x:Key="SubCardBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1B1F27" />
+        <GradientStop Offset="1" Color="#171A21" />
+    </LinearGradientBrush>
+
+
+    <!--
+        ============================================================
+        3. Ambient & Highlights
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="AmbientBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#182A45" />
+        <GradientStop Offset="0.5" Color="#1C2434" />
+        <GradientStop Offset="1" Color="#181B22" />
+    </LinearGradientBrush>
+
+
+    <!--  柔和科技蓝紫环境光  -->
+    <LinearGradientBrush x:Key="PurpleAmbientBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#252344" />
+        <GradientStop Offset="0.5" Color="#20243D" />
+        <GradientStop Offset="1" Color="#1A1D2A" />
+    </LinearGradientBrush>
+
+
+    <LinearGradientBrush x:Key="AccentAmbientBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#153347" />
+        <GradientStop Offset="1" Color="#222344" />
+    </LinearGradientBrush>
+
+
+    <!--
+        ============================================================
+        4. Border
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="MainTextBorder"
+                     Color="#2C323D" />
+
+    <SolidColorBrush x:Key="SidebarBorder"
+                     Color="#282D37" />
+
+    <SolidColorBrush x:Key="DividerBackground"
+                     Color="#252A33" />
+
+    <SolidColorBrush x:Key="GlassHighlightBorder"
+                     Color="#3A414D" />
+
+    <SolidColorBrush x:Key="GlassBorder"
+                     Color="#343B47" />
+
+
+    <!--
+        ============================================================
+        5. Text
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="TextForeground"
+                     Color="#F5F7FA" />
+
+    <SolidColorBrush x:Key="GroupTitleForeground"
+                     Color="#B8C0CC" />
+
+    <SolidColorBrush x:Key="MutedTextForeground"
+                     Color="#8B95A5" />
+
+    <SolidColorBrush x:Key="DisabledTextForeground"
+                     Color="#5F6876" />
+
+
+    <!--
+        ============================================================
+        6. Medical Blue / Accent
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="IconBackground"
+                     Color="#3B82F6" />
+
+    <SolidColorBrush x:Key="NavigationButton"
+                     Color="#3B82F6" />
+
+    <SolidColorBrush x:Key="AccentHover"
+                     Color="#60A5FA" />
+
+    <SolidColorBrush x:Key="AccentPressed"
+                     Color="#2563EB" />
+
+    <SolidColorBrush x:Key="AccentSubtleBackground"
+                     Color="#1E3A5F" />
+
+
+    <!--
+        ============================================================
+        7. Accent Colors
+        ============================================================
+    -->
+
+    <!--  科技青  -->
+    <SolidColorBrush x:Key="CyanAccent"
+                     Color="#22D3EE" />
+
+    <!--  靛蓝  -->
+    <SolidColorBrush x:Key="IndigoAccent"
+                     Color="#6366F1" />
+
+    <!--  医疗紫  -->
+    <SolidColorBrush x:Key="PurpleAccent"
+                     Color="#8B5CF6" />
+
+    <!--  粉红  -->
+    <SolidColorBrush x:Key="PinkAccent"
+                     Color="#EC4899" />
+
+
+    <!--
+        ============================================================
+        8. Navigation
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="NavigationButtonHover"
+                     Color="#20252E" />
+
+    <SolidColorBrush x:Key="NavigationButtonPressed"
+                     Color="#292F3A" />
+
+
+    <LinearGradientBrush x:Key="NavigationSelectedBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2563EB" />
+        <GradientStop Offset="1" Color="#1D4ED8" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="NavigationSelectedBorder"
+                     Color="#3B82F6" />
+
+
+    <!--
+        ============================================================
+        9. Sidebar Indicator
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="NavigationIndicatorGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#22D3EE" />
+        <GradientStop Offset="0.5" Color="#3B82F6" />
+        <GradientStop Offset="1" Color="#6366F1" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="NavigationIndicatorGlow"
+                     Color="#3B82F633" />
+
+
+    <!--
+        ============================================================
+        10. Glass / Surfaces
+        ============================================================
+    -->
+
+    <!--  深色半透明玻璃  -->
+    <SolidColorBrush x:Key="GlassBackground"
+                     Color="#CC1B1F27" />
+
+    <SolidColorBrush x:Key="GlassHoverBackground"
+                     Color="#E6212630" />
+
+    <SolidColorBrush x:Key="GlassPressedBackground"
+                     Color="#FF292E38" />
+
+    <SolidColorBrush x:Key="GlassActiveBackground"
+                     Color="#FF252A33" />
+
+
+    <!--
+        ============================================================
+        11. Input
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="InputBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1C2028" />
+        <GradientStop Offset="1" Color="#181B22" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="InputHoverBackground"
+                     Color="#222731" />
+
+    <SolidColorBrush x:Key="InputFocusBackground"
+                     Color="#20252E" />
+
+    <SolidColorBrush x:Key="InputBorder"
+                     Color="#343B47" />
+
+    <SolidColorBrush x:Key="InputFocusBorder"
+                     Color="#3B82F6" />
+
+
+    <!--
+        ============================================================
+        12. Primary Button
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="PrimaryButtonBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#3B82F6" />
+        <GradientStop Offset="1" Color="#2563EB" />
+    </LinearGradientBrush>
+
+
+    <LinearGradientBrush x:Key="PrimaryButtonHoverBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#60A5FA" />
+        <GradientStop Offset="1" Color="#3B82F6" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="PrimaryButtonPressedBackground"
+                     Color="#1D4ED8" />
+
+
+    <SolidColorBrush x:Key="SecondaryButtonBackground"
+                     Color="#242932" />
+
+    <SolidColorBrush x:Key="SecondaryButtonHoverBackground"
+                     Color="#2D333E" />
+
+
+    <!--
+        ============================================================
+        13. Semantic Colors
+        ============================================================
+    -->
+
+    <!--  Success  -->
+    <SolidColorBrush x:Key="SuccessForeground"
+                     Color="#4ADE80" />
+
+    <SolidColorBrush x:Key="SuccessBackground"
+                     Color="#143522" />
+
+
+    <!--  Warning  -->
+    <SolidColorBrush x:Key="WarningForeground"
+                     Color="#FBBF24" />
+
+    <SolidColorBrush x:Key="WarningBackground"
+                     Color="#3A2D12" />
+
+
+    <!--  Error  -->
+    <SolidColorBrush x:Key="DestructiveForeground"
+                     Color="#F87171" />
+
+    <SolidColorBrush x:Key="DestructiveBackground"
+                     Color="#3B1C20" />
+
+    <SolidColorBrush x:Key="DestructiveHover"
+                     Color="#EF4444" />
+
+
+    <!--  Info  -->
+    <SolidColorBrush x:Key="InfoForeground"
+                     Color="#38BDF8" />
+
+    <SolidColorBrush x:Key="InfoBackground"
+                     Color="#123247" />
+
+
+    <!--
+        ============================================================
+        14. ScrollBar
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="ScrollBarBackground"
+                     Color="#00000000" />
+
+    <SolidColorBrush x:Key="ScrollBarForeground"
+                     Color="#414854" />
+
+    <SolidColorBrush x:Key="ScrollBarForegroundHover"
+                     Color="#596170" />
+
+    <SolidColorBrush x:Key="ScrollBarForegroundPressed"
+                     Color="#737D8D" />
+
+
+    <!--
+        ============================================================
+        15. Selection
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="SelectionBackground"
+                     Color="#1E40AF" />
+
+    <SolidColorBrush x:Key="SelectionForeground"
+                     Color="#DBEAFE" />
+
+
+    <!--
+        ============================================================
+        16. Tooltip
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="TooltipBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#292E38" />
+        <GradientStop Offset="1" Color="#1C2028" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="TooltipBorder"
+                     Color="#414854" />
+
+
+    <!--
+        ============================================================
+        17. Popup / Menu
+        ============================================================
+    -->
+
+    <LinearGradientBrush x:Key="PopupBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#242932" />
+        <GradientStop Offset="1" Color="#1B1F27" />
+    </LinearGradientBrush>
+
+
+    <SolidColorBrush x:Key="PopupBorder"
+                     Color="#3A414D" />
+
+
+    <!--
+        ============================================================
+        18. Separator
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="SeparatorLight"
+                     Color="#303641" />
+
+    <SolidColorBrush x:Key="Separator"
+                     Color="#292F39" />
+
+    <SolidColorBrush x:Key="SeparatorDark"
+                     Color="#3A414D" />
+
+
+    <!--
+        ============================================================
+        19. Focus
+        ============================================================
+    -->
+
+    <SolidColorBrush x:Key="FocusBorder"
+                     Color="#3B82F6" />
+
+    <SolidColorBrush x:Key="FocusGlow"
+                     Color="#3B82F633" />
+
+</ResourceDictionary>

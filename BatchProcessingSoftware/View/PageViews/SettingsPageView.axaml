@@ -1,0 +1,667 @@
+<UserControl x:Class="BatchProcessingSoftware.View.PageViews.SettingsPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:BatchProcessingSoftware.TemplateControls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:BatchProcessingSoftware.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BatchProcessingSoftware.ViewModel.PageViewModels"
+             d:DataContext="{x:Static design:DesignData.SettingsPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="950"
+             x:DataType="vm:SettingsPageViewModel"
+             Background="#FF191919"
+             mc:Ignorable="d">
+
+    <!--
+        ============================================================
+        Settings Page
+        macOS Dark Sidebar Style
+        ============================================================
+    -->
+
+    <UserControl.Styles>
+
+        <!--
+            ========================================================
+            Page Enter Animation
+            ========================================================
+        -->
+
+        <Style Selector="Grid.PageRoute">
+
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+
+            <Style.Animations>
+
+                <Animation Duration="0:0:0.28"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward">
+
+                    <KeyFrame Cue="0%">
+
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.97" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.97" />
+
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+
+        </Style>
+
+    </UserControl.Styles>
+
+    <!--
+        ============================================================
+        Root
+        ============================================================
+    -->
+
+    <Grid Margin="20"
+          Classes="PageRoute"
+          RowDefinitions="Auto,*">
+
+        <!--
+            ========================================================
+            1. Page Header
+            ========================================================
+        -->
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,18"
+              ColumnDefinitions="Auto,*">
+
+            <!--
+                ====================================================
+                Settings Icon
+                ====================================================
+            -->
+
+            <Border Grid.Column="0"
+                    Width="42"
+                    Height="42"
+                    Margin="0,0,14,0"
+                    Background="#202023"
+                    BorderBrush="#303034"
+                    BorderThickness="1"
+                    CornerRadius="11">
+
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontFamily="{DynamicResource IconFont}"
+                           FontSize="18"
+                           Foreground="#F5F5F7"
+                           Text="&#xF0E4;" />
+
+            </Border>
+
+            <!--
+                ====================================================
+                Title
+                ====================================================
+            -->
+
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="3">
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="9">
+
+                    <TextBlock FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#F5F5F7"
+                               Text="系统设置" />
+
+                    <Border Padding="8,2"
+                            VerticalAlignment="Center"
+                            Background="#202023"
+                            BorderBrush="#303034"
+                            BorderThickness="1"
+                            CornerRadius="99">
+
+                        <TextBlock FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#8E8E93"
+                                   Text="v2.0 Beta" />
+
+                    </Border>
+
+                </StackPanel>
+
+                <TextBlock FontSize="11"
+                           Foreground="#8E8E93"
+                           Text="管理软件常规偏好、硬件主机连接、路径索引及缓存配置。" />
+
+            </StackPanel>
+
+        </Grid>
+
+        <!--
+            ========================================================
+            2. Main Content
+            ========================================================
+        -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="16">
+
+            <!--
+                ====================================================
+                LEFT COLUMN
+                ====================================================
+            -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="14">
+
+                <!--
+                    =================================================
+                    General Settings
+                    =================================================
+                -->
+
+                <Border Grid.Row="0"
+                        Padding="16,14"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel Spacing="12">
+
+                        <!--
+                            Title
+                        -->
+
+                        <TextBlock FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="通用设置" />
+
+                        <!--
+                            License
+                        -->
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <StackPanel Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Spacing="2">
+
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="授权许可管理" />
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="解除此设备许可并归还至服务器。"
+                                           TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <controls:IconButton Grid.Column="1"
+                                                 Margin="12,0,0,0"
+                                                 VerticalAlignment="Center"
+                                                 ButtonContent="释放许可"
+                                                 Classes="secondary"
+                                                 IconText="&#xEDC8;" />
+
+                        </Grid>
+
+                        <!--
+                            Divider
+                        -->
+
+                        <Border Height="1"
+                                Background="#29292D" />
+
+                        <!--
+                            Skip ReadOnly
+                        -->
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <StackPanel Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Spacing="2">
+
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="跳过只读/无变更文件" />
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="仅打开/关闭操作时自动跳过。"
+                                           TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <ToggleButton Grid.Column="1"
+                                          Margin="12,0,0,0"
+                                          VerticalAlignment="Center"
+                                          Classes="Switch"
+                                          IsChecked="{Binding SkipReadOnlyFiles}" />
+
+                        </Grid>
+
+                        <!--
+                            Divider
+                        -->
+
+                        <Border Height="1"
+                                Background="#29292D" />
+
+                        <!--
+                            Allow Duplicates
+                        -->
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <StackPanel Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Spacing="2">
+
+                                <TextBlock FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F5F5F7"
+                                           Text="允许重复文件" />
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#8E8E93"
+                                           Text="允许在项目列表中重复添加同一个文件。"
+                                           TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <ToggleButton Grid.Column="1"
+                                          Margin="12,0,0,0"
+                                          VerticalAlignment="Center"
+                                          Classes="Switch"
+                                          IsChecked="{Binding AllowDuplicatesFiles}" />
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    Resource Paths
+                    =================================================
+                -->
+
+                <Border Grid.Row="1"
+                        Padding="16,14"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <Grid RowDefinitions="Auto,Auto,*">
+
+                        <TextBlock Grid.Row="0"
+                                   VerticalAlignment="Center"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="资源路径" />
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Margin="0,4,0,10"
+                                       FontSize="11"
+                                       Foreground="#8E8E93"
+                                       Text="检索报表模板、宏及自定义文件的路径（自动检索子目录）。"
+                                       TextWrapping="Wrap" />
+
+                            <controls:IconButton Grid.Column="1"
+                                                 ButtonContent="添加文件夹"
+                                                 Classes="primary"
+                                                 Command="{Binding AddNewLocalResourcePathCommand}"
+                                                 IconText="&#xEA11;" />
+                        </Grid>
+
+                        <Border Grid.Row="2"
+                                MinHeight="100"
+                                Padding="4"
+                                Background="#202023"
+                                BorderBrush="#303034"
+                                BorderThickness="1"
+                                CornerRadius="8">
+
+                            <ListBox Background="Transparent"
+                                     Foreground="#F5F5F7"
+                                     ItemsSource="{Binding LocalResourcePaths}">
+
+                                <ListBox.ItemTemplate>
+
+                                    <DataTemplate x:DataType="x:String">
+
+                                        <Grid Background="Transparent"
+                                              ColumnDefinitions="*,Auto">
+
+                                            <TextBlock Grid.Column="0"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       Foreground="#E5E5EA"
+                                                       Text="{Binding}" />
+
+                                            <IconOnlyButton Grid.Column="1"
+                                                            Classes="destructive"
+                                                            Command="{Binding $parent[ListBox].((vm:SettingsPageViewModel)DataContext).DelectedLocalResourcePathsCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            FontSize="18"
+                                                            IconText="&#xEC24;"
+                                                            IsEnabled="{Binding $parent[ListBoxItem].IsSelected}"
+                                                            Opacity="{Binding $parent[ListBoxItem].IsSelected}">
+
+                                                <IconOnlyButton.Transitions>
+
+                                                    <Transitions>
+
+                                                        <DoubleTransition Easing="CubicEaseOut"
+                                                                          Property="Opacity"
+                                                                          Duration="0:0:0.2" />
+
+                                                    </Transitions>
+
+                                                </IconOnlyButton.Transitions>
+
+                                            </IconOnlyButton>
+
+                                        </Grid>
+
+                                    </DataTemplate>
+
+                                </ListBox.ItemTemplate>
+
+                            </ListBox>
+
+                        </Border>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
+            <!--
+                ====================================================
+                RIGHT COLUMN
+                ====================================================
+            -->
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,*"
+                  RowSpacing="14">
+
+                <!--
+                    =================================================
+                    SolidWorks Host
+                    =================================================
+                -->
+
+                <Border Grid.Row="0"
+                        Padding="16,14"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="SolidWorks 主机设置" />
+
+                        <TextBlock FontSize="11"
+                                   Foreground="#8E8E93"
+                                   Text="配置批处理服务绑定的设备 IP 地址或网络名称。"
+                                   TextWrapping="Wrap" />
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+                            <!--
+                                Host
+                            -->
+
+                            <ComboBox Grid.Column="0"
+                                      HorizontalAlignment="Stretch"
+                                      Background="#202023"
+                                      BorderBrush="#303034"
+                                      ItemsSource="{Binding SolidWorksHosts}"
+                                      SelectedItem="{Binding SolidWorksHost}" />
+
+                            <!--
+                                Status
+                            -->
+
+                            <Border Grid.Column="1"
+                                    Padding="10,6"
+                                    VerticalAlignment="Center"
+                                    Background="#18261D"
+                                    BorderBrush="#2D5A3A"
+                                    BorderThickness="1"
+                                    CornerRadius="20">
+
+                                <StackPanel VerticalAlignment="Center"
+                                            Orientation="Horizontal"
+                                            Spacing="6">
+
+                                    <Ellipse Width="6"
+                                             Height="6"
+                                             VerticalAlignment="Center"
+                                             Fill="#30D158" />
+
+                                    <TextBlock VerticalAlignment="Center"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="#30D158"
+                                               Text="{Binding HostConnectionString}" />
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    PDM Enterprise
+                    =================================================
+                -->
+
+                <Border Grid.Row="1"
+                        Padding="16,14"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="PDM 企业版集成" />
+
+                        <TextBlock FontSize="11"
+                                   Foreground="#8E8E93"
+                                   Text="配置 PDM 凭证以自动实现文件的检入与检出。"
+                                   TextWrapping="Wrap" />
+
+                        <Grid ColumnDefinitions="*,*,*"
+                              ColumnSpacing="8">
+
+                            <!--
+                                Vault
+                            -->
+
+                            <ComboBox Grid.Column="0"
+                                      HorizontalAlignment="Stretch"
+                                      Background="#202023"
+                                      BorderBrush="#303034"
+                                      ItemsSource="{Binding PdmVaultNames}"
+                                      PlaceholderText="库名称"
+                                      SelectedItem="{Binding PdmVaultName}" />
+
+                            <!--
+                                Account
+                            -->
+
+                            <TextBox Grid.Column="1"
+                                     Background="#202023"
+                                     BorderBrush="#303034"
+                                     Foreground="#F5F5F7"
+                                     PlaceholderText="账号"
+                                     Text="{Binding PdmAccount}" />
+
+                            <!--
+                                Password
+                            -->
+
+                            <TextBox Grid.Column="2"
+                                     Background="#202023"
+                                     BorderBrush="#303034"
+                                     Classes="revealPasswordButton"
+                                     Foreground="#F5F5F7"
+                                     PasswordChar="•"
+                                     PlaceholderText="密码"
+                                     Text="{Binding PdmPassWord}" />
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*">
+
+                            <!--
+                                Status
+                            -->
+
+                            <Border Grid.Column="0"
+                                    Padding="10,6"
+                                    VerticalAlignment="Center"
+                                    Background="#18261D"
+                                    BorderBrush="#2D5A3A"
+                                    BorderThickness="1"
+                                    CornerRadius="20">
+
+                                <StackPanel VerticalAlignment="Center"
+                                            Orientation="Horizontal"
+                                            Spacing="6">
+
+                                    <Ellipse Width="6"
+                                             Height="6"
+                                             VerticalAlignment="Center"
+                                             Fill="#30D158" />
+
+                                    <TextBlock VerticalAlignment="Center"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="#30D158"
+                                               Text="{Binding PdmConcatenateStrings}" />
+
+                                </StackPanel>
+
+                            </Border>
+
+                            <!--
+                                Buttons
+                            -->
+
+                            <StackPanel Grid.Column="1"
+                                        HorizontalAlignment="Right"
+                                        Orientation="Horizontal"
+                                        Spacing="8">
+
+                                <controls:IconButton ButtonContent="刷新"
+                                                     Classes="secondary"
+                                                     IconText="&#xEED4;" />
+
+                                <controls:IconButton ButtonContent="登录测试"
+                                                     Classes="primary"
+                                                     Command="{Binding PdmLoginCommand}"
+                                                     IconText="&#xEED4;" />
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--
+                    =================================================
+                    Cache
+                    =================================================
+                -->
+
+                <Border Grid.Row="2"
+                        Padding="16,14"
+                        VerticalAlignment="Stretch"
+                        Background="#1B1B1D"
+                        BorderBrush="#303034"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#F5F5F7"
+                                   Text="缓存与数据管理" />
+
+                        <TextBlock FontSize="11"
+                                   Foreground="#8E8E93"
+                                   Text="管理本地进程、宏命令及历史记录配置。"
+                                   TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="8">
+
+                            <controls:IconButton ButtonContent="清除缓存"
+                                                 Classes="destructive"
+                                                 IconText="&#xEED4;" />
+
+                            <controls:IconButton ButtonContent="导出配置"
+                                                 IconText="&#xF250;" />
+
+                            <controls:IconButton ButtonContent="导入配置"
+                                                 IconText="&#xEC53;" />
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

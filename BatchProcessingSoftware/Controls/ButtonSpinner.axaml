@@ -1,0 +1,390 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System"
+                    x:ClassModifier="internal">
+
+    <Design.PreviewWith>
+        <Border Padding="30"
+                Background="#111318">
+            <StackPanel Width="240"
+                        Spacing="16">
+
+                <ButtonSpinner Content="右侧 macOS Spinner" />
+
+                <ButtonSpinner Content="左侧 macOS Spinner"
+                               ButtonSpinnerLocation="Left" />
+
+                <ButtonSpinner Content="禁用按键"
+                               AllowSpin="False" />
+
+                <ButtonSpinner Content="隐藏 Spinner"
+                               ShowButtonSpinner="False" />
+
+                <ButtonSpinner Content="错误状态">
+                    <DataValidationErrors.Error>
+                        <sys:Exception>
+                            <x:Arguments>
+                                <x:String>Error</x:String>
+                            </x:Arguments>
+                        </sys:Exception>
+                    </DataValidationErrors.Error>
+                </ButtonSpinner>
+
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- Spinner Icons -->
+
+    <StreamGeometry x:Key="MacSpinnerUpIcon">
+        M 1,5 L 4.5,1.5 L 8,5
+    </StreamGeometry>
+
+    <StreamGeometry x:Key="MacSpinnerDownIcon">
+        M 1,1.5 L 4.5,5 L 8,1.5
+    </StreamGeometry>
+
+    <!-- Spinner Button -->
+
+    <ControlTheme x:Key="MacButtonSpinnerRepeatButton"
+                  TargetType="RepeatButton">
+
+        <Setter Property="Width"
+                Value="16" />
+
+        <Setter Property="Height"
+                Value="12" />
+
+        <Setter Property="Padding"
+                Value="0" />
+
+        <Setter Property="Background"
+                Value="Transparent" />
+
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="Focusable"
+                Value="False" />
+
+        <Setter Property="IsTabStop"
+                Value="False" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="Foreground"
+                Value="#8E8E93" />
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_ButtonBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Content="{TemplateBinding Content}" />
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!-- Hover -->
+
+        <Style Selector="^:pointerover /template/ Border#PART_ButtonBorder">
+
+            <Setter Property="Background"
+                    Value="#18FFFFFF" />
+
+        </Style>
+
+        <Style Selector="^:pointerover">
+
+            <Setter Property="Foreground"
+                    Value="#F5F5F7" />
+
+        </Style>
+
+        <!-- Pressed -->
+
+        <Style Selector="^:pressed /template/ Border#PART_ButtonBorder">
+
+            <Setter Property="Background"
+                    Value="#28FFFFFF" />
+
+        </Style>
+
+        <!-- Disabled -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.25" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+        </Style>
+
+    </ControlTheme>
+
+    <!-- ButtonSpinner -->
+
+    <ControlTheme x:Key="{x:Type ButtonSpinner}"
+                  TargetType="ButtonSpinner">
+
+        <!-- Base -->
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Background"
+                Value="#1C1C1E" />
+
+        <Setter Property="BorderBrush"
+                Value="#3A3A3C" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="8" />
+
+        <Setter Property="MinHeight"
+                Value="30" />
+
+        <Setter Property="MinWidth"
+                Value="90" />
+
+        <Setter Property="Padding"
+                Value="10,0" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="Focusable"
+                Value="True" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!-- Template -->
+
+        <Setter Property="Template">
+
+            <Setter.Value>
+
+                <ControlTemplate>
+
+                    <DataValidationErrors>
+
+                        <Panel>
+
+                            <Border Name="PART_OuterBorder"
+                                    MinWidth="{TemplateBinding MinWidth}"
+                                    MinHeight="{TemplateBinding MinHeight}"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    ClipToBounds="True"
+                                    BoxShadow="0 1 3 0 #60000000">
+
+                                <DockPanel Name="PART_DockPanel">
+
+                                    <!-- Spinner -->
+
+                                    <Grid Name="PART_SpinnerPanel"
+                                          DockPanel.Dock="Right"
+                                          Margin="0,2,4,2"
+                                          IsVisible="{TemplateBinding ShowButtonSpinner}"
+                                          RowDefinitions="*,*">
+
+                                        <!-- Increase -->
+
+                                        <RepeatButton Name="PART_IncreaseButton"
+                                                      Grid.Row="0"
+                                                      CornerRadius="4,4,1,1"
+                                                      IsTabStop="{TemplateBinding IsTabStop}"
+                                                      Theme="{StaticResource MacButtonSpinnerRepeatButton}">
+
+                                            <Path Width="8"
+                                                  Height="5"
+                                                  Data="{StaticResource MacSpinnerUpIcon}"
+                                                  Stretch="Uniform"
+                                                  Stroke="{Binding $parent[RepeatButton].Foreground}"
+                                                  StrokeJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  StrokeThickness="1.5" />
+
+                                        </RepeatButton>
+
+                                        <!-- Decrease -->
+
+                                        <RepeatButton Name="PART_DecreaseButton"
+                                                      Grid.Row="1"
+                                                      CornerRadius="1,1,4,4"
+                                                      IsTabStop="{TemplateBinding IsTabStop}"
+                                                      Theme="{StaticResource MacButtonSpinnerRepeatButton}">
+
+                                            <Path Width="8"
+                                                  Height="5"
+                                                  Data="{StaticResource MacSpinnerDownIcon}"
+                                                  Stretch="Uniform"
+                                                  Stroke="{Binding $parent[RepeatButton].Foreground}"
+                                                  StrokeJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  StrokeThickness="1.5" />
+
+                                        </RepeatButton>
+
+                                    </Grid>
+
+                                    <!-- Content -->
+
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                      Padding="{TemplateBinding Padding}"
+                                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      TabIndex="1" />
+
+                                </DockPanel>
+
+                            </Border>
+
+                        </Panel>
+
+                    </DataValidationErrors>
+
+                </ControlTemplate>
+
+            </Setter.Value>
+
+        </Setter>
+
+        <!-- Left Spinner -->
+
+        <Style Selector="^:left /template/ Grid#PART_SpinnerPanel">
+
+            <Setter Property="DockPanel.Dock"
+                    Value="Left" />
+
+            <Setter Property="Margin"
+                    Value="4,2,0,2" />
+
+        </Style>
+
+        <!-- Hover -->
+
+        <Style Selector="^:pointerover /template/ Border#PART_OuterBorder">
+
+            <Setter Property="Background"
+                    Value="#232326" />
+
+            <Setter Property="BorderBrush"
+                    Value="#4A4A4F" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 2 6 0 #80000000" />
+
+        </Style>
+
+        <!-- Focus -->
+
+        <Style Selector="^:focus-within /template/ Border#PART_OuterBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #400A84FF" />
+
+        </Style>
+
+        <!-- Focus + Hover -->
+
+        <Style Selector="^:focus-within:pointerover /template/ Border#PART_OuterBorder">
+
+            <Setter Property="Background"
+                    Value="#232326" />
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #400A84FF" />
+
+        </Style>
+
+        <!-- Disabled -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.4" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#PART_OuterBorder">
+
+                <Setter Property="Background"
+                        Value="#17171A" />
+
+                <Setter Property="BorderBrush"
+                        Value="#303035" />
+
+                <Setter Property="BoxShadow"
+                        Value="none" />
+
+            </Style>
+
+        </Style>
+
+        <!-- Error -->
+
+        <Style Selector="^:error /template/ Border#PART_OuterBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="#FF453A" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #40FF453A" />
+
+        </Style>
+
+        <!-- Error + Focus -->
+
+        <Style Selector="^:error:focus-within /template/ Border#PART_OuterBorder">
+
+            <Setter Property="BorderBrush"
+                    Value="#FF453A" />
+
+            <Setter Property="BoxShadow"
+                    Value="0 0 0 2 #60FF453A" />
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

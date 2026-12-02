@@ -1,0 +1,490 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BatchProcessingSoftware.TemplateControls">
+
+    <!--
+        ============================================================
+        macOS 27 - Buttons / Toggle
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Padding="32"
+                Background="#111113">
+
+            <StackPanel Spacing="14">
+
+                <!-- Default -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+
+                    <controls:IconButton ButtonContent="设置"
+                                         IconText="&#xE8B8;" />
+
+                    <controls:IconButton ButtonContent="保存"
+                                         IconText="&#xE871;" />
+
+                    <controls:IconButton ButtonContent="取消"
+                                         IconText="&#xE5CD;" />
+
+                </StackPanel>
+
+                <!-- Primary -->
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+
+                    <controls:IconButton Classes="primary"
+                                         ButtonContent="保存"
+                                         IconText="&#xE871;" />
+
+                </StackPanel>
+
+                <!-- Destructive -->
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+
+                    <controls:IconButton Classes="destructive"
+                                         ButtonContent="删除"
+                                         IconText="&#xE872;" />
+
+                </StackPanel>
+
+                <!-- Disabled -->
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+
+                    <controls:IconButton ButtonContent="禁用"
+                                         IconText="&#xE8B8;"
+                                         IsEnabled="False" />
+
+                    <controls:IconButton Classes="primary"
+                                         ButtonContent="禁用"
+                                         IconText="&#xE871;"
+                                         IsEnabled="False" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Base
+        macOS 27 Toggle Button
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton">
+
+        <Setter Property="Height"
+                Value="26" />
+
+        <Setter Property="MinWidth"
+                Value="62" />
+
+        <Setter Property="Padding"
+                Value="10,0" />
+
+        <Setter Property="CornerRadius"
+                Value="8" />
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="BorderBrush"
+                Value="#3A3A3C" />
+
+        <Setter Property="BorderThickness"
+                Value="0.5" />
+
+        <Setter Property="Cursor"
+                Value="Hand" />
+
+        <Setter Property="ClipToBounds"
+                Value="False" />
+
+        <Setter Property="RenderTransform"
+                Value="none" />
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Border Name="PART_Border"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="0 1 2 0 #40000000">
+
+                    <Border.Transitions>
+
+                        <Transitions>
+
+                            <BrushTransition Property="Background"
+                                             Easing="CubicEaseOut"
+                                             Duration="0:0:0.12" />
+
+                            <BrushTransition Property="BorderBrush"
+                                             Easing="CubicEaseOut"
+                                             Duration="0:0:0.12" />
+
+                            <BoxShadowsTransition Property="BoxShadow"
+                                                  Easing="CubicEaseOut"
+                                                  Duration="0:0:0.12" />
+
+                        </Transitions>
+
+                    </Border.Transitions>
+
+                    <!--
+                        ==================================================
+                        Content
+                        ==================================================
+                    -->
+
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="5">
+
+                        <!-- Icon -->
+
+                        <TextBlock Name="PART_Icon"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="{TemplateBinding IconText}" />
+
+                        <!-- Text -->
+
+                        <TextBlock Name="PART_Content"
+                                   VerticalAlignment="Center"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="{TemplateBinding ButtonContent}"
+                                   TextWrapping="NoWrap" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </ControlTemplate>
+
+        </Setter>
+
+    </Style>
+
+    <!--
+        ============================================================
+        Default
+        Hover
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton:pointerover">
+
+        <Setter Property="Background"
+                Value="#363638" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#4A4A4C" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton:pointerover /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 2 5 0 #50000000" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Default
+        Pressed
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton:pressed">
+
+        <Setter Property="Background"
+                Value="#424244" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#555557" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton:pressed /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 1 1 0 #30000000" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Primary
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.primary">
+
+        <Setter Property="Background"
+                Value="#0A84FF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#35FFFFFF" />
+
+        <Setter Property="FontWeight"
+                Value="Medium" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Primary Hover
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.primary:pointerover">
+
+        <Setter Property="Background"
+                Value="#218BFF" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#45FFFFFF" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton.primary:pointerover /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="0 2 6 0 #500A84FF" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Primary Pressed
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.primary:pressed">
+
+        <Setter Property="Background"
+                Value="#0077ED" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#35FFFFFF" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Secondary
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.secondary">
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="BorderBrush"
+                Value="#3A3A3C" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton.secondary:pointerover">
+
+        <Setter Property="Background"
+                Value="#363638" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#4A4A4C" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton.secondary:pressed">
+
+        <Setter Property="Background"
+                Value="#424244" />
+
+        <Setter Property="Foreground"
+                Value="#FFFFFF" />
+
+        <Setter Property="BorderBrush"
+                Value="#555557" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Destructive
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.destructive">
+
+        <Setter Property="Background"
+                Value="#3A2022" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#5A292B" />
+
+        <Setter Property="FontWeight"
+                Value="Medium" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Destructive Hover
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.destructive:pointerover">
+
+        <Setter Property="Background"
+                Value="#452426" />
+
+        <Setter Property="Foreground"
+                Value="#FF5A52" />
+
+        <Setter Property="BorderBrush"
+                Value="#6A3033" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Destructive Pressed
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.destructive:pressed">
+
+        <Setter Property="Background"
+                Value="#51282B" />
+
+        <Setter Property="Foreground"
+                Value="#FF453A" />
+
+        <Setter Property="BorderBrush"
+                Value="#743337" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Disabled
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton:disabled">
+
+        <Setter Property="Opacity"
+                Value="0.38" />
+
+        <Setter Property="Cursor"
+                Value="Arrow" />
+
+    </Style>
+
+    <Style Selector="controls|IconButton:disabled /template/ Border#PART_Border">
+
+        <Setter Property="BoxShadow"
+                Value="none" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Primary Disabled
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.primary:disabled">
+
+        <Setter Property="Background"
+                Value="#315A7A" />
+
+        <Setter Property="Foreground"
+                Value="#B8D0E4" />
+
+        <Setter Property="BorderBrush"
+                Value="#416985" />
+
+        <Setter Property="Opacity"
+                Value="0.55" />
+
+    </Style>
+
+    <!--
+        ============================================================
+        Destructive Disabled
+        ============================================================
+    -->
+
+    <Style Selector="controls|IconButton.destructive:disabled">
+
+        <Setter Property="Background"
+                Value="#402527" />
+
+        <Setter Property="Foreground"
+                Value="#B96A66" />
+
+        <Setter Property="BorderBrush"
+                Value="#553033" />
+
+        <Setter Property="Opacity"
+                Value="0.55" />
+
+    </Style>
+
+</Styles>

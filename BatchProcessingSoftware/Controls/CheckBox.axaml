@@ -1,0 +1,401 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+
+    <!--
+        ============================================================
+        macOS 27 Dark CheckBox
+        Minimal Style
+        ============================================================
+    -->
+
+    <Design.PreviewWith>
+
+        <Border Width="320"
+                Padding="24"
+                Background="#111113">
+
+            <StackPanel Spacing="16">
+
+                <CheckBox>
+                    未选中 (Unchecked)
+                </CheckBox>
+
+                <CheckBox IsChecked="True">
+                    已选中 (Checked)
+                </CheckBox>
+
+                <CheckBox IsChecked="{x:Null}"
+                          IsThreeState="True">
+                    半选 (Indeterminate)
+                </CheckBox>
+
+                <CheckBox Width="240">
+                    文字较长时的自动换行显示测试，框体大小与圆角已优化
+                </CheckBox>
+
+                <CheckBox IsEnabled="False">
+                    禁用未选中
+                </CheckBox>
+
+                <CheckBox IsEnabled="False"
+                          IsChecked="True">
+                    禁用已选中
+                </CheckBox>
+
+            </StackPanel>
+
+        </Border>
+
+    </Design.PreviewWith>
+
+    <!--
+        ============================================================
+        Check Mark
+        ============================================================
+    -->
+
+    <StreamGeometry x:Key="MacOsCheckMarkPath">
+        M3.75,9 L7.25,12.5 L14.25,5
+    </StreamGeometry>
+
+    <!--
+        ============================================================
+        Indeterminate
+        ============================================================
+    -->
+
+    <StreamGeometry x:Key="MacOsIndeterminatePath">
+        M4.5,9 L13.5,9
+    </StreamGeometry>
+
+    <!--
+        ============================================================
+        CheckBox
+        ============================================================
+    -->
+
+    <ControlTheme x:Key="{x:Type CheckBox}"
+                  TargetType="CheckBox">
+
+        <!-- ========================================================
+             Basic
+             ======================================================== -->
+
+        <Setter Property="Foreground"
+                Value="#F5F5F7" />
+
+        <Setter Property="Background"
+                Value="#2C2C2E" />
+
+        <Setter Property="BorderBrush"
+                Value="#48484A" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="5" />
+
+        <Setter Property="Padding"
+                Value="10,0,0,0" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="FontWeight"
+                Value="Regular" />
+
+        <Setter Property="FontFamily"
+                Value="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" />
+
+        <Setter Property="MinHeight"
+                Value="24" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="FocusAdorner"
+                Value="{x:Null}" />
+
+        <!-- ========================================================
+             Template
+             ======================================================== -->
+
+        <Setter Property="Template">
+
+            <ControlTemplate>
+
+                <Grid x:Name="RootGrid"
+                      Background="Transparent"
+                      ColumnDefinitions="Auto,*">
+
+                    <!-- ====================================================
+                         CheckBox Frame
+                         ==================================================== -->
+
+                    <Border x:Name="PART_CheckBoxFrame"
+                            Grid.Column="0"
+                            Width="18"
+                            Height="18"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <Border.Transitions>
+
+                            <Transitions>
+
+                                <BrushTransition Property="Background"
+                                                 Duration="0:0:0.08"
+                                                 Easing="CubicEaseOut" />
+
+                                <BrushTransition Property="BorderBrush"
+                                                 Duration="0:0:0.08"
+                                                 Easing="CubicEaseOut" />
+
+                            </Transitions>
+
+                        </Border.Transitions>
+
+                        <!-- ====================================================
+                             Check / Indeterminate Glyph
+                             ==================================================== -->
+
+                        <Path x:Name="PART_CheckGlyph"
+                              Width="18"
+                              Height="18"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Opacity="0"
+                              Stretch="None"
+                              Stroke="#FFFFFF"
+                              StrokeJoin="Round"
+                              StrokeLineCap="Round"
+                              StrokeThickness="2" />
+
+                    </Border>
+
+                    <!-- ====================================================
+                         Content
+                         ==================================================== -->
+
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Grid.Column="1"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      TextWrapping="Wrap"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      RecognizesAccessKey="True" />
+
+                </Grid>
+
+            </ControlTemplate>
+
+        </Setter>
+
+        <!-- ========================================================
+             Focus
+             ======================================================== -->
+
+        <Style Selector="^:focus-visible /template/ Border#PART_CheckBoxFrame">
+
+            <Setter Property="BorderBrush"
+                    Value="#0A84FF" />
+
+        </Style>
+
+        <!-- ========================================================
+             Hover
+             ======================================================== -->
+
+        <Style Selector="^:pointerover /template/ Border#PART_CheckBoxFrame">
+
+            <Setter Property="Background"
+                    Value="#333336" />
+
+            <Setter Property="BorderBrush"
+                    Value="#636366" />
+
+        </Style>
+
+        <!-- ========================================================
+             Pressed
+             ======================================================== -->
+
+        <Style Selector="^:pressed /template/ Border#PART_CheckBoxFrame">
+
+            <Setter Property="Background"
+                    Value="#1C1C1E" />
+
+            <Setter Property="BorderBrush"
+                    Value="#6E6E73" />
+
+        </Style>
+
+        <!-- ========================================================
+             Checked
+             ======================================================== -->
+
+        <Style Selector="^:checked">
+
+            <Style Selector="^ /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#0A84FF" />
+
+                <Setter Property="BorderBrush"
+                        Value="#0A84FF" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="Data"
+                        Value="{StaticResource MacOsCheckMarkPath}" />
+
+                <Setter Property="Opacity"
+                        Value="1" />
+
+                <Setter Property="Stroke"
+                        Value="#FFFFFF" />
+
+            </Style>
+
+            <!-- ====================================================
+                 Checked + Hover
+                 ==================================================== -->
+
+            <Style Selector="^:pointerover /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#2A8FFF" />
+
+                <Setter Property="BorderBrush"
+                        Value="#2A8FFF" />
+
+            </Style>
+
+            <!-- ====================================================
+                 Checked + Pressed
+                 ==================================================== -->
+
+            <Style Selector="^:pressed /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#0067D9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#0067D9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Indeterminate
+             ======================================================== -->
+
+        <Style Selector="^:indeterminate">
+
+            <Style Selector="^ /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#0A84FF" />
+
+                <Setter Property="BorderBrush"
+                        Value="#0A84FF" />
+
+            </Style>
+
+            <Style Selector="^ /template/ Path#PART_CheckGlyph">
+
+                <Setter Property="Data"
+                        Value="{StaticResource MacOsIndeterminatePath}" />
+
+                <Setter Property="Opacity"
+                        Value="1" />
+
+                <Setter Property="Stroke"
+                        Value="#FFFFFF" />
+
+            </Style>
+
+            <!-- ====================================================
+                 Indeterminate + Hover
+                 ==================================================== -->
+
+            <Style Selector="^:pointerover /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#2A8FFF" />
+
+                <Setter Property="BorderBrush"
+                        Value="#2A8FFF" />
+
+            </Style>
+
+            <!-- ====================================================
+                 Indeterminate + Pressed
+                 ==================================================== -->
+
+            <Style Selector="^:pressed /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#0067D9" />
+
+                <Setter Property="BorderBrush"
+                        Value="#0067D9" />
+
+            </Style>
+
+        </Style>
+
+        <!-- ========================================================
+             Disabled
+             ======================================================== -->
+
+        <Style Selector="^:disabled">
+
+            <Setter Property="Opacity"
+                    Value="0.4" />
+
+            <Setter Property="Cursor"
+                    Value="Arrow" />
+
+            <Style Selector="^ /template/ Border#PART_CheckBoxFrame">
+
+                <Setter Property="Background"
+                        Value="#1C1C1E" />
+
+                <Setter Property="BorderBrush"
+                        Value="#3A3A3C" />
+
+            </Style>
+
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+
+                <Setter Property="Foreground"
+                        Value="#636366" />
+
+            </Style>
+
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>
